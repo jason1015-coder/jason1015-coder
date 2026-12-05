@@ -4,17 +4,17 @@ on:
   # A star on this repo fires the watch event and feeds it right away.
   watch:
     types: [started]
-  # Repos that cannot fire `watch` here (everything except this one) send this
-  # dispatch from their own star event, which makes those stars instant too.
-  repository_dispatch:
-    types: [repo-starred]
-  # Backstop for anything the dispatch misses. Five minutes is GitHub's floor.
+  # Anyone can play with the pet by commenting "/play" on an issue here.
+  issue_comment:
+    types: [created]
+  # Backstop for the clock: hunger, day/night sleep and the daily play counter.
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: tamagotchi
@@ -30,20 +30,22 @@ jobs:
         with:
           node-version: 20
 
-      - name: Render the pet from the star count
+      - name: Tick the pet
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Set this to the owner's timezone so "night" is their night.
+          # TAMAGOTCHI_TZ: Asia/Kuala_Lumpur
         run: node scripts/tamagotchi.mjs
 
-      - name: Commit the new card
+      - name: Commit the new card and its state
         run: |
-          if git diff --quiet -- tamagotchi.svg; then
+          if git diff --quiet -- tamagotchi.svg tamagotchi-state.json; then
             echo "Pet unchanged, nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tamagotchi.svg
+          git add tamagotchi.svg tamagotchi-state.json
           git commit -m "Feed the tamagotchi"
           # A manual README push can land between checkout and here; replay on top.
           git pull --rebase --autostash origin ${GITHUB_REF_NAME}

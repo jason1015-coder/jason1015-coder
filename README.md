@@ -10,10 +10,10 @@
 
 ## 🥚 Star Tamagotchi
 
-A pet lives in this README, and the only food it accepts is a ⭐ — on **any** repo I wrote, not just this one. Star any of them and it grows.
+A pet lives in this README, and the only food it accepts is a ⭐ — on **this repo only**. Star this repo and it grows.
 
 <p align="center">
-  <img src="./tamagotchi.svg" alt="A pixel pet that hatches and evolves as stars arrive on any of my repos" width="520">
+  <img src="./tamagotchi.svg" alt="A pixel pet that hatches and evolves as stars arrive on this repo" width="520">
 </p>
 
 | Total stars | Stage |
@@ -24,7 +24,17 @@ A pet lives in this README, and the only food it accepts is a ⭐ — on **any**
 | 40 | 🐲 chonk — well fed |
 | 100 | 👑 legend — crowned |
 
-Stars are counted across every repo I wrote (forks of other people's work don't count, and except scriptura which will be handed over). A star anywhere wakes it within seconds — the other repos shout over when they get one, and a five-minute poll catches anything missed, so no one has to herd it.
+Stars on any other repo don't count — only this one feeds it. A star here wakes it within seconds, and a five-minute poll catches anything missed.
+
+### 🎮 Taking care of it
+
+| What | How it works |
+| :--- | :--- |
+| **Hunger** | Creeps up slowly — about 3 points a day. Each star fills it back up. |
+| **Play** | Comment `/play` on any issue here. Anyone can play with it; each game makes it a little hungrier. **3 plays a day** max. |
+| **Fatigue** | A 4th play in one day doesn't happen — the attempt wears it out and it naps for a while. |
+| **Sleep** | It sleeps at night (22:00–07:00) and when it's worn out. While asleep it can't play or do anything else. |
+| **Night stars** | A ⭐ that arrives while it sleeps isn't eaten immediately — it's dropped in the bowl and eaten when it wakes. |
 
 ---
 
