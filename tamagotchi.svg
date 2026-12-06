@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="288" viewBox="0 0 520 288" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Star Tamagotchi: egg, content, awake (1 star on jason1015-coder/jason1015-coder)</title>
-  <desc id="dsc">A pixel pet, currently a egg — unhatched, waiting for its first star. It is awake and content; it grows as jason1015-coder/jason1015-coder gains stars, and sleeps at night or when worn out from play.</desc>
+  <title id="ttl">Star Tamagotchi: egg, peckish, awake (1 star on jason1015-coder/jason1015-coder)</title>
+  <desc id="dsc">A pixel pet, currently a egg — unhatched, waiting for its first star. It is awake and peckish; it grows as jason1015-coder/jason1015-coder gains stars, and sleeps at night or when worn out from play.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .eyes { animation: blink 4.6s infinite; }
@@ -46,12 +46,12 @@
   <text x="280" y="148" fill="#8b949e" font-size="11">growth</text>
   <rect x="280" y="154" width="228" height="10" rx="5" fill="#21262d"/>
   <rect x="280" y="154" width="46" height="10" rx="5" fill="#7ee787"/>
-  <text x="280" y="182" fill="#8b949e" font-size="11">hunger · content</text>
-  <text x="508" y="182" fill="#7ee787" font-size="11" text-anchor="end">23%</text>
+  <text x="280" y="182" fill="#8b949e" font-size="11">hunger · peckish</text>
+  <text x="508" y="182" fill="#7ee787" font-size="11" text-anchor="end">25%</text>
   <rect x="280" y="188" width="228" height="10" rx="5" fill="#21262d"/>
-  <rect x="280" y="188" width="52" height="10" rx="5" fill="#7ee787"/>
+  <rect x="280" y="188" width="57" height="10" rx="5" fill="#7ee787"/>
   <text x="280" y="220" fill="#7ee787" font-size="12">● awake</text>
-  <text x="280" y="240" fill="#8b949e" font-size="10">played 0/3 today</text>
+  <text x="280" y="240" fill="#8b949e" font-size="10">played 1/3 today</text>
   <polygon points="287.00,252.00 288.59,255.82 292.71,256.15 289.57,258.83 290.53,262.85 287.00,260.70 283.47,262.85 284.43,258.83 281.29,256.15 285.41,255.82" fill="#6e7681"/>
   <text x="302" y="262" fill="#8b949e" font-size="11">4 more to reach hatchling</text>
 </svg>
