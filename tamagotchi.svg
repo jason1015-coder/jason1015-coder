@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="520" height="288" viewBox="0 0 520 288" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Star Tamagotchi: egg, content, awake (1 star on jason1015-coder/jason1015-coder)</title>
-  <desc id="dsc">A pixel pet, currently a egg — unhatched, waiting for its first star. It is awake and content; it grows as jason1015-coder/jason1015-coder gains stars, and sleeps at night or when worn out from play.</desc>
+  <title id="ttl">Star Tamagotchi: egg, content, asleep for the night (1 star on jason1015-coder/jason1015-coder)</title>
+  <desc id="dsc">A pixel pet, currently a egg — unhatched, waiting for its first star. It is asleep for the night and content; it grows as jason1015-coder/jason1015-coder gains stars, and sleeps at night or when worn out from play.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .eyes { animation: blink 4.6s infinite; }
@@ -22,19 +22,23 @@
     <line x1="28" y1="44" x2="244" y2="44"/><line x1="28" y1="60" x2="244" y2="60"/><line x1="28" y1="76" x2="244" y2="76"/><line x1="28" y1="92" x2="244" y2="92"/><line x1="28" y1="108" x2="244" y2="108"/><line x1="28" y1="124" x2="244" y2="124"/><line x1="28" y1="140" x2="244" y2="140"/><line x1="28" y1="156" x2="244" y2="156"/><line x1="28" y1="172" x2="244" y2="172"/><line x1="28" y1="188" x2="244" y2="188"/><line x1="28" y1="204" x2="244" y2="204"/>
     <line x1="43.4" y1="28" x2="43.4" y2="220"/><line x1="58.8" y1="28" x2="58.8" y2="220"/><line x1="74.2" y1="28" x2="74.2" y2="220"/><line x1="89.6" y1="28" x2="89.6" y2="220"/><line x1="105" y1="28" x2="105" y2="220"/><line x1="120.4" y1="28" x2="120.4" y2="220"/><line x1="135.8" y1="28" x2="135.8" y2="220"/><line x1="151.2" y1="28" x2="151.2" y2="220"/><line x1="166.6" y1="28" x2="166.6" y2="220"/><line x1="182" y1="28" x2="182" y2="220"/><line x1="197.4" y1="28" x2="197.4" y2="220"/><line x1="212.8" y1="28" x2="212.8" y2="220"/><line x1="228.20000000000002" y1="28" x2="228.20000000000002" y2="220"/>
   </g>
-  <g class="pet"><g transform="translate(108,122)">
+  <g class="zzz"><g transform="translate(108,122)">
         <path d="M0,-40 C23,-40 31,-12 31,7 C31,27 17,39 0,39 C-17,39 -31,27 -31,7 C-31,-12 -23,-40 0,-40 Z"
               fill="#e6edf3" stroke="#c9d1d9" stroke-width="2"/>
         <path d="M-15,-6 l11,9 l-9,7 l12,8" fill="none" stroke="#9aa4af" stroke-width="2.5" stroke-linecap="round"/>
         <path d="M-9,22 q9,5 18,0" fill="none" stroke="#c9d1d9" stroke-width="2" stroke-linecap="round" opacity=".7"/>
       </g></g>
-  
+  <g fill="#8b949e" class="zzz">
+          <text x="182" y="72" font-size="10">z</text>
+          <text x="192" y="60" font-size="12">z</text>
+          <text x="204" y="46" font-size="14">z</text>
+        </g>
   
   <g fill="#30363d">
     <rect x="38" y="248" width="34" height="8" rx="4"/>
     <rect x="52" y="234" width="8" height="34" rx="4"/>
     <circle cx="196" cy="250" r="8"/>
-    <circle cx="220" cy="250" r="8" fill="#3fb950"/>
+    <circle cx="220" cy="250" r="8" fill="#30363d"/>
   </g>
 
   <!-- readout -->
@@ -47,10 +51,10 @@
   <rect x="280" y="154" width="228" height="10" rx="5" fill="#21262d"/>
   <rect x="280" y="154" width="46" height="10" rx="5" fill="#7ee787"/>
   <text x="280" y="182" fill="#8b949e" font-size="11">hunger · content</text>
-  <text x="508" y="182" fill="#7ee787" font-size="11" text-anchor="end">20%</text>
+  <text x="508" y="182" fill="#7ee787" font-size="11" text-anchor="end">21%</text>
   <rect x="280" y="188" width="228" height="10" rx="5" fill="#21262d"/>
-  <rect x="280" y="188" width="46" height="10" rx="5" fill="#7ee787"/>
-  <text x="280" y="220" fill="#7ee787" font-size="12">● awake</text>
+  <rect x="280" y="188" width="48" height="10" rx="5" fill="#7ee787"/>
+  <text x="280" y="220" fill="#8b949e" font-size="12">● sleeping · back after 07:00</text>
   <text x="280" y="240" fill="#8b949e" font-size="10">played 0/3 today</text>
   <polygon points="287.00,252.00 288.59,255.82 292.71,256.15 289.57,258.83 290.53,262.85 287.00,260.70 283.47,262.85 284.43,258.83 281.29,256.15 285.41,255.82" fill="#6e7681"/>
   <text x="302" y="262" fill="#8b949e" font-size="11">4 more to reach hatchling</text>
