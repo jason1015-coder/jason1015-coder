@@ -1,12 +1,12 @@
 {
-  "hunger": 28,
-  "nextDecayAt": "2026-12-07T20:07:38.088Z",
+  "hunger": 30,
+  "nextDecayAt": "2026-12-08T12:07:38.088Z",
   "lastStars": 1,
   "bowl": 0,
-  "sleeping": false,
+  "sleeping": true,
   "napUntil": null,
   "plays": {
-    "date": "2026-12-07",
+    "date": "2026-12-08",
     "count": 0
   }
 }
