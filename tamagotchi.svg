@@ -47,9 +47,9 @@
   <rect x="280" y="154" width="228" height="10" rx="5" fill="#21262d"/>
   <rect x="280" y="154" width="46" height="10" rx="5" fill="#7ee787"/>
   <text x="280" y="182" fill="#8b949e" font-size="11">hunger · peckish</text>
-  <text x="508" y="182" fill="#7ee787" font-size="11" text-anchor="end">38%</text>
+  <text x="508" y="182" fill="#7ee787" font-size="11" text-anchor="end">39%</text>
   <rect x="280" y="188" width="228" height="10" rx="5" fill="#21262d"/>
-  <rect x="280" y="188" width="87" height="10" rx="5" fill="#7ee787"/>
+  <rect x="280" y="188" width="89" height="10" rx="5" fill="#7ee787"/>
   <text x="280" y="220" fill="#7ee787" font-size="12">● awake</text>
   <text x="280" y="240" fill="#8b949e" font-size="10">played 0/3 today</text>
   <polygon points="287.00,252.00 288.59,255.82 292.71,256.15 289.57,258.83 290.53,262.85 287.00,260.70 283.47,262.85 284.43,258.83 281.29,256.15 285.41,255.82" fill="#6e7681"/>
