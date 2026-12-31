@@ -52,10 +52,10 @@ I'm a **hobby developer** who codes because I genuinely enjoy it. Day job is one
 
 | Project | Status | Replaces / aims to replace |
 | :--- | :---: | :--- |
-| [**weather-ext**](https://github.com/jason1015-coder/weather-ext) | / | Weather apps, weather.com tabs, ad-heavy weather extensions |
-| [**audio-pitch-converter**](https://github.com/jason1015-coder/audio-pitch-converter) | / | Audacity pitch-shifting, 432Hz converter sites, paid retune plugins |
-| [**quick-note-ext**](https://github.com/jason1015-coder/quick-note-ext) | / | Google Keep / Notion quick-capture, sticky-note extensions |
-| [**manager-ext**](https://github.com/jason1015-coder/manager-ext) | / | Digging through `chrome://extensions`, "extension manager" store extensions |
+| [**weather-ext**](https://github.com/jason1015-coder/weather-ext) | / (browser changed)| Weather apps, weather.com tabs, ad-heavy weather extensions |
+| [**audio-pitch-converter**](https://github.com/jason1015-coder/audio-pitch-converter) | / (browser changed)| Audacity pitch-shifting, 432Hz converter sites, paid retune plugins |
+| [**quick-note-ext**](https://github.com/jason1015-coder/quick-note-ext) | / (browser changed)| Google Keep / Notion quick-capture, sticky-note extensions |
+| [**manager-ext**](https://github.com/jason1015-coder/manager-ext) | / (browser changed)| Digging through `chrome://extensions`, "extension manager" store extensions |
 | [**scriptura**](https://github.com/jason1015-coder/scriptura) | 🔴 | VS Code / Cursor / JetBrains IDEs |
 | [**scriptura lite**](https://github.com/jason1015-coder/scipturalite) | 🟢 | lightweight editors like notepad |
 | [**Project-metropolis** ](https://github.com/jason1015-coder/project-metropolis) | 🩶 | other boring display pages |
