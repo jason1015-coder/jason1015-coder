@@ -11,7 +11,7 @@
 ## 🎮 Game Menu
 
 <p align="center">
-  <img src="./game-menu.svg" alt="A game menu that rotates between three placeholder screens: game options, leaderboards, and tables" width="520">
+  <img src="./game-menu.svg" alt="A game menu that slides between three placeholder screens: game options, leaderboards, and tables" width="720">
 </p>
 
 The menu rotates through three screens: **game options**, **leaderboards** of players, and **tables**. No games are built yet — every screen holds placeholders.

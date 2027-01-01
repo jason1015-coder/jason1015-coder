@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img" aria-labelledby="ttl dsc">
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="ttl dsc">
   <title id="ttl">Game Menu: rotating placeholder screens</title>
-  <desc id="dsc">A console-style game menu that rotates between three placeholder screens: game options, leaderboards, and tables. No games are built yet.</desc>
+  <desc id="dsc">A console-style game menu that slides right between three placeholder screens: game options, leaderboards, and tables. No games are built yet.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .s1, .s2, .s3 { animation: 30s ease-in-out infinite; }
@@ -9,28 +9,28 @@
     .s3 { animation-name: screen3; }
     @keyframes screen1 {
       0%, 30% { transform: translateX(0); }
-      32%, 32.01% { transform: translateX(-560px); }
-      32.02%, 96% { transform: translateX(560px); }
+      32%, 32.01% { transform: translateX(-720px); }
+      32.02%, 96% { transform: translateX(720px); }
       98%, 100% { transform: translateX(0); }
     }
     @keyframes screen2 {
-      0%, 30% { transform: translateX(560px); }
+      0%, 30% { transform: translateX(720px); }
       32%, 62% { transform: translateX(0); }
-      64%, 64.01% { transform: translateX(-560px); }
-      64.02%, 100% { transform: translateX(560px); }
+      64%, 64.01% { transform: translateX(-720px); }
+      64.02%, 100% { transform: translateX(720px); }
     }
     @keyframes screen3 {
-      0%, 62% { transform: translateX(560px); }
+      0%, 62% { transform: translateX(720px); }
       64%, 94% { transform: translateX(0); }
-      96%, 96.01% { transform: translateX(-560px); }
-      96.02%, 100% { transform: translateX(560px); }
+      96%, 96.01% { transform: translateX(-720px); }
+      96.02%, 100% { transform: translateX(720px); }
     }
-    .cursor { animation: scan 6s steps(1) infinite; }
+    .cursor { animation: scan 8s steps(1) infinite; }
     @keyframes scan {
       0%, 24% { transform: translateY(0); }
-      25%, 49% { transform: translateY(40px); }
-      50%, 74% { transform: translateY(80px); }
-      75%, 100% { transform: translateY(120px); }
+      25%, 49% { transform: translateY(52px); }
+      50%, 74% { transform: translateY(104px); }
+      75%, 100% { transform: translateY(156px); }
     }
     .d1, .d2, .d3 { animation: 30s steps(1) infinite; }
     .d1 { animation-name: dot1; }
@@ -53,101 +53,107 @@
     }
   </style>
 
-  <rect x="1" y="1" width="518" height="298" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="1" y="1" width="718" height="418" rx="24" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
 
   <defs>
     <clipPath id="view">
-      <rect x="2" y="2" width="516" height="296" rx="19"/>
+      <rect x="2" y="2" width="716" height="416" rx="23"/>
     </clipPath>
   </defs>
 
-  <text x="40" y="42" fill="#8b949e" font-size="11" letter-spacing="2.4">GAME MENU</text>
-  <text x="480" y="42" fill="#6e7681" font-size="10" text-anchor="end">NO GAMES YET</text>
-  <line x1="40" y1="54" x2="480" y2="54" stroke="#21262d" stroke-width="1"/>
+  <text x="48" y="48" fill="#8b949e" font-size="14" letter-spacing="3">GAME MENU</text>
+  <text x="672" y="48" fill="#6e7681" font-size="12" text-anchor="end">NO GAMES YET</text>
+  <line x1="48" y1="64" x2="672" y2="64" stroke="#21262d" stroke-width="1"/>
 
   <g clip-path="url(#view)">
 
   <!-- Screen 1: game options -->
   <g class="s1">
-    <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">GAME OPTIONS</text>
+    <text x="48" y="96" fill="#58a6ff" font-size="13" letter-spacing="2">GAME OPTIONS</text>
     <g class="cursor">
-      <rect x="40" y="84" width="440" height="32" rx="8" fill="#1f6feb" opacity=".22" stroke="#388bfd" stroke-width="1"/>
-      <polygon points="54,94 64,100 54,106" fill="#58a6ff"/>
+      <rect x="48" y="112" width="624" height="40" rx="10" fill="#1f6feb" opacity=".22" stroke="#388bfd" stroke-width="1"/>
+      <polygon points="64,124 76,132 64,140" fill="#58a6ff"/>
     </g>
-    <g font-size="13" fill="#e6edf3">
-      <text x="76" y="105">01  PLACEHOLDER</text>
-      <text x="76" y="145">02  PLACEHOLDER</text>
-      <text x="76" y="185">03  PLACEHOLDER</text>
-      <text x="76" y="225">04  PLACEHOLDER</text>
+    <g font-size="16" fill="#e6edf3">
+      <text x="96" y="138">01  PLACEHOLDER</text>
+      <text x="96" y="190">02  PLACEHOLDER</text>
+      <text x="96" y="242">03  PLACEHOLDER</text>
+      <text x="96" y="294">04  PLACEHOLDER</text>
     </g>
-    <g font-size="10" fill="#6e7681" text-anchor="end">
-      <text x="468" y="104">COMING SOON</text>
-      <text x="468" y="144">COMING SOON</text>
-      <text x="468" y="184">COMING SOON</text>
-      <text x="468" y="224">COMING SOON</text>
+    <g font-size="12" fill="#6e7681" text-anchor="end">
+      <text x="656" y="137">COMING SOON</text>
+      <text x="656" y="189">COMING SOON</text>
+      <text x="656" y="241">COMING SOON</text>
+      <text x="656" y="293">COMING SOON</text>
     </g>
   </g>
 
   <!-- Screen 2: leaderboards -->
   <g class="s2">
-    <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">LEADERBOARDS</text>
-    <g font-size="10" fill="#6e7681">
-      <text x="44" y="96">RANK</text>
-      <text x="100" y="96">PLAYER</text>
-      <text x="476" y="96" text-anchor="end">SCORE</text>
+    <text x="48" y="96" fill="#58a6ff" font-size="13" letter-spacing="2">LEADERBOARDS</text>
+    <g font-size="12" fill="#6e7681">
+      <text x="52" y="124">RANK</text>
+      <text x="140" y="124">PLAYER</text>
+      <text x="668" y="124" text-anchor="end">SCORE</text>
     </g>
-    <line x1="40" y1="102" x2="480" y2="102" stroke="#21262d" stroke-width="1"/>
-    <g font-size="13" fill="#e6edf3">
-      <text x="44" y="128">01</text>
-      <text x="100" y="128">PLACEHOLDER</text>
-      <text x="44" y="168">02</text>
-      <text x="100" y="168">PLACEHOLDER</text>
-      <text x="44" y="208">03</text>
-      <text x="100" y="208">PLACEHOLDER</text>
+    <line x1="48" y1="134" x2="672" y2="134" stroke="#21262d" stroke-width="1"/>
+    <g font-size="16" fill="#e6edf3">
+      <text x="52" y="166">01</text>
+      <text x="140" y="166">PLACEHOLDER</text>
+      <text x="52" y="214">02</text>
+      <text x="140" y="214">PLACEHOLDER</text>
+      <text x="52" y="262">03</text>
+      <text x="140" y="262">PLACEHOLDER</text>
+      <text x="52" y="310">04</text>
+      <text x="140" y="310">PLACEHOLDER</text>
     </g>
-    <g font-size="10" fill="#6e7681" text-anchor="end">
-      <text x="476" y="127">—</text>
-      <text x="476" y="167">—</text>
-      <text x="476" y="207">—</text>
+    <g font-size="12" fill="#6e7681" text-anchor="end">
+      <text x="668" y="165">—</text>
+      <text x="668" y="213">—</text>
+      <text x="668" y="261">—</text>
+      <text x="668" y="309">—</text>
     </g>
-    <line x1="40" y1="138" x2="480" y2="138" stroke="#161b22" stroke-width="1"/>
-    <line x1="40" y1="178" x2="480" y2="178" stroke="#161b22" stroke-width="1"/>
-    <line x1="40" y1="218" x2="480" y2="218" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="180" x2="672" y2="180" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="228" x2="672" y2="228" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="276" x2="672" y2="276" stroke="#161b22" stroke-width="1"/>
   </g>
 
   <!-- Screen 3: tables -->
   <g class="s3">
-    <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">TABLES</text>
-    <g font-size="10" fill="#6e7681">
-      <text x="44" y="96">TABLE</text>
-      <text x="160" y="96">PLAYERS</text>
-      <text x="476" y="96" text-anchor="end">STATUS</text>
+    <text x="48" y="96" fill="#58a6ff" font-size="13" letter-spacing="2">TABLES</text>
+    <g font-size="12" fill="#6e7681">
+      <text x="52" y="124">TABLE</text>
+      <text x="220" y="124">PLAYERS</text>
+      <text x="668" y="124" text-anchor="end">STATUS</text>
     </g>
-    <line x1="40" y1="102" x2="480" y2="102" stroke="#21262d" stroke-width="1"/>
-    <g font-size="13" fill="#e6edf3">
-      <text x="44" y="128">01</text>
-      <text x="160" y="128">PLACEHOLDER</text>
-      <text x="44" y="168">02</text>
-      <text x="160" y="168">PLACEHOLDER</text>
-      <text x="44" y="208">03</text>
-      <text x="160" y="208">PLACEHOLDER</text>
+    <line x1="48" y1="134" x2="672" y2="134" stroke="#21262d" stroke-width="1"/>
+    <g font-size="16" fill="#e6edf3">
+      <text x="52" y="166">01</text>
+      <text x="220" y="166">PLACEHOLDER</text>
+      <text x="52" y="214">02</text>
+      <text x="220" y="214">PLACEHOLDER</text>
+      <text x="52" y="262">03</text>
+      <text x="220" y="262">PLACEHOLDER</text>
+      <text x="52" y="310">04</text>
+      <text x="220" y="310">PLACEHOLDER</text>
     </g>
-    <g font-size="10" fill="#6e7681" text-anchor="end">
-      <text x="476" y="127">EMPTY</text>
-      <text x="476" y="167">EMPTY</text>
-      <text x="476" y="207">EMPTY</text>
+    <g font-size="12" fill="#6e7681" text-anchor="end">
+      <text x="668" y="165">EMPTY</text>
+      <text x="668" y="213">EMPTY</text>
+      <text x="668" y="261">EMPTY</text>
+      <text x="668" y="309">EMPTY</text>
     </g>
-    <line x1="40" y1="138" x2="480" y2="138" stroke="#161b22" stroke-width="1"/>
-    <line x1="40" y1="178" x2="480" y2="178" stroke="#161b22" stroke-width="1"/>
-    <line x1="40" y1="218" x2="480" y2="218" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="180" x2="672" y2="180" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="228" x2="672" y2="228" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="276" x2="672" y2="276" stroke="#161b22" stroke-width="1"/>
   </g>
 
   </g>
 
-  <line x1="40" y1="256" x2="480" y2="256" stroke="#21262d" stroke-width="1"/>
-  <circle class="d1" cx="248" cy="271" r="4" fill="#58a6ff"/>
-  <circle class="d2" cx="262" cy="271" r="4" fill="#30363d"/>
-  <circle class="d3" cx="276" cy="271" r="4" fill="#30363d"/>
-  <text x="40" y="275" fill="#8b949e" font-size="11">▸ Placeholders only</text>
-  <text x="480" y="275" fill="#6e7681" font-size="10" text-anchor="end">3 SCREENS</text>
+  <line x1="48" y1="360" x2="672" y2="360" stroke="#21262d" stroke-width="1"/>
+  <circle class="d1" cx="346" cy="384" r="5" fill="#58a6ff"/>
+  <circle class="d2" cx="364" cy="384" r="5" fill="#30363d"/>
+  <circle class="d3" cx="382" cy="384" r="5" fill="#30363d"/>
+  <text x="48" y="388" fill="#8b949e" font-size="13">▸ Placeholders only</text>
+  <text x="672" y="388" fill="#6e7681" font-size="12" text-anchor="end">3 SCREENS</text>
 </svg>
