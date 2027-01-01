@@ -391,6 +391,29 @@ class MahjongTest(unittest.TestCase):
         self.assertEqual(s["wall"], [])
         self.assertEqual(s["phase"], "discard")
 
+    def test_board_shows_only_current_hand_wall_and_discards(self):
+        from games import svg
+        s = GAMES["mahjong"].new(seed=3)
+        s["discards"][0] = ["1m", "2m", "3m", "4m", "5m", "6m"]
+        s["discards"][2] = ["E", "S"]
+        s["melds"][1] = [["1p", "1p", "1p"]]
+        s["turn"] = 1
+        out = svg.board_svg("mahjong", s)
+        self.assertIn("YOUR TILES", out)
+        self.assertEqual(out.count("YOUR TILES"), 1)
+        self.assertEqual(out.count("— HIDDEN"), 3)
+        # face-up tiles = current hand + melds + flowers + discards
+        faces = len(s["hands"][1]) + 3 + sum(len(f) for f in s["flowers"]) + 8
+        self.assertEqual(out.count('fill="#fbf6e8"'), faces)
+        # face-down tiles = wall + the three hidden hands
+        backs = len(s["wall"]) + sum(len(h) for i, h in enumerate(s["hands"]) if i != 1)
+        self.assertEqual(out.count('fill="#2e7d5b"'), backs)
+        self.assertIn(f"WALL", out)
+        self.assertIn(f">{len(s['wall'])}<", out)
+        self.assertIn("DISCARDS (6)", out)
+        self.assertIn("DISCARDS (2)", out)
+        self.assertIn("萬", out)
+
     def test_ron_and_self_draw(self):
         s = GAMES["mahjong"].new(seed=1)
         s["hands"][0] = ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "R"]

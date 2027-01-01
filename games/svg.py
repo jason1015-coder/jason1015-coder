@@ -614,10 +614,31 @@ def _mahjong_row(x, y, tiles, w, h, gap=2, max_tiles=None, small=False):
     return out
 
 
+def _tile_back(x, y, w, h):
+    """A face-down tile."""
+    return [
+        f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="3" fill="#2e7d5b" '
+        f'stroke="#1b5a41" stroke-width="1"/>',
+        f'<rect x="{x + w * 0.22:.1f}" y="{y + h * 0.22:.1f}" width="{w * 0.56:.1f}" '
+        f'height="{h * 0.56:.1f}" rx="2" fill="none" stroke="#5fb391" stroke-width="1"/>',
+    ]
+
+
+def _mahjong_wrap(x, y, tiles, w, h, gap, per_row, row_gap):
+    """Draw tiles in rows, wrapping after `per_row` tiles."""
+    out = []
+    for i, tile in enumerate(tiles):
+        row, col = divmod(i, per_row)
+        tx = x + col * (w + gap)
+        ty = y + row * (h + row_gap)
+        out.extend(_mahjong_tile(tx, ty, w, h, tile, small=True))
+    return out
+
+
 def mahjong(state):
-    w, h = 980, 590
+    w, h = 980, 824
     seats = ["East", "South", "West", "North"]
-    wall = len(state.get("wall", []))
+    wall = state.get("wall", [])
     turn = state.get("turn", 0)
     round_no = state.get("round", 1)
     phase = state.get("phase", "discard")
@@ -629,7 +650,7 @@ def mahjong(state):
         f'<text x="32" y="38" font-family="{FONT}" font-size="20" font-weight="700" fill="#f0f6fc" '
         f'letter-spacing="1.2">HONG KONG MAHJONG</text>',
     ]
-    info = f"ROUND {round_no}  ·  WALL {wall}  ·  TURN: {seats[turn].upper()}  ·  PHASE: {phase.upper()}"
+    info = f"ROUND {round_no}  ·  WALL {len(wall)}  ·  TURN: {seats[turn].upper()}  ·  PHASE: {phase.upper()}"
     if last:
         info += f"  ·  LAST DISCARD: {last['tile']} ({seats[last['by']]})"
     if state.get("status") != "active":
@@ -637,59 +658,80 @@ def mahjong(state):
     body.append(f'<text x="948" y="37" font-family="{FONT}" font-size="12" fill="#bfe8d8" '
                 f'text-anchor="end">{_t(info)}</text>')
 
+    # Wall panel: face-down tiles left in the wall.
+    wy = 54
+    body.append(f'<rect x="26" y="{wy}" width="928" height="112" rx="10" fill="#14523e" '
+                f'stroke="#1e6b52" stroke-width="1.5"/>')
+    body.append(f'<text x="42" y="{wy + 26}" font-family="{FONT}" font-size="11" fill="#9ed4c0" '
+                f'letter-spacing="1">WALL</text>')
+    body.append(f'<text x="42" y="{wy + 54}" font-family="{FONT}" font-size="20" font-weight="700" '
+                f'fill="#f0f6fc">{len(wall)}</text>')
+    body.append(f'<text x="42" y="{wy + 74}" font-family="{FONT}" font-size="10" fill="#9ed4c0">tiles left</text>')
+    per_row = 50
+    for i in range(len(wall)):
+        row, col = divmod(i, per_row)
+        body.extend(_tile_back(160 + col * 16, wy + 14 + row * 24, 14, 20))
+
+    # Seat panels. Only the seat that must move shows its hand face up.
     for i, name in enumerate(seats):
-        py = 74 + i * 120
+        py = 178 + i * 154
         is_turn = i == turn
         body.append(
-            f'<rect x="26" y="{py}" width="928" height="108" rx="10" '
+            f'<rect x="26" y="{py}" width="928" height="144" rx="10" '
             f'fill="{"#1f7357" if is_turn else "#14523e"}" '
             f'stroke="{"#f2c14e" if is_turn else "#1e6b52"}" stroke-width="{2.5 if is_turn else 1.5}"/>'
         )
-        body.append(f'<text x="42" y="{py + 34}" font-family="{FONT}" font-size="17" font-weight="700" '
+        body.append(f'<text x="42" y="{py + 24}" font-family="{FONT}" font-size="17" font-weight="700" '
                     f'fill="#f0f6fc">{name.upper()}</text>')
         if name == "East":
-            body.append(f'<text x="42" y="{py + 52}" font-family="{FONT}" font-size="10" fill="#9ed4c0">DEALER</text>')
+            body.append(f'<text x="42" y="{py + 42}" font-family="{FONT}" font-size="10" fill="#9ed4c0">DEALER</text>')
         if is_turn:
-            body.append(f'<text x="42" y="{py + 78}" font-family="{FONT}" font-size="16" fill="#f2c14e">▶ turn</text>')
-        # Hand.
-        body.append(f'<text x="116" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
-                    f'letter-spacing="1">HAND</text>')
-        body.extend(_mahjong_row(116, py + 24, state["hands"][i], 22, 36, gap=2, max_tiles=14))
-        # Flowers.
-        body.append(f'<text x="464" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
-                    f'letter-spacing="1">FLOWERS</text>')
-        flowers = flower_sets[i]
-        if flowers:
-            body.extend(_mahjong_row(464, py + 24, flowers, 18, 28, gap=1, max_tiles=8, small=True))
+            body.append(f'<text x="42" y="{py + 64}" font-family="{FONT}" font-size="15" fill="#f2c14e">▶ to move</text>')
+        # Hand: face up for the current seat, face down for the other seats.
+        hand_label = "HAND (" + str(len(state["hands"][i])) + ")" + (" — YOUR TILES" if is_turn else " — HIDDEN")
+        body.append(f'<text x="110" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+                    f'letter-spacing="1">{hand_label}</text>')
+        hand = state["hands"][i]
+        if is_turn:
+            body.extend(_mahjong_wrap(110, py + 22, hand, 26, 38, 2, 14, 4))
         else:
-            body.append(f'<text x="464" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
-        # Melds.
-        body.append(f'<text x="628" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+            for j in range(len(hand)):
+                body.extend(_tile_back(110 + j * 28, py + 22, 26, 38))
+        # Melds (public).
+        body.append(f'<text x="530" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">MELDS</text>')
         meld_tiles = []
         for meld in state["melds"][i]:
             meld_tiles.extend(meld)
         if meld_tiles:
-            body.extend(_mahjong_row(628, py + 24, meld_tiles, 20, 32, gap=1, max_tiles=9, small=True))
+            body.extend(_mahjong_wrap(530, py + 22, meld_tiles, 18, 26, 1, 9, 3))
         else:
-            body.append(f'<text x="628" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
-        # Discards.
-        body.append(f'<text x="830" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
-                    f'letter-spacing="1">DISCARDS</text>')
+            body.append(f'<text x="530" y="{py + 38}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+        # Flowers (public).
+        body.append(f'<text x="712" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+                    f'letter-spacing="1">FLOWERS</text>')
+        flowers = flower_sets[i]
+        if flowers:
+            body.extend(_mahjong_wrap(712, py + 22, flowers, 16, 24, 1, 8, 3))
+        else:
+            body.append(f'<text x="712" y="{py + 38}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+        # Discards (public): show every discarded tile.
         discards = state["discards"][i]
+        body.append(f'<text x="42" y="{py + 96}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+                    f'letter-spacing="1">DISCARDS ({len(discards)})</text>')
         if discards:
-            body.extend(_mahjong_row(830, py + 24, discards, 18, 28, gap=1, max_tiles=5, small=True))
+            body.extend(_mahjong_wrap(126, py + 78, discards, 18, 26, 1, 44, 3))
         else:
-            body.append(f'<text x="830" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+            body.append(f'<text x="126" y="{py + 96}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
 
-    footer = "One action per turn · one turn per player per round · 8 flower tiles in the wall"
+    footer = "Only the seat to move shows its hand · wall and discards are public"
     if state.get("status") != "active":
         winner = state.get("winner") or "Draw"
         footer = f"Game over · Winner: {winner}"
-    body.append(f'<text x="490" y="{h - 25}" font-family="{FONT}" font-size="11" fill="#9ed4c0" '
+    body.append(f'<text x="490" y="{h - 24}" font-family="{FONT}" font-size="11" fill="#9ed4c0" '
                 f'text-anchor="middle">{_t(footer)}</text>')
-    desc = (f"Mahjong table, round {round_no}, wall {wall} tiles, {seats[turn]} to move, "
-            f"phase {phase}.")
+    desc = (f"Mahjong table, round {round_no}, wall {len(wall)} tiles, {seats[turn]} to move, "
+            f"phase {phase}. Only the current seat's hand is shown face up.")
     return _doc(w, h, f"Hong Kong Mahjong table, {seats[turn]} to move", desc, body)
 
 

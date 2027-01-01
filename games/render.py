@@ -46,6 +46,12 @@ def _mahjong_body(state, author_line):
             f"{seats[i]}: " + (" ".join(f"`{t}`" for t in flowers[i]) or "—")
             for i in range(4)
         ))
+    discards = state.get("discards") or [[], [], [], []]
+    lines.append("- Discards — " + " · ".join(
+        f"{seats[i]}: " + (" ".join(f"`{t}`" for t in discards[i]) or "—")
+        for i in range(4)
+    ))
+    lines.append("- Only the seat to move shows its hand. The board shows the wall and all discards.")
     return "\n".join(lines)
 
 
