@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Game Menu: rotating placeholder screens</title>
-  <desc id="dsc">A console-style game menu that slides right between three placeholder screens: game options, leaderboards, and tables. No games are built yet.</desc>
+  <title id="ttl">Game Menu: seven live tables</title>
+  <desc id="dsc">A console-style game menu that slides right between three screens: continuing games with the side to move, leaderboards with no scores yet, and the seven open tables: Go, Xiangqi, Chess, Shogi, Checkers, Four-player chess, and Hong Kong Mahjong.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
     .s1, .s2, .s3 { animation: 30s ease-in-out infinite; }
@@ -62,29 +62,29 @@
   </defs>
 
   <text x="48" y="48" fill="#8b949e" font-size="14" letter-spacing="3">GAME MENU</text>
-  <text x="672" y="48" fill="#6e7681" font-size="12" text-anchor="end">NO GAMES YET</text>
+  <text x="672" y="48" fill="#3fb950" font-size="12" text-anchor="end">7 TABLES OPEN</text>
   <line x1="48" y1="64" x2="672" y2="64" stroke="#21262d" stroke-width="1"/>
 
   <g clip-path="url(#view)">
 
-  <!-- Screen 1: game options -->
+  <!-- Screen 1: continuing games -->
   <g class="s1">
-    <text x="48" y="96" fill="#58a6ff" font-size="13" letter-spacing="2">GAME OPTIONS</text>
+    <text x="48" y="96" fill="#58a6ff" font-size="13" letter-spacing="2">CONTINUING GAMES</text>
     <g class="cursor">
       <rect x="48" y="112" width="624" height="40" rx="10" fill="#1f6feb" opacity=".22" stroke="#388bfd" stroke-width="1"/>
       <polygon points="64,124 76,132 64,140" fill="#58a6ff"/>
     </g>
     <g font-size="16" fill="#e6edf3">
-      <text x="96" y="138">01  PLACEHOLDER</text>
-      <text x="96" y="190">02  PLACEHOLDER</text>
-      <text x="96" y="242">03  PLACEHOLDER</text>
-      <text x="96" y="294">04  PLACEHOLDER</text>
+      <text x="96" y="138">01  CHESS<tspan fill="#6e7681" font-size="12">  ·  WHITE TO MOVE</tspan></text>
+      <text x="96" y="190">02  GO<tspan fill="#6e7681" font-size="12">  ·  BLACK TO MOVE</tspan></text>
+      <text x="96" y="242">03  SHOGI<tspan fill="#6e7681" font-size="12">  ·  BLACK TO MOVE</tspan></text>
+      <text x="96" y="294">04  HONG KONG MAHJONG<tspan fill="#6e7681" font-size="12">  ·  EAST · ROUND 1</tspan></text>
     </g>
-    <g font-size="12" fill="#6e7681" text-anchor="end">
-      <text x="656" y="137">COMING SOON</text>
-      <text x="656" y="189">COMING SOON</text>
-      <text x="656" y="241">COMING SOON</text>
-      <text x="656" y="293">COMING SOON</text>
+    <g font-size="12" fill="#3fb950" text-anchor="end">
+      <text x="656" y="137">CONTINUING</text>
+      <text x="656" y="189">CONTINUING</text>
+      <text x="656" y="241">CONTINUING</text>
+      <text x="656" y="293">CONTINUING</text>
     </g>
   </g>
 
@@ -94,18 +94,18 @@
     <g font-size="12" fill="#6e7681">
       <text x="52" y="124">RANK</text>
       <text x="140" y="124">PLAYER</text>
-      <text x="668" y="124" text-anchor="end">SCORE</text>
+      <text x="668" y="124" text-anchor="end">MOVES</text>
     </g>
     <line x1="48" y1="134" x2="672" y2="134" stroke="#21262d" stroke-width="1"/>
     <g font-size="16" fill="#e6edf3">
       <text x="52" y="166">01</text>
-      <text x="140" y="166">PLACEHOLDER</text>
+      <text x="140" y="166" fill="#6e7681">NO MOVES YET</text>
       <text x="52" y="214">02</text>
-      <text x="140" y="214">PLACEHOLDER</text>
+      <text x="140" y="214" fill="#6e7681">NO MOVES YET</text>
       <text x="52" y="262">03</text>
-      <text x="140" y="262">PLACEHOLDER</text>
+      <text x="140" y="262" fill="#6e7681">NO MOVES YET</text>
       <text x="52" y="310">04</text>
-      <text x="140" y="310">PLACEHOLDER</text>
+      <text x="140" y="310" fill="#6e7681">NO MOVES YET</text>
     </g>
     <g font-size="12" fill="#6e7681" text-anchor="end">
       <text x="668" y="165">—</text>
@@ -122,30 +122,34 @@
   <g class="s3">
     <text x="48" y="96" fill="#58a6ff" font-size="13" letter-spacing="2">TABLES</text>
     <g font-size="12" fill="#6e7681">
-      <text x="52" y="124">TABLE</text>
-      <text x="220" y="124">PLAYERS</text>
+      <text x="52" y="124">GAME</text>
+      <text x="300" y="124">TABLE</text>
       <text x="668" y="124" text-anchor="end">STATUS</text>
     </g>
     <line x1="48" y1="134" x2="672" y2="134" stroke="#21262d" stroke-width="1"/>
-    <g font-size="16" fill="#e6edf3">
-      <text x="52" y="166">01</text>
-      <text x="220" y="166">PLACEHOLDER</text>
-      <text x="52" y="214">02</text>
-      <text x="220" y="214">PLACEHOLDER</text>
-      <text x="52" y="262">03</text>
-      <text x="220" y="262">PLACEHOLDER</text>
-      <text x="52" y="310">04</text>
-      <text x="220" y="310">PLACEHOLDER</text>
+    <g font-size="14" fill="#e6edf3">
+      <text x="52" y="160">01  GO</text>
+      <text x="300" y="160" fill="#6e7681">games/go.md</text>
+      <text x="52" y="194">02  XIANGQI</text>
+      <text x="300" y="194" fill="#6e7681">games/xiangqi.md</text>
+      <text x="52" y="228">03  CHESS</text>
+      <text x="300" y="228" fill="#6e7681">games/chess.md</text>
+      <text x="52" y="262">04  SHOGI</text>
+      <text x="300" y="262" fill="#6e7681">games/shogi.md</text>
+      <text x="52" y="296">05  OTHER 3 TABLES</text>
+      <text x="300" y="296" fill="#6e7681">checkers · 4p chess · mahjong</text>
     </g>
-    <g font-size="12" fill="#6e7681" text-anchor="end">
-      <text x="668" y="165">EMPTY</text>
-      <text x="668" y="213">EMPTY</text>
-      <text x="668" y="261">EMPTY</text>
-      <text x="668" y="309">EMPTY</text>
+    <g font-size="12" fill="#3fb950" text-anchor="end">
+      <text x="668" y="159">ACTIVE</text>
+      <text x="668" y="193">ACTIVE</text>
+      <text x="668" y="227">ACTIVE</text>
+      <text x="668" y="261">ACTIVE</text>
+      <text x="668" y="295">ACTIVE</text>
     </g>
-    <line x1="48" y1="180" x2="672" y2="180" stroke="#161b22" stroke-width="1"/>
-    <line x1="48" y1="228" x2="672" y2="228" stroke="#161b22" stroke-width="1"/>
-    <line x1="48" y1="276" x2="672" y2="276" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="172" x2="672" y2="172" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="206" x2="672" y2="206" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="240" x2="672" y2="240" stroke="#161b22" stroke-width="1"/>
+    <line x1="48" y1="274" x2="672" y2="274" stroke="#161b22" stroke-width="1"/>
   </g>
 
   </g>
@@ -154,6 +158,6 @@
   <circle class="d1" cx="346" cy="384" r="5" fill="#58a6ff"/>
   <circle class="d2" cx="364" cy="384" r="5" fill="#30363d"/>
   <circle class="d3" cx="382" cy="384" r="5" fill="#30363d"/>
-  <text x="48" y="388" fill="#8b949e" font-size="13">▸ Placeholders only</text>
-  <text x="672" y="388" fill="#6e7681" font-size="12" text-anchor="end">3 SCREENS</text>
+  <text x="48" y="388" fill="#8b949e" font-size="13">▸ Play via issues · removed after 5 days idle</text>
+  <text x="672" y="388" fill="#6e7681" font-size="12" text-anchor="end">7 GAMES</text>
 </svg>

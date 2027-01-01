@@ -11,46 +11,34 @@
 ## 🎮 Game Menu
 
 <p align="center">
-  <img src="./game-menu.svg" alt="A game menu that slides between three placeholder screens: game options, leaderboards, and tables" width="720">
+  <img src="./game-menu.svg" alt="A game menu that slides between three screens: continuing games, leaderboards, and the seven open tables" width="720">
 </p>
 
-The menu rotates through three screens: **game options**, **leaderboards** of players, and **tables**. No games are built yet — every screen holds placeholders.
+Seven tables are live, one markdown file each. Play a move by opening a GitHub issue with a title like `chess|move|e2e4`. A bot checks the move, updates the table file, and closes the issue. Any GitHub user can play.
 
-<details>
-  <summary>🕹️ <b>Slot 01</b> — placeholder · coming soon</summary>
+| Game | Table | Start a new table | Move example |
+| :--- | :--- | :--- | :--- |
+| ⚫ **Go** | [games/go.md](games/go.md) | [`go\|new`](issues/new?title=go%7Cnew) | `go\|move\|D4` or `go\|move\|pass` |
+| 🀄 **Xiangqi** | [games/xiangqi.md](games/xiangqi.md) | [`xiangqi\|new`](issues/new?title=xiangqi%7Cnew) | `xiangqi\|move\|h2e2` |
+| ♟️ **Chess** | [games/chess.md](games/chess.md) | [`chess\|new`](issues/new?title=chess%7Cnew) | `chess\|move\|e2e4` |
+| 🎌 **Shogi** | [games/shogi.md](games/shogi.md) | [`shogi\|new`](issues/new?title=shogi%7Cnew) | `shogi\|move\|7g7f`, drop `shogi\|move\|P*5e` |
+| ⚪ **Checkers** | [games/checkers.md](games/checkers.md) | [`checkers\|new`](issues/new?title=checkers%7Cnew) | `checkers\|move\|c3d4` |
+| 🔴 **Four-player chess** | [games/four-player-chess.md](games/four-player-chess.md) | [`four-player-chess\|new`](issues/new?title=four-player-chess%7Cnew) | `four-player-chess\|move\|d2d4` |
+| 🀄 **Hong Kong Mahjong** | [games/mahjong.md](games/mahjong.md) | [`mahjong\|new`](issues/new?title=mahjong%7Cnew) | `mahjong\|move\|discard\|5m` |
 
-  This slot is empty.
-</details>
+**Rules of the tables**
 
-<details>
-  <summary>🕹️ <b>Slot 02</b> — placeholder · coming soon</summary>
+- **Play via issues.** Click the example on a table page, or open an issue with the title `<game>|move|<move>`. The bot replies on the issue and closes it.
+- **5-day rule.** A table with no move for 5 days is removed. Start a new table with `<game>|new`.
+- **One turn at a time.** Colours or seats alternate. The table shows whose turn it is.
+- **Mahjong round rule.** Hong Kong Mahjong allows one turn per player per round. A GitHub user who has already played in the current round (one full cycle of East, South, West, North) cannot play again until the next round.
+- **Four-player chess.** Turn order is Red, Blue, Yellow, Green. A player with no legal move is out. The last player left wins.
 
-  This slot is empty.
-</details>
+**How it works**
 
-<details>
-  <summary>🕹️ <b>Slot 03</b> — placeholder · coming soon</summary>
-
-  This slot is empty.
-</details>
-
-<details>
-  <summary>🕹️ <b>Slot 04</b> — placeholder · coming soon</summary>
-
-  This slot is empty.
-</details>
-
-<details>
-  <summary>🏆 <b>Leaderboards</b> — placeholder · coming soon</summary>
-
-  No players or scores yet.
-</details>
-
-<details>
-  <summary>🪑 <b>Tables</b> — placeholder · coming soon</summary>
-
-  No open tables yet.
-</details>
+- `games/engine.py` reads the issue title, checks the move with the rules in `games/rules/`, and rewrites the table markdown.
+- `.github/workflows/game-tables.yml` runs on new issues and once a day. It replies on the issue, commits the changed tables, and runs `python3 -m unittest games.test_games`.
+- Each table stores its state in an HTML comment at the top of its markdown file.
 
 ---
 

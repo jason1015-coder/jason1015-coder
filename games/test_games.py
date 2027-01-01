@@ -1,0 +1,492 @@
+"""Verification tests for the seven game engines, the issue handler and the 5-day sweep."""
+
+import os
+import shutil
+import tempfile
+import unittest
+
+from games import engine
+from games.rules import GAMES, apply
+
+NOW = "2027-01-01T12:00:00+00:00"
+LATER = "2027-01-07T12:00:01+00:00"
+
+
+def play(game, state, move, author="tester"):
+    ok, msg, new = apply(game, state, move, author)
+    return ok, msg, new
+
+
+class ChessTest(unittest.TestCase):
+    def test_opening_and_turn_order(self):
+        s = GAMES["chess"].new()
+        ok, msg, s = play("chess", s, "e2e4")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "b")
+        self.assertEqual(s["last_move"], "e2e4")
+        ok, msg, s = play("chess", s, "e7e5")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("chess", s, "e2e4")
+        self.assertFalse(ok)
+        self.assertIn("Illegal", msg)
+
+    def test_castling_en_passant_promotion(self):
+        s = GAMES["chess"].new()
+        for mv in ["e2e3", "e7e6", "g1f3", "b8c6", "f1e2", "g8f6", "e1g1"]:
+            ok, msg, s = play("chess", s, mv)
+            self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][7][6], "K")
+        # en passant: white d2d4, black e7e5? build directly
+        s = GAMES["chess"].new()
+        for mv in ["e2e4", "a7a6", "e4e5", "d7d5"]:
+            ok, msg, s = play("chess", s, mv)
+            self.assertTrue(ok, msg)
+        ok, msg, s = play("chess", s, "e5d6")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][2][3], "P")
+        # promotion
+        s = GAMES["chess"].new()
+        s["board"] = [list(r) for r in ["........", "P.......", "........", "........", "........", "........", "........", "k......K"]]
+        s["turn"] = "w"
+        s["castling"] = ""
+        ok, msg, s = play("chess", s, "a7a8q")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][0][0], "Q")
+
+    def test_checkmate(self):
+        s = GAMES["chess"].new()
+        for mv in ["f2f3", "e7e5", "g2g4"]:
+            ok, msg, s = play("chess", s, mv)
+            self.assertTrue(ok, msg)
+        ok, msg, s = play("chess", s, "d8h4")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["status"], "finished")
+        self.assertEqual(s["winner"], "Black")
+        self.assertIn("Checkmate", msg)
+
+
+class XiangqiTest(unittest.TestCase):
+    def test_moves(self):
+        s = GAMES["xiangqi"].new()
+        ok, msg, s = play("xiangqi", s, "h2e2")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("xiangqi", s, "h7e7")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("xiangqi", s, "b0c2")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][2][2], "N")
+        ok, msg, s = play("xiangqi", s, "b9b7")
+        self.assertFalse(ok)
+        ok, msg, s = play("xiangqi", s, "a9a8")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("xiangqi", s, "a0a1")
+        self.assertTrue(ok, msg)
+
+    def test_flying_general(self):
+        s = GAMES["xiangqi"].new()
+        s["board"] = [list(r) for r in [
+            "....K....",
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            ".........",
+            "....k....",
+        ]]
+        s["turn"] = "r"
+        ok, msg, s = play("xiangqi", s, "e0d0")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("xiangqi", s, "e9e8")
+        self.assertTrue(ok, msg)
+
+
+class GoTest(unittest.TestCase):
+    def test_capture_and_pass(self):
+        s = GAMES["go"].new()
+        for mv in ["Q16", "D4", "C4", "R16", "E4", "R4", "D5", "R17"]:
+            ok, msg, s = play("go", s, mv)
+            self.assertTrue(ok, msg)
+        ok, msg, s = play("go", s, "D3")  # black surrounds and captures the white stone at D4
+        self.assertTrue(ok, msg)
+        self.assertIn("Captured 1", msg)
+        self.assertEqual(s["captures"]["B"], 1)
+
+    def test_suicide_and_pass(self):
+        s = GAMES["go"].new()
+        b = [list(r) for r in s["board"]]
+        # black stones around D5 (x=3, y=4): C5, E5, D6, D4
+        b[4][2] = "B"
+        b[4][4] = "B"
+        b[5][3] = "B"
+        b[3][3] = "B"
+        s["board"] = ["".join(r) for r in b]
+        s["turn"] = "W"
+        ok, msg, s = play("go", s, "D5")
+        self.assertFalse(ok, "suicide is illegal")
+        ok, msg, s = play("go", s, "Q16")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("go", s, "Q4")
+        self.assertTrue(ok, msg)
+        # pass ends game
+        s = GAMES["go"].new()
+        ok, msg, s = play("go", s, "pass")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("go", s, "pass")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["status"], "finished")
+
+
+class ShogiTest(unittest.TestCase):
+    def test_moves_and_drops(self):
+        s = GAMES["shogi"].new()
+        ok, msg, s = play("shogi", s, "7g7f")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("shogi", s, "3c3d")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "b")
+        ok, msg, s = play("shogi", s, "7f7e")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("shogi", s, "8c8d")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][4][2], "P")
+        # move the 5g pawn away so a pawn drop on file 5 is possible
+        s["board"][6][4] = "."
+        s["hands"]["b"]["P"] = 1
+        ok, msg, s = play("shogi", s, "P*5e")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][4][4], "P")
+        # nifu: another pawn on file 5 (x=4) is not allowed
+        ok, msg, s = play("shogi", s, "1c1d")
+        self.assertTrue(ok, msg)
+        s["hands"]["b"]["P"] = 1
+        ok, msg, s = play("shogi", s, "P*5d")
+        self.assertFalse(ok)
+        self.assertIn("Two pawns", msg)
+        # forcing promotion: pawn on rank b? test auto promotion on last rank
+        s = GAMES["shogi"].new()
+        s["board"] = [["." for _ in range(9)] for _ in range(9)]
+        s["board"][1][0] = "P"
+        s["board"][8][8] = "k"
+        s["board"][8][0] = "K"
+        s["turn"] = "b"
+        ok, msg, s = play("shogi", s, "9b9a")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][0][0], "+P")
+
+    def test_check_rule(self):
+        s = GAMES["shogi"].new()
+        s["board"] = [["." for _ in range(9)] for _ in range(9)]
+        s["board"][0][4] = "k"  # white king at 5a
+        s["board"][4][4] = "R"  # black rook at 5e
+        s["board"][8][8] = "K"  # black king at 1i
+        s["turn"] = "w"
+        ok, msg, s = play("shogi", s, "5a5b")
+        self.assertFalse(ok, "king cannot stay on the rook file")
+        ok, msg, s = play("shogi", s, "5a4a")
+        self.assertTrue(ok, msg)
+
+
+class CheckersTest(unittest.TestCase):
+    def test_moves_and_forced_capture(self):
+        s = GAMES["checkers"].new()
+        ok, msg, s = play("checkers", s, "c3b4")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "b")
+        ok, msg, s = play("checkers", s, "b6a5")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("checkers", s, "b4c5")
+        self.assertTrue(ok, msg)
+        # black must capture: d6 jumps over c5 to b4
+        ok, msg, s = play("checkers", s, "a5b4")
+        self.assertFalse(ok)
+        ok, msg, s = play("checkers", s, "d6b4")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][4][1], "b")
+
+    def test_capture_and_king(self):
+        s = GAMES["checkers"].new()
+        s["board"] = [["." for _ in range(8)] for _ in range(8)]
+        # rank8 y=0 .. rank1 y=7; dark squares have (file + rank) odd
+        s["board"][5][2] = "w"   # c3
+        s["board"][4][3] = "b"   # d4
+        s["board"][2][5] = "b"   # f6 -> chain jump to g7
+        s["turn"] = "w"
+        caps = GAMES["checkers"].legal_moves(s)
+        self.assertIn("c3e5", caps)
+        self.assertIn("c3e5g7", caps)
+        ok, msg, s = play("checkers", s, "c3d4")
+        self.assertFalse(ok, "capture is forced")
+        ok, msg, s = play("checkers", s, "c3e5g7")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][1][6], "w")
+
+    def test_king_promotion(self):
+        s = GAMES["checkers"].new()
+        s["board"] = [["." for _ in range(8)] for _ in range(8)]
+        s["board"][1][0] = "w"  # a7
+        s["board"][0][7] = "b"
+        s["turn"] = "w"
+        ok, msg, s = play("checkers", s, "a7b8")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["board"][0][1], "W")
+
+
+FP = "four-player-chess"
+
+
+class FourPlayerChessTest(unittest.TestCase):
+    def test_turn_order(self):
+        s = GAMES[FP].new()
+        self.assertEqual(s["turn"], "r")
+        ok, msg, s = play("four-player-chess", s, "d2d4")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "b")
+        ok, msg, s = play("four-player-chess", s, "b11b10")
+        self.assertFalse(ok, "blue must move forward (+file), b11 is rank 11")
+        ok, msg, s = play("four-player-chess", s, "b10c10")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "y")
+        ok, msg, s = play("four-player-chess", s, "e13e12")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "g")
+        ok, msg, s = play("four-player-chess", s, "m10l10")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], "r")
+        ok, msg, s = play("four-player-chess", s, "d4d5")
+        self.assertTrue(ok, msg)
+
+    def test_check_and_illegal_self_check(self):
+        s = GAMES[FP].new()
+        s["board"] = [["." for _ in range(14)] for _ in range(14)]
+        s["board"][13][7] = "rK"  # h1
+        s["board"][0][7] = "bR"   # h14 blue rook
+        s["board"][7][7] = "rR"   # h7 red rook blocks
+        s["alive"] = ["r", "b"]
+        s["turn"] = "r"
+        # moving the blocking rook sideways would expose the red king
+        ok, msg, s = play("four-player-chess", s, "h7g7")
+        self.assertFalse(ok)
+        # moving along the file keeps the block
+        ok, msg, s = play("four-player-chess", s, "h7h8")
+        self.assertTrue(ok, msg)
+
+    def test_elimination_and_win(self):
+        s = GAMES[FP].new()
+        s["board"] = [["." for _ in range(14)] for _ in range(14)]
+        s["board"][10][0] = "rK"   # a4 red king
+        s["board"][1][7] = "rQ"    # h13 red queen
+        s["board"][1][8] = "rR"    # i13 red rook
+        s["board"][0][7] = "bK"    # h14 blue king: in check, all escapes covered
+        s["alive"] = ["r", "b"]
+        s["turn"] = "r"
+        ok, msg, s = play(FP, s, "h13h14")
+        self.assertFalse(ok, "the king cannot be captured")
+        # a quiet red king move keeps the mate
+        ok, msg, s = play(FP, s, "a4b4")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["status"], "finished")
+        self.assertEqual(s["winner"], "Red")
+
+
+class MahjongTest(unittest.TestCase):
+    def test_deal_and_round_rule(self):
+        s = GAMES["mahjong"].new(seed=3)
+        self.assertEqual(len(s["hands"][0]), 14)
+        self.assertEqual(len(s["hands"][1]), 13)
+        self.assertEqual(len(s["hands"][2]), 13)
+        self.assertEqual(len(s["hands"][3]), 13)
+        self.assertEqual(len(s["wall"]), 136 - 53)
+        t = s["hands"][0][0]
+        ok, msg, s = play("mahjong", s, f"discard|{t}", author="alice")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["phase"], "claim")
+        ok, msg, s = play("mahjong", s, "draw", author="alice")
+        self.assertFalse(ok, "alice already played in round 1")
+        self.assertIn("round", msg.lower())
+        ok, msg, s = play("mahjong", s, "draw", author="bob")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["phase"], "discard")
+        t2 = s["hands"][1][0]
+        ok, msg, s = play("mahjong", s, f"discard|{t2}", author="bob")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], 2)
+        # same user cannot take a second turn in the same round
+        ok, msg, s = play("mahjong", s, "draw", author="alice")
+        self.assertFalse(ok)
+        ok, msg, s = play("mahjong", s, "draw", author="carol")
+        self.assertTrue(ok, msg)
+        t3 = s["hands"][2][0]
+        ok, msg, s = play("mahjong", s, f"discard|{t3}", author="carol")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("mahjong", s, "draw", author="dave")
+        self.assertTrue(ok, msg)
+        t4 = s["hands"][3][0]
+        ok, msg, s = play("mahjong", s, f"discard|{t4}", author="dave")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], 0)
+        self.assertEqual(s["round"], 2)
+        # new round: alice can play again
+        ok, msg, s = play("mahjong", s, "draw", author="alice")
+        self.assertTrue(ok, msg)
+
+    def test_pung_chow_and_win(self):
+        s = GAMES["mahjong"].new(seed=1)
+        s["hands"] = [
+            ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "R"],
+            ["3m", "3m", "1s", "2s", "4s", "5s", "6s", "7p", "8p", "9p", "W", "W", "N"],
+            ["1m", "1m", "1m", "2m", "2m", "2m", "3m", "3m", "3m", "4m", "4m", "4m", "5m"],
+            ["1p", "1p", "1p", "2p", "2p", "2p", "3p", "3p", "3p", "4p", "4p", "4p", "5p"],
+        ]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        ok, msg, s = play("mahjong", s, "discard|3m", author="alice")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["phase"], "claim")
+        ok, msg, s = play("mahjong", s, "pung|3m|1s", author="bob")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["melds"][1], [["3m", "3m", "3m"]])
+        self.assertIn("1s", s["discards"][1])
+        self.assertEqual(s["turn"], 2)
+        # chow test on a fresh crafted state
+        s = GAMES["mahjong"].new(seed=1)
+        s["hands"][0] = ["5p", "5p", "1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "R"]
+        s["hands"][1] = ["4p", "6p", "1s", "2s", "3s", "5s", "6s", "7s", "7p", "9p", "W", "W", "N"]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        ok, msg, s = play("mahjong", s, "discard|5p", author="alice")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("mahjong", s, "chow|5p|1s", author="bob")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["melds"][1], [["4p", "5p", "6p"]])
+        # winning hand checks
+        m = GAMES["mahjong"]
+        self.assertTrue(m.is_winning(["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "R"], 0))
+        self.assertTrue(m.is_winning(["1m", "1m", "2m", "2m", "3p", "3p", "4p", "4p", "5s", "5s", "E", "E", "R", "R"], 0))
+        self.assertTrue(m.is_winning(["1m", "9m", "1p", "9p", "1s", "9s", "E", "S", "W", "N", "R", "F", "B", "E"], 0))
+        self.assertFalse(m.is_winning(["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "F"], 0))
+        self.assertTrue(m.is_winning(["1m", "2m", "3m", "4p", "5p", "6p", "E", "E"], 2))
+
+    def test_ron_and_self_draw(self):
+        s = GAMES["mahjong"].new(seed=1)
+        s["hands"][0] = ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "R"]
+        s["hands"][1] = ["1p", "2p", "3p", "4p", "5p", "6p", "7s", "8s", "9s", "W", "W", "W", "R"]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        ok, msg, s = play("mahjong", s, "win", author="alice")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["status"], "finished")
+        self.assertEqual(s["winner"], "East")
+        s = GAMES["mahjong"].new(seed=1)
+        s["hands"][0] = ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "F"]
+        s["hands"][1] = ["1p", "2p", "3p", "4p", "5p", "6p", "7s", "8s", "9s", "W", "W", "W", "F"]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        ok, msg, s = play("mahjong", s, "discard|F", author="alice")
+        self.assertTrue(ok, msg)
+        ok, msg, s = play("mahjong", s, "ron", author="bob")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["winner"], "South")
+
+
+class EngineTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self._old = engine.GAMES_DIR
+        engine.GAMES_DIR = self.tmp
+        engine.init_tables(now=NOW, seed=5)
+
+    def tearDown(self):
+        engine.GAMES_DIR = self._old
+        shutil.rmtree(self.tmp)
+
+    def test_issue_flow_and_markdown(self):
+        ok, reply, changed = engine.handle_issue("chess|move|e2e4", "alice", now=NOW)
+        self.assertTrue(ok, reply)
+        self.assertTrue(changed)
+        self.assertIn("Move accepted", reply)
+        with open(os.path.join(self.tmp, "chess.md"), encoding="utf-8") as f:
+            md = f.read()
+        self.assertIn("♟", md)
+        self.assertIn("Last move: `e2e4`", md)
+        self.assertIn("@alice", md)
+        self.assertEqual(engine.load_state("chess")["turn"], "b")
+        # rejected move does not change the state
+        ok, reply, changed = engine.handle_issue("chess|move|e2e4", "bob", now=NOW)
+        self.assertFalse(ok)
+        self.assertFalse(changed)
+        self.assertIn("Illegal", reply)
+        self.assertEqual(engine.load_state("chess")["last_move"], "e2e4")
+        # every game table renders and has a valid state block
+        for game in GAMES:
+            path = os.path.join(self.tmp, engine.INFO[game][1] + ".md")
+            self.assertTrue(os.path.exists(path), game)
+            with open(path, encoding="utf-8") as f:
+                text = f.read()
+            self.assertIn("<!-- game-table", text, game)
+            self.assertIn("games/" + engine.INFO[game][1], engine._rel(game))
+            self.assertIsNotNone(engine.load_state(game), game)
+
+    def test_bad_titles(self):
+        ok, reply, changed = engine.handle_issue("hello world", "bob", now=NOW)
+        self.assertFalse(ok)
+        self.assertIn("could not read", reply)
+        ok, reply, changed = engine.handle_issue("chess|move", "bob", now=NOW)
+        self.assertFalse(ok)
+        ok, reply, changed = engine.handle_issue("chess|fly|e2e4", "bob", now=NOW)
+        self.assertFalse(ok)
+        ok, reply, changed = engine.handle_issue("chess|new", "bob", now=NOW)
+        self.assertFalse(ok, "table is active")
+        self.assertIn("already in progress", reply)
+
+    def test_mahjong_issue(self):
+        state = engine.load_state("mahjong")
+        tile = state["hands"][0][0]
+        ok, reply, changed = engine.handle_issue(f"mahjong|move|discard|{tile}", "alice", now=NOW)
+        self.assertTrue(ok, reply)
+        ok, reply, changed = engine.handle_issue("mahjong|move|draw", "alice", now=NOW)
+        self.assertFalse(ok)
+        self.assertIn("round", reply.lower())
+        ok, reply, changed = engine.handle_issue("mahjong|move|draw", "bob", now=NOW)
+        self.assertTrue(ok, reply)
+
+    def test_sweep_removes_after_five_days(self):
+        ok, _, _ = engine.handle_issue("go|move|D4", "alice", now=NOW)
+        self.assertTrue(ok)
+        removed = engine.sweep("2027-01-05T12:00:00+00:00")  # 4 days later
+        self.assertEqual(removed, [])
+        self.assertIsNotNone(engine.load_state("go"))
+        removed = engine.sweep(LATER)  # more than 5 days later
+        games = [g for g, _ in removed]
+        self.assertIn("go", games)
+        self.assertIsNone(engine.load_state("go"))
+        with open(os.path.join(self.tmp, "go.md"), encoding="utf-8") as f:
+            md = f.read()
+        self.assertIn("No active table", md)
+        # a move on an empty table is refused, a new table can start
+        ok, reply, changed = engine.handle_issue("go|move|Q16", "bob", now=LATER)
+        self.assertFalse(ok)
+        self.assertIn("empty", reply)
+        ok, reply, changed = engine.handle_issue("go|new", "bob", now=LATER)
+        self.assertTrue(ok, reply)
+        self.assertIsNotNone(engine.load_state("go"))
+        ok, reply, changed = engine.handle_issue("go|move|Q16", "bob", now=LATER)
+        self.assertTrue(ok, reply)
+        # sweep does not touch fresh tables
+        removed = engine.sweep(LATER)
+        self.assertEqual(removed, [])
+
+    def test_new_table_after_finish(self):
+        state = engine.load_state("chess")
+        state["status"] = "finished"
+        state["winner"] = "White"
+        engine.write_table("chess", state)
+        ok, reply, changed = engine.handle_issue("chess|new", "bob", now=NOW)
+        self.assertTrue(ok, reply)
+        self.assertEqual(engine.load_state("chess")["status"], "active")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
