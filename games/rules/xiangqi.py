@@ -243,7 +243,7 @@ def legal_moves(state):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This xiangqi table is not active. Start a new table with the issue title `xiangqi|new`."
+        return False, "This xiangqi table is not active. It resets to a fresh game after 5 days with no move."
     color = state["turn"]
     raw = move.strip().lower()
     m = MOVE_RE.match(raw)
@@ -270,7 +270,7 @@ def apply(state, move, author=None):
         state["status"] = "finished"
         state["winner"] = "Red" if color == "r" else "Black"
         kind = "Checkmate" if check else "Stalemate (no legal moves)"
-        return True, f"{kind}! {state['winner']} wins. Start a new table with `xiangqi|new`."
+        return True, f"{kind}! {state['winner']} wins."
     return True, f"Move `{raw}` played. {label} to move" + (" — check!" if check else ".")
 
 

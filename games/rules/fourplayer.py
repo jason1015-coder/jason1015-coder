@@ -246,7 +246,7 @@ def _next_alive(order, color, alive):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This four-player chess table is not active. Start a new table with the issue title `four-player-chess|new`."
+        return False, "This four-player chess table is not active. It resets to a fresh game after 5 days with no move."
     color = state["turn"]
     raw = move.strip().lower()
     m = MOVE_RE.match(raw)
@@ -291,7 +291,7 @@ def apply(state, move, author=None):
     if len(alive) == 1:
         state["status"] = "finished"
         state["winner"] = COLORS[alive[0]]
-        return True, f"Move `{moved}` played. " + " ".join(notes) + f" {state['winner']} wins! Start a new table with `four-player-chess|new`."
+        return True, f"Move `{moved}` played. " + " ".join(notes) + f" {state['winner']} wins!"
     state["turn"] = nxt
     state["last_move"] = moved
     check = _in_check(state["board"], nxt, alive)

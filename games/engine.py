@@ -16,6 +16,7 @@ from games import INFO  # noqa: E402
 from games import render as render_mod  # noqa: E402
 from games import svg as svg_mod  # noqa: E402
 from games.rules import GAMES, apply, new_state  # noqa: E402
+from games.rules import mahjong as mahjong_rules  # noqa: E402
 
 STALE_DAYS = 5
 MAX_HISTORY = 20
@@ -97,7 +98,7 @@ def _title_help(game=None):
             "four-player-chess": "`four-player-chess|move|<from><to>` (like `four-player-chess|move|d2d4`)",
             "mahjong": "`mahjong|move|<action>` (like `mahjong|move|draw`, `mahjong|move|discard|5m`)",
         }[game]
-    return "`<game>|move|<move>` or `<game>|new`"
+    return "`<game>|move|<move>`"
 
 
 def handle_issue(title, author, now=None, seed=None):
@@ -111,27 +112,12 @@ def handle_issue(title, author, now=None, seed=None):
         names = ", ".join(GAMES)
         return False, (
             f"❌ @{author} — I could not read this issue title.\n\n"
-            f"Use `<game>|move|<move>` or `<game>|new`.\n\nGames: {names}.\n\n"
+            f"Use `<game>|move|<move>`.\n\nGames: {names}.\n\n"
             f"Example: `chess|move|e2e4`."
         ), False
 
     meta = INFO[game]
     state = load_state(game)
-
-    if cmd == "new":
-        if state is not None and state.get("status") == "active":
-            return False, (
-                f"❌ @{author} — A {meta[0]} table is already in progress. "
-                f"There is only one table per game. Play on it instead: [{_rel(game)}]({_rel(game)}).\n\n"
-                f"A new table can start after the current one ends or is reset."
-            ), False
-        s = seed if game == "mahjong" else None
-        write_table(game, fresh_state(game, now, seed=s))
-        return True, (
-            f"✅ @{author} — A new {meta[0]} table is open.\n\n"
-            f"See the table: [{_rel(game)}]({_rel(game)}).\n\n"
-            f"Play with an issue title like {_title_help(game)}."
-        ), True
 
     if cmd != "move":
         return False, (
@@ -150,8 +136,21 @@ def handle_issue(title, author, now=None, seed=None):
     if state is None:
         return False, (
             f"❌ @{author} — This {meta[0]} table is empty.\n\n"
-            f"Start a new table with an issue titled `{game}|new`."
+            f"Use {_title_help(game)} after the table is ready."
         ), False
+
+    bound = False
+    if game == "mahjong" and state.get("status") == "active":
+        # Bind the account to its seat on the first look, even if the move is rejected.
+        ok_seat, seat_msg, bound = mahjong_rules.ensure_seat(state, author)
+        if not ok_seat:
+            return False, (
+                f"❌ @{author} — {seat_msg}\n\n"
+                f"Table: [{_rel(game)}]({_rel(game)}).\n\n"
+                f"Each account stays in the seat it first looked at until the game ends."
+            ), bound
+        if bound:
+            write_table(game, state)
 
     ok, msg, new = apply(game, state, move, author)
     if not ok:
@@ -159,7 +158,7 @@ def handle_issue(title, author, now=None, seed=None):
             f"❌ @{author} — {msg}\n\n"
             f"Table: [{_rel(game)}]({_rel(game)}).\n\n"
             f"Title format: {_title_help(game)}."
-        ), False
+        ), bound
 
     new["last_activity"] = now
     new.setdefault("history", []).append({"move": move, "by": author, "at": now})

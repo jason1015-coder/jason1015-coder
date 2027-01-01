@@ -125,7 +125,7 @@ def legal_moves(state):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This checkers table is not active. Start a new table with the issue title `checkers|new`."
+        return False, "This checkers table is not active. It resets to a fresh game after 5 days with no move."
     color = state["turn"]
     raw = move.strip().lower().replace(" ", "")
     if not MOVE_RE.match(raw):
@@ -166,7 +166,7 @@ def apply(state, move, author=None):
     if not _all_moves(b, nxt):
         state["status"] = "finished"
         state["winner"] = "White" if color == "w" else "Black"
-        return True, f"{state['winner']} wins! Start a new table with `checkers|new`."
+        return True, f"{state['winner']} wins!"
     return True, f"Move `{state['last_move']}` played. {label} to move."
 
 

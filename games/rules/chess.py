@@ -225,7 +225,7 @@ def legal_moves(state):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This chess table is not active. Start a new table with the issue title `chess|new`."
+        return False, "This chess table is not active. It resets to a fresh game after 5 days with no move."
     color = state["turn"]
     raw = move.strip().lower()
     m = MOVE_RE.match(raw)
@@ -262,9 +262,9 @@ def apply(state, move, author=None):
         state["status"] = "finished"
         if check:
             state["winner"] = "White" if color == "w" else "Black"
-            return True, f"Checkmate! {state['winner']} wins. Start a new table with `chess|new`."
+            return True, f"Checkmate! {state['winner']} wins."
         state["winner"] = None
-        return True, "Stalemate. The game is a draw. Start a new table with `chess|new`."
+        return True, "Stalemate. The game is a draw."
     return True, f"Move `{raw}` played. {label} to move" + (" — check!" if check else ".")
 
 

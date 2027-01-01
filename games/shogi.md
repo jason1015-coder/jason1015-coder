@@ -1,10 +1,10 @@
 # 🎌 Shogi — game table
 
 <!-- game-table
-{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:27:27+00:00","history":[]}
+{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:39:28+00:00","history":[]}
 -->
 
-🟢 **active** · Turn: **Black (sente)** · Last activity: 2027-01-01 19:27:27 UTC
+🟢 **active** · Turn: **Black (sente)** · Last activity: 2027-01-01 19:39:28 UTC
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/jason1015-coder/jason1015-coder/main/games/boards/shogi.svg" alt="Shogi table graphic" width="660">
@@ -36,7 +36,7 @@ Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`
 
 ## Table rules
 
-- **One table per game:** each game has one table file. A new table can start only after the current one ends or is reset.
+- **One table per game:** each game has one table file. A finished table resets to a fresh game after 5 days with no move.
 - **5-day rule:** a table with no move for 5 days is reset to a fresh game.
 - **One move per turn:** the table shows whose turn it is. Colours or seats alternate.
 

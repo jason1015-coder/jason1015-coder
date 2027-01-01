@@ -96,7 +96,7 @@ def legal_moves(state):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This go table is not active. Start a new table with the issue title `go|new`."
+        return False, "This go table is not active. It resets to a fresh game after 5 days with no move."
     raw = move.strip()
     if raw.lower() == "pass":
         state["passes"] += 1
@@ -116,7 +116,7 @@ def apply(state, move, author=None):
                 state["winner"] = None
             return True, (
                 f"Two passes. Game over. Black {black}, White {white + 7.5:g} (komi 7.5). "
-                f"Winner: {state['winner']}. Start a new table with `go|new`."
+                f"Winner: {state['winner']}."
             )
         nxt = "White" if state["turn"] == "W" else "Black"
         return True, f"Pass. {nxt} to move. A second pass ends the game."

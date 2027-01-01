@@ -74,10 +74,10 @@ def _empty(game):
         f'<text x="130" y="112" font-family="{FONT}" font-size="15" fill="#8b949e">'
         f'NO ACTIVE TABLE</text>',
         f'<text x="130" y="140" font-family="{FONT}" font-size="14" fill="#c9d1d9">'
-        f'Start a new table with the issue title {_t(game)}|new.</text>',
+        f'There is one table per game. It resets after 5 days with no move.</text>',
     ]
     return _doc(w, h, f"{name}: no active table",
-                f"{name} has no active table. Open an issue titled {game}|new to start one.", body)
+                f"{name} has no active table. There is one table per game.", body)
 
 
 # --------------------------------------------------------------------------- chess
@@ -644,6 +644,7 @@ def mahjong(state):
     phase = state.get("phase", "discard")
     last = state.get("last_discard")
     flower_sets = state.get("flowers") or [[], [], [], []]
+    seat_users = state.get("seat_users") or [[], [], [], []]
     body = [
         f'<rect width="{w}" height="{h}" fill="#0d1117"/>',
         f'<rect x="12" y="12" width="{w - 24}" height="{h - 24}" rx="18" fill="#17624a" stroke="#2f8a6c" stroke-width="2"/>',
@@ -681,48 +682,52 @@ def mahjong(state):
             f'fill="{"#1f7357" if is_turn else "#14523e"}" '
             f'stroke="{"#f2c14e" if is_turn else "#1e6b52"}" stroke-width="{2.5 if is_turn else 1.5}"/>'
         )
+        name_label = ("▶ " if is_turn else "") + name.upper()
         body.append(f'<text x="42" y="{py + 24}" font-family="{FONT}" font-size="17" font-weight="700" '
-                    f'fill="#f0f6fc">{name.upper()}</text>')
-        if name == "East":
-            body.append(f'<text x="42" y="{py + 42}" font-family="{FONT}" font-size="10" fill="#9ed4c0">DEALER</text>')
-        if is_turn:
-            body.append(f'<text x="42" y="{py + 64}" font-family="{FONT}" font-size="15" fill="#f2c14e">▶ to move</text>')
+                    f'fill="{"#f2c14e" if is_turn else "#f0f6fc"}">{name_label}</text>')
+        owners = seat_users[i] if i < len(seat_users) else []
+        if owners:
+            who = "@" + owners[0] + (f" +{len(owners) - 1}" if len(owners) > 1 else "")
+        else:
+            who = "open seat"
+        tag = ("DEALER · " if name == "East" else "") + who
+        body.append(f'<text x="42" y="{py + 42}" font-family="{FONT}" font-size="9" fill="#bfe8d8">{_t(tag)}</text>')
         # Hand: face up for the current seat, face down for the other seats.
         hand_label = "HAND (" + str(len(state["hands"][i])) + ")" + (" — YOUR TILES" if is_turn else " — HIDDEN")
-        body.append(f'<text x="110" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+        body.append(f'<text x="140" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">{hand_label}</text>')
         hand = state["hands"][i]
         if is_turn:
-            body.extend(_mahjong_wrap(110, py + 22, hand, 26, 38, 2, 14, 4))
+            body.extend(_mahjong_wrap(140, py + 22, hand, 26, 38, 2, 14, 4))
         else:
             for j in range(len(hand)):
-                body.extend(_tile_back(110 + j * 28, py + 22, 26, 38))
+                body.extend(_tile_back(140 + j * 28, py + 22, 26, 38))
         # Melds (public).
-        body.append(f'<text x="530" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+        body.append(f'<text x="545" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">MELDS</text>')
         meld_tiles = []
         for meld in state["melds"][i]:
             meld_tiles.extend(meld)
         if meld_tiles:
-            body.extend(_mahjong_wrap(530, py + 22, meld_tiles, 18, 26, 1, 9, 3))
+            body.extend(_mahjong_wrap(545, py + 22, meld_tiles, 18, 26, 1, 9, 3))
         else:
-            body.append(f'<text x="530" y="{py + 38}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+            body.append(f'<text x="545" y="{py + 38}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
         # Flowers (public).
-        body.append(f'<text x="712" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+        body.append(f'<text x="722" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">FLOWERS</text>')
         flowers = flower_sets[i]
         if flowers:
-            body.extend(_mahjong_wrap(712, py + 22, flowers, 16, 24, 1, 8, 3))
+            body.extend(_mahjong_wrap(722, py + 22, flowers, 16, 24, 1, 8, 3))
         else:
-            body.append(f'<text x="712" y="{py + 38}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+            body.append(f'<text x="722" y="{py + 38}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
         # Discards (public): show every discarded tile.
         discards = state["discards"][i]
         body.append(f'<text x="42" y="{py + 96}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">DISCARDS ({len(discards)})</text>')
         if discards:
-            body.extend(_mahjong_wrap(126, py + 78, discards, 18, 26, 1, 44, 3))
+            body.extend(_mahjong_wrap(140, py + 78, discards, 18, 26, 1, 42, 3))
         else:
-            body.append(f'<text x="126" y="{py + 96}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+            body.append(f'<text x="140" y="{py + 96}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
 
     footer = "Only the seat to move shows its hand · wall and discards are public"
     if state.get("status") != "active":

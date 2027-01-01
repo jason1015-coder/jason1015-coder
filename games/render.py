@@ -52,6 +52,13 @@ def _mahjong_body(state, author_line):
         for i in range(4)
     ))
     lines.append("- Only the seat to move shows its hand. The board shows the wall and all discards.")
+    owners = state.get("seat_users") or [[], [], [], []]
+    lines.append("- Seats — " + " · ".join(
+        f"{seats[i]}: " + (", ".join("@" + u for u in owners[i]) or "open")
+        for i in range(4)
+    ))
+    lines.append("- An account is bound to the seat it first looked at until this game ends. "
+                 "It can only play that seat. One seat can hold many accounts.")
     return "\n".join(lines)
 
 
@@ -149,7 +156,6 @@ def render(game, state, repo=None):
     lines.append("-->")
     lines.append("")
 
-    new_url = new_issue_url(f"{game}|new")
     ex_url = new_issue_url(_example(game))
     menu_url = blob_url("README.md#-game-menu")
 
@@ -159,8 +165,6 @@ def render(game, state, repo=None):
         lines.append("This table is empty. No game has started yet.")
         lines.append("")
         lines.append(f"<p align=\"center\">\n  <img src=\"{boards_url(stem)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
-        lines.append("")
-        lines.append(f"- Start a new table: [`{game}|new`]({new_url})")
         lines.append("")
         lines.append(f"See also: [all tables]({menu_url})")
         lines.append("")
@@ -190,7 +194,7 @@ def render(game, state, repo=None):
         result = f"**Winner: {state['winner']}**" if state.get("winner") else "**Draw**"
         lines.append(f"## 🏁 Game over — {result}")
         lines.append("")
-        lines.append(f"Start a new table: [`{game}|new`]({new_url})")
+        lines.append("The table resets to a fresh game after 5 days with no move.")
         lines.append("")
 
     lines.append("## How to play")
@@ -199,8 +203,6 @@ def render(game, state, repo=None):
     lines.append("")
     lines.append(f"- Play a move (opens a pre-filled issue): [`{_example(game)}`]({ex_url})")
     lines.append("- Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.")
-    if state["status"] != "active":
-        lines.append(f"- Start a new table: [`{game}|new`]({new_url})")
     lines.append("")
     legal = GAMES[game].legal_moves(state) if state["status"] == "active" else []
     if legal:
@@ -218,7 +220,7 @@ def render(game, state, repo=None):
 
     lines.append("## Table rules")
     lines.append("")
-    lines.append("- **One table per game:** each game has one table file. A new table can start only after the current one ends or is reset.")
+    lines.append("- **One table per game:** each game has one table file. A finished table resets to a fresh game after 5 days with no move.")
     lines.append("- **5-day rule:** a table with no move for 5 days is reset to a fresh game.")
     lines.append("- **One move per turn:** the table shows whose turn it is. Colours or seats alternate.")
     if game == "mahjong":

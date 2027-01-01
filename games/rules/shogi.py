@@ -260,7 +260,7 @@ def legal_moves(state):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This shogi table is not active. Start a new table with the issue title `shogi|new`."
+        return False, "This shogi table is not active. It resets to a fresh game after 5 days with no move."
     color = state["turn"]
     raw = move.strip()
     legal = _all_legal(state, color)
@@ -325,7 +325,7 @@ def apply(state, move, author=None):
         state["status"] = "finished"
         state["winner"] = "Black" if color == "b" else "White"
         kind = "Checkmate" if check else "No legal moves"
-        return True, f"{kind}! {state['winner']} wins. Start a new table with `shogi|new`."
+        return True, f"{kind}! {state['winner']} wins."
     note = " (auto-promoted)" if auto_promo else ""
     return True, f"Move `{state['last_move']}` played{note}. {label} to move" + (" — check!" if check else ".")
 

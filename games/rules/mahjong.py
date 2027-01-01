@@ -99,6 +99,7 @@ def new(seed=None):
         "discards": [[], [], [], []],
         "flowers": flowers,
         "wall": wall,
+        "seat_users": [[], [], [], []],
         "last_discard": None,
         "winner": None,
     }
@@ -330,6 +331,29 @@ def _end_turn(state, discarded_tile):
     state["phase"] = "claim"
 
 
+def _bind_seat(state, name):
+    """Bind a GitHub account to the seat to move on its first look. One seat can
+    hold many accounts. A bound account can play only that seat until the game ends."""
+    owners = state.setdefault("seat_users", [[], [], [], []])
+    seat = state["turn"]
+    for i, users in enumerate(owners):
+        if name in users:
+            if i != seat:
+                return False, (f"@{name} is playing as {SEATS[i]} in this game. "
+                               f"You can only play {SEATS[i]}, not {SEATS[seat]}.")
+            return True, None
+    owners[seat].append(name)
+    return True, None
+
+
+def ensure_seat(state, author):
+    """Public seat binding for the engine. Return (ok, message, changed)."""
+    owners = state.setdefault("seat_users", [[], [], [], []])
+    before = [list(users) for users in owners]
+    ok, msg = _bind_seat(state, author or "anonymous")
+    return ok, msg, owners != before
+
+
 def _begin_turn(state, author):
     """Register the user for this turn. Enforce one turn per user per round."""
     name = author or "anonymous"
@@ -347,10 +371,13 @@ def _begin_turn(state, author):
 
 def apply(state, move, author=None):
     if state["status"] != "active":
-        return False, "This mahjong table is not active. Start a new table with the issue title `mahjong|new`."
+        return False, "This mahjong table is not active. It resets to a fresh game after 5 days with no move."
     raw = move.strip()
     parts = [p.strip() for p in raw.split("|")]
     action = parts[0].lower()
+    ok_seat, seat_err = _bind_seat(state, author or "anonymous")
+    if not ok_seat:
+        return False, seat_err
     seat = state["turn"]
     seat_name = SEATS[seat]
     phase = state["phase"]
@@ -373,8 +400,7 @@ def apply(state, move, author=None):
         state["winner"] = seat_name
         state["fan"] = fan
         state["last_move"] = f"win by {author or 'anonymous'}"
-        return True, (f"{seat_name} wins by self-draw with {fan} fan ({_fan_text(items)}). "
-                      f"Start a new table with `mahjong|new`.")
+        return True, f"{seat_name} wins by self-draw with {fan} fan ({_fan_text(items)})."
 
     if phase == "claim":
         last = state["last_discard"]["tile"] if state["last_discard"] else None
@@ -450,8 +476,7 @@ def apply(state, move, author=None):
             state["winner"] = seat_name
             state["fan"] = fan
             state["last_move"] = f"ron on {last} by {author or 'anonymous'}"
-            return True, (f"{seat_name} wins on `{last}` with {fan} fan ({_fan_text(items)}). "
-                          f"Start a new table with `mahjong|new`.")
+            return True, f"{seat_name} wins on `{last}` with {fan} fan ({_fan_text(items)})."
 
         if action == "draw":
             js = _begin_turn(state, author)
@@ -464,7 +489,7 @@ def apply(state, move, author=None):
                 state["status"] = "finished"
                 state["winner"] = None
                 state["last_move"] = "draw (wall empty)"
-                return True, "The wall is empty. The hand is a draw. Start a new table with `mahjong|new`."
+                return True, "The wall is empty. The hand is a draw."
             state["phase"] = "discard"
             state["last_move"] = "draw"
             note = f" {seat_name} also takes {got_flowers} flower tile(s) and draws a replacement." if got_flowers else ""

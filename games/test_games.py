@@ -307,8 +307,8 @@ class MahjongTest(unittest.TestCase):
         self.assertTrue(ok, msg)
         self.assertEqual(s["phase"], "claim")
         ok, msg, s = play("mahjong", s, "draw", author="alice")
-        self.assertFalse(ok, "alice already played in round 1")
-        self.assertIn("round", msg.lower())
+        self.assertFalse(ok, "alice is bound to East")
+        self.assertIn("only play East", msg)
         ok, msg, s = play("mahjong", s, "draw", author="bob")
         self.assertTrue(ok, msg)
         self.assertEqual(s["phase"], "discard")
@@ -316,9 +316,10 @@ class MahjongTest(unittest.TestCase):
         ok, msg, s = play("mahjong", s, f"discard|{t2}", author="bob")
         self.assertTrue(ok, msg)
         self.assertEqual(s["turn"], 2)
-        # same user cannot take a second turn in the same round
+        # alice stays bound to East and cannot act on West's turn
         ok, msg, s = play("mahjong", s, "draw", author="alice")
         self.assertFalse(ok)
+        self.assertIn("only play East", msg)
         ok, msg, s = play("mahjong", s, "draw", author="carol")
         self.assertTrue(ok, msg)
         t3 = s["hands"][2][0]
@@ -413,6 +414,31 @@ class MahjongTest(unittest.TestCase):
         self.assertIn("DISCARDS (6)", out)
         self.assertIn("DISCARDS (2)", out)
         self.assertIn("萬", out)
+
+    def test_seat_binding_first_look(self):
+        m = GAMES["mahjong"]
+        s = m.new(seed=3)
+        # first look with an invalid move binds the account to the seat to move
+        ok, msg = m.apply(s, "discard|9z", "alice")
+        self.assertFalse(ok)
+        self.assertEqual(s["seat_users"][0], ["alice"])
+        # one seat can hold many accounts
+        ok, msg = m.apply(s, "discard|9z", "bob")
+        self.assertFalse(ok)
+        self.assertEqual(s["seat_users"][0], ["alice", "bob"])
+        # alice (East) cannot play South's turn
+        tile = s["hands"][0][0]
+        ok, msg = m.apply(s, f"discard|{tile}", "bob")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], 1)
+        ok, msg = m.apply(s, "draw", "alice")
+        self.assertFalse(ok)
+        self.assertIn("playing as East", msg)
+        self.assertIn("only play East", msg)
+        # a new account first looking at South binds South
+        ok, msg = m.apply(s, "draw", "carol")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["seat_users"][1], ["carol"])
 
     def test_ron_and_self_draw(self):
         s = GAMES["mahjong"].new(seed=1)
@@ -518,8 +544,8 @@ class EngineTest(unittest.TestCase):
         ok, reply, changed = engine.handle_issue("chess|fly|e2e4", "bob", now=NOW)
         self.assertFalse(ok)
         ok, reply, changed = engine.handle_issue("chess|new", "bob", now=NOW)
-        self.assertFalse(ok, "table is active")
-        self.assertIn("already in progress", reply)
+        self.assertFalse(ok, "there is no new table command")
+        self.assertIn("could not read", reply)
 
     def test_mahjong_issue(self):
         state = engine.load_state("mahjong")
@@ -528,7 +554,7 @@ class EngineTest(unittest.TestCase):
         self.assertTrue(ok, reply)
         ok, reply, changed = engine.handle_issue("mahjong|move|draw", "alice", now=NOW)
         self.assertFalse(ok)
-        self.assertIn("round", reply.lower())
+        self.assertIn("only play East", reply)
         ok, reply, changed = engine.handle_issue("mahjong|move|draw", "bob", now=NOW)
         self.assertTrue(ok, reply)
 
@@ -555,6 +581,30 @@ class EngineTest(unittest.TestCase):
         reset = engine.sweep(LATER)
         self.assertEqual(reset, [])
 
+    def test_mahjong_seat_binding(self):
+        state = engine.load_state("mahjong")
+        tile = state["hands"][0][0]
+        # invalid first look still binds alice to East, and the binding is saved
+        ok, reply, changed = engine.handle_issue("mahjong|move|discard|9z", "alice", now=NOW)
+        self.assertFalse(ok)
+        self.assertTrue(changed)
+        self.assertEqual(engine.load_state("mahjong")["seat_users"][0], ["alice"])
+        # a second account can also bind to the same seat
+        ok, reply, changed = engine.handle_issue("mahjong|move|discard|9z", "bob", now=NOW)
+        self.assertFalse(ok)
+        self.assertEqual(engine.load_state("mahjong")["seat_users"][0], ["alice", "bob"])
+        # bob plays East, then it is South's turn
+        ok, reply, changed = engine.handle_issue(f"mahjong|move|discard|{tile}", "bob", now=NOW)
+        self.assertTrue(ok, reply)
+        # alice is bound to East and cannot play South
+        ok, reply, changed = engine.handle_issue("mahjong|move|draw", "alice", now=NOW)
+        self.assertFalse(ok)
+        self.assertIn("playing as East", reply)
+        # carol first looks at South, binds South, and plays it
+        ok, reply, changed = engine.handle_issue("mahjong|move|draw", "carol", now=NOW)
+        self.assertTrue(ok, reply)
+        self.assertEqual(engine.load_state("mahjong")["seat_users"][1], ["carol"])
+
     def test_legal_move_links_for_every_game(self):
         for game in GAMES:
             state = engine.load_state(game)
@@ -564,13 +614,22 @@ class EngineTest(unittest.TestCase):
                 md = f.read()
             self.assertIn("title=" + game + "%7Cmove%7C", md, game)
 
-    def test_new_table_after_finish(self):
+    def test_no_new_table_links_or_command(self):
+        for game in GAMES:
+            with open(os.path.join(self.tmp, engine.INFO[game][1] + ".md"), encoding="utf-8") as f:
+                md = f.read()
+            self.assertNotIn("Start a new table", md, game)
+            self.assertNotIn("|new", md, game)
         state = engine.load_state("chess")
         state["status"] = "finished"
         state["winner"] = "White"
         engine.write_table("chess", state)
         ok, reply, changed = engine.handle_issue("chess|new", "bob", now=NOW)
-        self.assertTrue(ok, reply)
+        self.assertFalse(ok)
+        self.assertEqual(engine.load_state("chess")["status"], "finished")
+        # a finished table resets after 5 days with no move
+        reset = engine.sweep(LATER)
+        self.assertIn("chess", [g for g, _ in reset])
         self.assertEqual(engine.load_state("chess")["status"], "active")
 
 
