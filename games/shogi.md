@@ -1,20 +1,20 @@
 # 🎌 Shogi — game table
 
 <!-- game-table
-{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:41:10+00:00","history":[]}
+{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:44:50+00:00","history":[]}
 -->
 
-🟢 **active** · Turn: **Black (sente)** · Last activity: 2027-01-01 19:41:10 UTC
+🟢 **active** · Turn: **Sente** · Last activity: 2027-01-01 19:44:50 UTC
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/jason1015-coder/jason1015-coder/main/games/boards/shogi.svg" alt="Shogi table graphic" width="660">
 </p>
 
-Hands — Black (sente): empty · White (gote): empty
+Hands — Sente: empty · Gote: empty
 
 ## How to play
 
-Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`. Add `+` to promote: `shogi|move|7g7f+`. Drops: `shogi|move|P*5e`. Black (sente) moves first. Same-file pawns (nifu) are blocked.
+Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`. Add `+` to promote: `shogi|move|7g7f+`. Drops: `shogi|move|P*5e`. Sente moves first. Same-file pawns (nifu) are blocked.
 
 - Play a move (opens a pre-filled issue): [`shogi|move|7g7f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7g7f)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.

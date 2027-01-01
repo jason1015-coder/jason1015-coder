@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="660" height="760" viewBox="0 0 660 760" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Shogi board, Black (sente) to move</title>
-  <desc id="dsc">Shogi board with Black (sente) to move.</desc>
+  <title id="ttl">Shogi board, Sente to move</title>
+  <desc id="dsc">Shogi board with Sente to move.</desc>
   <rect width="660" height="760" fill="#0d1117"/>
   <rect x="30" y="30" width="600" height="600" rx="6" fill="#8a612f" stroke="#4a3218" stroke-width="2"/>
   <rect x="42" y="42" width="576" height="576" fill="#e8c47a"/>
@@ -136,8 +136,8 @@
   <polygon points="586.0,558.0 611.0,568.0 611.0,612.0 561.0,612.0 561.0,568.0" fill="#f7e4b8" stroke="#3d2a12" stroke-width="1.6"/>
   <text x="586.0" y="588.0" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="27" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">香</text>
   <rect x="30" y="640" width="600" height="92" rx="10" fill="#161b22" stroke="#30363d"/>
-  <text x="48" y="674" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#8b949e">Black (sente)</text>
+  <text x="48" y="674" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#8b949e">Sente</text>
   <text x="180" y="674" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="17" fill="#e6edf3">empty</text>
-  <text x="48" y="706" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#8b949e">White (gote)</text>
+  <text x="48" y="706" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#8b949e">Gote</text>
   <text x="180" y="706" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="17" fill="#e6edf3">empty</text>
 </svg>

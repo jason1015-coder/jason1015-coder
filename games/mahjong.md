@@ -1,10 +1,10 @@
 # 🀄 Hong Kong Mahjong — game table
 
 <!-- game-table
-{"status":"active","turn":0,"round":1,"round_users":[],"turn_user":null,"phase":"discard","hands":[["2m","2m","5m","6m","1p","2p","3s","4s","5s","6s","E","S","N","F"],["1m","6m","1p","4p","5p","6p","1s","5s","7s","7s","8s","W","N"],["3m","4m","7m","7m","9m","2p","3p","5p","7p","2s","9s","9s","R"],["1m","1m","2m","8m","3p","4p","9p","9p","4s","5s","7s","E","B"]],"melds":[[],[],[],[]],"discards":[[],[],[],[]],"flowers":[[],["F1","F2"],[],["F5"]],"wall":["5p","1s","W","F","4p","S","N","7p","7s","7p","B","E","4p","6s","3s","W","7m","8p","E","4m","2s","6m","4s","8s","5s","8m","4s","1p","6p","6p","3s","8s","9m","F7","F","9p","F8","8s","1m","2p","8p","1s","6p","1p","B","5m","3p","8p","9m","8p","3m","2s","8m","7m","2s","R","1s","3s","3m","6s","F3","6m","3p","3m","B","F","7p","4m","5m","5p","S","R","5m","F6","9s","6s","2m","9p","N","S","F4","9s","9m","8m","R","2p","W","4m"],"seat_users":[[],[],[],[]],"last_discard":null,"winner":null,"last_activity":"2027-01-01T19:41:10+00:00","history":[]}
+{"status":"active","turn":0,"round":1,"round_users":[],"turn_user":null,"phase":"discard","hands":[["2m","2m","5m","6m","1p","2p","3s","4s","5s","6s","E","S","N","F"],["1m","6m","1p","4p","5p","6p","1s","5s","7s","7s","8s","W","N"],["3m","4m","7m","7m","9m","2p","3p","5p","7p","2s","9s","9s","R"],["1m","1m","2m","8m","3p","4p","9p","9p","4s","5s","7s","E","B"]],"melds":[[],[],[],[]],"discards":[[],[],[],[]],"flowers":[[],["F1","F2"],[],["F5"]],"wall":["5p","1s","W","F","4p","S","N","7p","7s","7p","B","E","4p","6s","3s","W","7m","8p","E","4m","2s","6m","4s","8s","5s","8m","4s","1p","6p","6p","3s","8s","9m","F7","F","9p","F8","8s","1m","2p","8p","1s","6p","1p","B","5m","3p","8p","9m","8p","3m","2s","8m","7m","2s","R","1s","3s","3m","6s","F3","6m","3p","3m","B","F","7p","4m","5m","5p","S","R","5m","F6","9s","6s","2m","9p","N","S","F4","9s","9m","8m","R","2p","W","4m"],"seat_users":[[],[],[],[]],"last_discard":null,"winner":null,"last_activity":"2027-01-01T19:44:50+00:00","history":[]}
 -->
 
-🟢 **active** · Turn: **East (round 1)** · Last activity: 2027-01-01 19:41:10 UTC
+🟢 **active** · Turn: **East (round 1)** · Last activity: 2027-01-01 19:44:50 UTC
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/jason1015-coder/jason1015-coder/main/games/boards/mahjong.svg" alt="Hong Kong Mahjong table graphic" width="980">

@@ -100,7 +100,7 @@ HOW = {
     ),
     "shogi": (
         "Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`. "
-        "Add `+` to promote: `shogi|move|7g7f+`. Drops: `shogi|move|P*5e`. Black (sente) moves first. "
+        "Add `+` to promote: `shogi|move|7g7f+`. Drops: `shogi|move|P*5e`. Sente moves first. "
         "Same-file pawns (nifu) are blocked."
     ),
     "checkers": (
@@ -180,8 +180,8 @@ def render(game, state, repo=None):
         lines.append("")
     elif game == "shogi":
         hand = state["hands"]
-        lines.append("Hands — Black (sente): " + (" ".join(f"{k}×{v}" for k, v in hand["b"].items()) or "empty")
-                     + " · White (gote): " + (" ".join(f"{k}×{v}" for k, v in hand["w"].items()) or "empty"))
+        lines.append("Hands — Sente: " + (" ".join(f"{k}×{v}" for k, v in hand["b"].items()) or "empty")
+                     + " · Gote: " + (" ".join(f"{k}×{v}" for k, v in hand["w"].items()) or "empty"))
         lines.append("")
     elif game == "go":
         lines.append(f"Captures — Black: {state['captures']['B']} · White: {state['captures']['W']} · Komi: 7.5")

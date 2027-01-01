@@ -383,7 +383,7 @@ def shogi(state):
 
     # Hands strip.
     body.append(f'<rect x="30" y="640" width="600" height="92" rx="10" fill="#161b22" stroke="#30363d"/>')
-    for idx, (key, title) in enumerate((("b", "Black (sente)"), ("w", "White (gote)"))):
+    for idx, (key, title) in enumerate((("b", "Sente"), ("w", "Gote"))):
         hand = state.get("hands", {}).get(key, {})
         if hand:
             text = "  ".join(f"{SHOGI_HAND.get(k, k)}×{v}" for k, v in sorted(hand.items()))
@@ -393,7 +393,7 @@ def shogi(state):
         body.append(f'<text x="48" y="{y}" font-family="{FONT}" font-size="14" fill="#8b949e">{title}</text>')
         body.append(f'<text x="180" y="{y}" font-family="{CJK_FONT}" font-size="17" fill="#e6edf3">{_t(text)}</text>')
 
-    turn = "Black (sente)" if state.get("turn") == "b" else "White (gote)"
+    turn = "Sente" if state.get("turn") == "b" else "Gote"
     return _doc(w, h, f"Shogi board, {turn} to move",
                 f"Shogi board with {turn} to move" + (f", last move {last}" if last else "") + ".", body)
 

@@ -3,15 +3,15 @@
 import re
 
 START = [
-    "lnsgkgsnl",  # rank a (white back rank)
-    ".r.....b.",  # rank b: white rook 8b, bishop 2b
+    "lnsgkgsnl",  # rank a (gote back rank)
+    ".r.....b.",  # rank b: gote rook 8b, bishop 2b
     "ppppppppp",  # rank c
     ".........",
     ".........",
     ".........",
     "PPPPPPPPP",  # rank g
-    ".B.....R.",  # rank h: black bishop 8h, rook 2h
-    "LNSGKGSNL",  # rank i (black back rank)
+    ".B.....R.",  # rank h: sente bishop 8h, rook 2h
+    "LNSGKGSNL",  # rank i (sente back rank)
 ]
 FILES = "123456789"
 RANKS = "abcdefghi"
@@ -30,7 +30,7 @@ KING = GOLD + [(1, 1), (-1, 1)]
 PROMOTABLE = "PLNSBR"
 
 
-def _is_black(p):
+def _is_sente(p):
     return p.isupper()
 
 
@@ -45,7 +45,7 @@ def _base(p):
 def new():
     return {
         "status": "active",
-        "turn": "b",  # black (sente) first
+        "turn": "b",  # sente first
         "board": [list(row) for row in START],  # board[y][x], y=0 is rank a (top)
         "hands": {"b": {}, "w": {}},
         "winner": None,
@@ -66,8 +66,8 @@ def _inside(x, y):
 
 def _piece_moves(p, x, y):
     """Pseudo moves for a piece sitting at (x, y). Returns (targets, sliding)."""
-    black = _is_black(p)
-    sym = 1 if black else -1
+    sente = _is_sente(p)
+    sym = 1 if sente else -1
     base = _base(p)
     prom = _promoted(p)
     if base == "K":
@@ -113,7 +113,7 @@ def _pseudo_board(state, color):
     for y in range(9):
         for x in range(9):
             p = board[y][x]
-            if p == "." or _is_black(p) != (color == "b"):
+            if p == "." or _is_sente(p) != (color == "b"):
                 continue
             targets, slide = _piece_moves(p, x, y)
             base = _base(p)
@@ -122,7 +122,7 @@ def _pseudo_board(state, color):
                 nx, ny = tx, ty
                 while _inside(nx, ny):
                     t = board[ny][nx]
-                    if t != "." and _is_black(t) == (color == "b"):
+                    if t != "." and _is_sente(t) == (color == "b"):
                         break
                     choices = [False]
                     if can_prom and (_zones(color, y) or _zones(color, ny)):
@@ -153,7 +153,7 @@ def _attacked(board, tx, ty, by):
     for y in range(9):
         for x in range(9):
             p = board[y][x]
-            if p == "." or _is_black(p) != (by == "b"):
+            if p == "." or _is_sente(p) != (by == "b"):
                 continue
             targets, slide = _piece_moves(p, x, y)
             for ax, ay in targets:
@@ -187,7 +187,7 @@ def _do_board_move(state, x1, y1, x2, y2, promote):
     hands = {k: dict(v) for k, v in state["hands"].items()}
     if captured != ".":
         base = _base(captured)
-        side = "b" if _is_black(p) else "w"
+        side = "b" if _is_sente(p) else "w"
         hands[side][base] = hands[side].get(base, 0) + 1
     return b, hands, captured
 
@@ -319,11 +319,11 @@ def apply(state, move, author=None):
     state["last_move_by"] = author
     state["turn"] = "w" if color == "b" else "b"
     nxt = state["turn"]
-    label = "Black (sente)" if nxt == "b" else "White (gote)"
+    label = "Sente" if nxt == "b" else "Gote"
     check = _in_check(state["board"], nxt)
     if not _all_legal(state, nxt):
         state["status"] = "finished"
-        state["winner"] = "Black" if color == "b" else "White"
+        state["winner"] = "Sente" if color == "b" else "Gote"
         kind = "Checkmate" if check else "No legal moves"
         return True, f"{kind}! {state['winner']} wins."
     note = " (auto-promoted)" if auto_promo else ""
@@ -331,4 +331,4 @@ def apply(state, move, author=None):
 
 
 def turn_name(state):
-    return "Black (sente)" if state["turn"] == "b" else "White (gote)"
+    return "Sente" if state["turn"] == "b" else "Gote"
