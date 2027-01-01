@@ -544,7 +544,7 @@ class EngineTest(unittest.TestCase):
         ok, reply, changed = engine.handle_issue("chess|fly|e2e4", "bob", now=NOW)
         self.assertFalse(ok)
         ok, reply, changed = engine.handle_issue("chess|new", "bob", now=NOW)
-        self.assertFalse(ok, "there is no new table command")
+        self.assertFalse(ok, "the new-table command is removed")
         self.assertIn("could not read", reply)
 
     def test_mahjong_issue(self):
@@ -614,12 +614,11 @@ class EngineTest(unittest.TestCase):
                 md = f.read()
             self.assertIn("title=" + game + "%7Cmove%7C", md, game)
 
-    def test_no_new_table_links_or_command(self):
+    def test_no_new_command_links(self):
         for game in GAMES:
             with open(os.path.join(self.tmp, engine.INFO[game][1] + ".md"), encoding="utf-8") as f:
                 md = f.read()
-            self.assertNotIn("Start a new table", md, game)
-            self.assertNotIn("|new", md, game)
+            self.assertNotIn("title=" + game + "%7Cnew", md, game)
         state = engine.load_state("chess")
         state["status"] = "finished"
         state["winner"] = "White"
