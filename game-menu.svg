@@ -1,41 +1,136 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="288" viewBox="0 0 520 288" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Game Menu: four empty placeholder slots</title>
-  <desc id="dsc">A console-style game menu with four placeholder slots. No games are built yet.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="300" viewBox="0 0 520 300" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Game Menu: rotating placeholder screens</title>
+  <desc id="dsc">A console-style game menu that rotates between three placeholder screens: game options, leaderboards, and tables. No games are built yet.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .cursor { animation: scan 8s steps(1) infinite; }
+    .s1, .s2, .s3 { animation: 15s steps(1) infinite; }
+    .s1 { animation-name: screen1; }
+    .s2 { animation-name: screen2; }
+    .s3 { animation-name: screen3; }
+    @keyframes screen1 {
+      0%, 33.33% { opacity: 1; }
+      33.34%, 100% { opacity: 0; }
+    }
+    @keyframes screen2 {
+      0%, 33.33% { opacity: 0; }
+      33.34%, 66.66% { opacity: 1; }
+      66.67%, 100% { opacity: 0; }
+    }
+    @keyframes screen3 {
+      0%, 66.66% { opacity: 0; }
+      66.67%, 100% { opacity: 1; }
+    }
+    .cursor { animation: scan 6s steps(1) infinite; }
     @keyframes scan {
       0%, 24% { transform: translateY(0); }
       25%, 49% { transform: translateY(40px); }
       50%, 74% { transform: translateY(80px); }
       75%, 100% { transform: translateY(120px); }
     }
+    .d1, .d2, .d3 { animation: 15s steps(1) infinite; }
+    .d1 { animation-name: dot1; }
+    .d2 { animation-name: dot2; }
+    .d3 { animation-name: dot3; }
+    @keyframes dot1 {
+      0%, 33.33% { fill: #58a6ff; }
+      33.34%, 100% { fill: #30363d; }
+    }
+    @keyframes dot2 {
+      0%, 33.33% { fill: #30363d; }
+      33.34%, 66.66% { fill: #58a6ff; }
+      66.67%, 100% { fill: #30363d; }
+    }
+    @keyframes dot3 {
+      0%, 66.66% { fill: #30363d; }
+      66.67%, 100% { fill: #58a6ff; }
+    }
   </style>
 
-  <rect x="1" y="1" width="518" height="286" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <rect x="1" y="1" width="518" height="298" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
 
   <text x="40" y="42" fill="#8b949e" font-size="11" letter-spacing="2.4">GAME MENU</text>
   <text x="480" y="42" fill="#6e7681" font-size="10" text-anchor="end">NO GAMES YET</text>
   <line x1="40" y1="54" x2="480" y2="54" stroke="#21262d" stroke-width="1"/>
 
-  <g class="cursor">
-    <rect x="40" y="66" width="440" height="32" rx="8" fill="#1f6feb" opacity=".22" stroke="#388bfd" stroke-width="1"/>
-    <polygon points="54,76 64,82 54,88" fill="#58a6ff"/>
+  <!-- Screen 1: game options -->
+  <g class="s1">
+    <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">GAME OPTIONS</text>
+    <g class="cursor">
+      <rect x="40" y="84" width="440" height="32" rx="8" fill="#1f6feb" opacity=".22" stroke="#388bfd" stroke-width="1"/>
+      <polygon points="54,94 64,100 54,106" fill="#58a6ff"/>
+    </g>
+    <g font-size="13" fill="#e6edf3">
+      <text x="76" y="105">01  PLACEHOLDER</text>
+      <text x="76" y="145">02  PLACEHOLDER</text>
+      <text x="76" y="185">03  PLACEHOLDER</text>
+      <text x="76" y="225">04  PLACEHOLDER</text>
+    </g>
+    <g font-size="10" fill="#6e7681" text-anchor="end">
+      <text x="468" y="104">COMING SOON</text>
+      <text x="468" y="144">COMING SOON</text>
+      <text x="468" y="184">COMING SOON</text>
+      <text x="468" y="224">COMING SOON</text>
+    </g>
   </g>
 
-  <g font-size="13" fill="#e6edf3">
-    <text x="76" y="87">01  PLACEHOLDER</text>
-    <text x="76" y="127">02  PLACEHOLDER</text>
-    <text x="76" y="167">03  PLACEHOLDER</text>
-    <text x="76" y="207">04  PLACEHOLDER</text>
-  </g>
-  <g font-size="10" fill="#6e7681" text-anchor="end">
-    <text x="468" y="86">COMING SOON</text>
-    <text x="468" y="126">COMING SOON</text>
-    <text x="468" y="166">COMING SOON</text>
-    <text x="468" y="206">COMING SOON</text>
+  <!-- Screen 2: leaderboards -->
+  <g class="s2" opacity="0">
+    <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">LEADERBOARDS</text>
+    <g font-size="10" fill="#6e7681">
+      <text x="44" y="96">RANK</text>
+      <text x="100" y="96">PLAYER</text>
+      <text x="476" y="96" text-anchor="end">SCORE</text>
+    </g>
+    <line x1="40" y1="102" x2="480" y2="102" stroke="#21262d" stroke-width="1"/>
+    <g font-size="13" fill="#e6edf3">
+      <text x="44" y="128">01</text>
+      <text x="100" y="128">PLACEHOLDER</text>
+      <text x="44" y="168">02</text>
+      <text x="100" y="168">PLACEHOLDER</text>
+      <text x="44" y="208">03</text>
+      <text x="100" y="208">PLACEHOLDER</text>
+    </g>
+    <g font-size="10" fill="#6e7681" text-anchor="end">
+      <text x="476" y="127">—</text>
+      <text x="476" y="167">—</text>
+      <text x="476" y="207">—</text>
+    </g>
+    <line x1="40" y1="138" x2="480" y2="138" stroke="#161b22" stroke-width="1"/>
+    <line x1="40" y1="178" x2="480" y2="178" stroke="#161b22" stroke-width="1"/>
+    <line x1="40" y1="218" x2="480" y2="218" stroke="#161b22" stroke-width="1"/>
   </g>
 
-  <text x="40" y="252" fill="#8b949e" font-size="11">▸ Select a slot to open it</text>
-  <text x="480" y="252" fill="#6e7681" font-size="10" text-anchor="end">4 SLOTS</text>
+  <!-- Screen 3: tables -->
+  <g class="s3" opacity="0">
+    <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">TABLES</text>
+    <g font-size="10" fill="#6e7681">
+      <text x="44" y="96">TABLE</text>
+      <text x="160" y="96">PLAYERS</text>
+      <text x="476" y="96" text-anchor="end">STATUS</text>
+    </g>
+    <line x1="40" y1="102" x2="480" y2="102" stroke="#21262d" stroke-width="1"/>
+    <g font-size="13" fill="#e6edf3">
+      <text x="44" y="128">01</text>
+      <text x="160" y="128">PLACEHOLDER</text>
+      <text x="44" y="168">02</text>
+      <text x="160" y="168">PLACEHOLDER</text>
+      <text x="44" y="208">03</text>
+      <text x="160" y="208">PLACEHOLDER</text>
+    </g>
+    <g font-size="10" fill="#6e7681" text-anchor="end">
+      <text x="476" y="127">EMPTY</text>
+      <text x="476" y="167">EMPTY</text>
+      <text x="476" y="207">EMPTY</text>
+    </g>
+    <line x1="40" y1="138" x2="480" y2="138" stroke="#161b22" stroke-width="1"/>
+    <line x1="40" y1="178" x2="480" y2="178" stroke="#161b22" stroke-width="1"/>
+    <line x1="40" y1="218" x2="480" y2="218" stroke="#161b22" stroke-width="1"/>
+  </g>
+
+  <line x1="40" y1="256" x2="480" y2="256" stroke="#21262d" stroke-width="1"/>
+  <circle class="d1" cx="248" cy="271" r="4" fill="#58a6ff"/>
+  <circle class="d2" cx="262" cy="271" r="4" fill="#30363d"/>
+  <circle class="d3" cx="276" cy="271" r="4" fill="#30363d"/>
+  <text x="40" y="275" fill="#8b949e" font-size="11">▸ Placeholders only</text>
+  <text x="480" y="275" fill="#6e7681" font-size="10" text-anchor="end">3 SCREENS</text>
 </svg>

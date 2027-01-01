@@ -11,10 +11,10 @@
 ## 🎮 Game Menu
 
 <p align="center">
-  <img src="./game-menu.svg" alt="A game menu with four empty placeholder slots" width="520">
+  <img src="./game-menu.svg" alt="A game menu that rotates between three placeholder screens: game options, leaderboards, and tables" width="520">
 </p>
 
-Pick a slot. No games are built yet — every slot is a placeholder.
+The menu rotates through three screens: **game options**, **leaderboards** of players, and **tables**. No games are built yet — every screen holds placeholders.
 
 <details>
   <summary>🕹️ <b>Slot 01</b> — placeholder · coming soon</summary>
@@ -38,6 +38,18 @@ Pick a slot. No games are built yet — every slot is a placeholder.
   <summary>🕹️ <b>Slot 04</b> — placeholder · coming soon</summary>
 
   This slot is empty.
+</details>
+
+<details>
+  <summary>🏆 <b>Leaderboards</b> — placeholder · coming soon</summary>
+
+  No players or scores yet.
+</details>
+
+<details>
+  <summary>🪑 <b>Tables</b> — placeholder · coming soon</summary>
+
+  No open tables yet.
 </details>
 
 ---
