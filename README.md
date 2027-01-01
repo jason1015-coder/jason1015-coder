@@ -8,33 +8,37 @@
 
 ---
 
-## 🥚 Star Tamagotchi
-
-A pet lives in this README, and the only food it accepts is a ⭐ — on **this repo only**. Star this repo and it grows.
+## 🎮 Game Menu
 
 <p align="center">
-  <img src="./tamagotchi.svg" alt="A pixel pet that hatches and evolves as stars arrive on this repo" width="520">
+  <img src="./game-menu.svg" alt="A game menu with four empty placeholder slots" width="520">
 </p>
 
-| Total stars | Stage |
-| :---: | :--- |
-| 0 | 🥚 egg — unhatched |
-| 5 | 🐣 hatchling — just out of the shell |
-| 15 | 🐸 sprout — growing fast |
-| 40 | 🐲 chonk — well fed |
-| 100 | 👑 legend — crowned |
+Pick a slot. No games are built yet — every slot is a placeholder.
 
-Stars on any other repo don't count — only this one feeds it. A star here wakes it within seconds, and a five-minute poll catches anything missed.
+<details>
+  <summary>🕹️ <b>Slot 01</b> — placeholder · coming soon</summary>
 
-### 🎮 Taking care of it
+  This slot is empty.
+</details>
 
-| What | How it works |
-| :--- | :--- |
-| **Hunger** | Creeps up slowly — about 3 points a day. Each star fills it back up. |
-| **Play** | Comment `/play` on any issue here. Anyone can play with it; each game makes it a little hungrier. **3 plays a day** max. |
-| **Fatigue** | A 4th play in one day doesn't happen — the attempt wears it out and it naps for a while. |
-| **Sleep** | It sleeps at night (22:00–07:00) and when it's worn out. While asleep it can't play or do anything else. |
-| **Night stars** | A ⭐ that arrives while it sleeps isn't eaten immediately — it's dropped in the bowl and eaten when it wakes. |
+<details>
+  <summary>🕹️ <b>Slot 02</b> — placeholder · coming soon</summary>
+
+  This slot is empty.
+</details>
+
+<details>
+  <summary>🕹️ <b>Slot 03</b> — placeholder · coming soon</summary>
+
+  This slot is empty.
+</details>
+
+<details>
+  <summary>🕹️ <b>Slot 04</b> — placeholder · coming soon</summary>
+
+  This slot is empty.
+</details>
 
 ---
 
@@ -62,7 +66,7 @@ I'm a **hobby developer** who codes because I genuinely enjoy it. Day job is one
 | [**website**](https://github.com/jason1015-coder/website) | 🩶 | Linktree, template portfolio sites |
 | [**particle-game**](https://github.com/jason1015-coder/particle-game) | 🎮 | other turn-based browser board games |
 | [**Project-metropolis** ](https://github.com/jason1015-coder/project-metropolis) | 🩶 | other boring display pages |
-| [the tamagotchi at **my profile** ](https://github.com/jason1015-coder/jason1015-coder) | 🩶 | other boring display pages |
+| [the game menu at **my profile** ](https://github.com/jason1015-coder/jason1015-coder) | 🩶 | other boring display pages |
 
 
 > 🍴 Forked work is not listed above because it is not built from scratch here.
