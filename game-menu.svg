@@ -3,22 +3,27 @@
   <desc id="dsc">A console-style game menu that rotates between three placeholder screens: game options, leaderboards, and tables. No games are built yet.</desc>
   <style>
     text { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .s1, .s2, .s3 { animation: 15s steps(1) infinite; }
+    .s1, .s2, .s3 { animation: 30s ease-in-out infinite; }
     .s1 { animation-name: screen1; }
     .s2 { animation-name: screen2; }
     .s3 { animation-name: screen3; }
     @keyframes screen1 {
-      0%, 33.33% { opacity: 1; }
-      33.34%, 100% { opacity: 0; }
+      0%, 30% { transform: translateX(0); }
+      32%, 32.01% { transform: translateX(-560px); }
+      32.02%, 96% { transform: translateX(560px); }
+      98%, 100% { transform: translateX(0); }
     }
     @keyframes screen2 {
-      0%, 33.33% { opacity: 0; }
-      33.34%, 66.66% { opacity: 1; }
-      66.67%, 100% { opacity: 0; }
+      0%, 30% { transform: translateX(560px); }
+      32%, 62% { transform: translateX(0); }
+      64%, 64.01% { transform: translateX(-560px); }
+      64.02%, 100% { transform: translateX(560px); }
     }
     @keyframes screen3 {
-      0%, 66.66% { opacity: 0; }
-      66.67%, 100% { opacity: 1; }
+      0%, 62% { transform: translateX(560px); }
+      64%, 94% { transform: translateX(0); }
+      96%, 96.01% { transform: translateX(-560px); }
+      96.02%, 100% { transform: translateX(560px); }
     }
     .cursor { animation: scan 6s steps(1) infinite; }
     @keyframes scan {
@@ -27,30 +32,40 @@
       50%, 74% { transform: translateY(80px); }
       75%, 100% { transform: translateY(120px); }
     }
-    .d1, .d2, .d3 { animation: 15s steps(1) infinite; }
+    .d1, .d2, .d3 { animation: 30s steps(1) infinite; }
     .d1 { animation-name: dot1; }
     .d2 { animation-name: dot2; }
     .d3 { animation-name: dot3; }
     @keyframes dot1 {
-      0%, 33.33% { fill: #58a6ff; }
-      33.34%, 100% { fill: #30363d; }
+      0%, 32% { fill: #58a6ff; }
+      32.01%, 98% { fill: #30363d; }
+      98.01%, 100% { fill: #58a6ff; }
     }
     @keyframes dot2 {
-      0%, 33.33% { fill: #30363d; }
-      33.34%, 66.66% { fill: #58a6ff; }
-      66.67%, 100% { fill: #30363d; }
+      0%, 32% { fill: #30363d; }
+      32.01%, 64% { fill: #58a6ff; }
+      64.01%, 100% { fill: #30363d; }
     }
     @keyframes dot3 {
-      0%, 66.66% { fill: #30363d; }
-      66.67%, 100% { fill: #58a6ff; }
+      0%, 64% { fill: #30363d; }
+      64.01%, 96% { fill: #58a6ff; }
+      96.01%, 100% { fill: #30363d; }
     }
   </style>
 
   <rect x="1" y="1" width="518" height="298" rx="20" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
 
+  <defs>
+    <clipPath id="view">
+      <rect x="2" y="2" width="516" height="296" rx="19"/>
+    </clipPath>
+  </defs>
+
   <text x="40" y="42" fill="#8b949e" font-size="11" letter-spacing="2.4">GAME MENU</text>
   <text x="480" y="42" fill="#6e7681" font-size="10" text-anchor="end">NO GAMES YET</text>
   <line x1="40" y1="54" x2="480" y2="54" stroke="#21262d" stroke-width="1"/>
+
+  <g clip-path="url(#view)">
 
   <!-- Screen 1: game options -->
   <g class="s1">
@@ -74,7 +89,7 @@
   </g>
 
   <!-- Screen 2: leaderboards -->
-  <g class="s2" opacity="0">
+  <g class="s2">
     <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">LEADERBOARDS</text>
     <g font-size="10" fill="#6e7681">
       <text x="44" y="96">RANK</text>
@@ -101,7 +116,7 @@
   </g>
 
   <!-- Screen 3: tables -->
-  <g class="s3" opacity="0">
+  <g class="s3">
     <text x="40" y="74" fill="#58a6ff" font-size="10" letter-spacing="1.6">TABLES</text>
     <g font-size="10" fill="#6e7681">
       <text x="44" y="96">TABLE</text>
@@ -125,6 +140,8 @@
     <line x1="40" y1="138" x2="480" y2="138" stroke="#161b22" stroke-width="1"/>
     <line x1="40" y1="178" x2="480" y2="178" stroke="#161b22" stroke-width="1"/>
     <line x1="40" y1="218" x2="480" y2="218" stroke="#161b22" stroke-width="1"/>
+  </g>
+
   </g>
 
   <line x1="40" y1="256" x2="480" y2="256" stroke="#21262d" stroke-width="1"/>
