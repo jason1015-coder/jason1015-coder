@@ -410,7 +410,10 @@ class EngineTest(unittest.TestCase):
         self.assertIn("Move accepted", reply)
         with open(os.path.join(self.tmp, "chess.md"), encoding="utf-8") as f:
             md = f.read()
-        self.assertIn("♟", md)
+        with open(os.path.join(self.tmp, "boards", "chess.svg"), encoding="utf-8") as f:
+            board = f.read()
+        self.assertIn("♟", board)
+        self.assertNotIn("| **8** |", md)
         self.assertIn("Last move: `e2e4`", md)
         self.assertIn("@alice", md)
         self.assertEqual(engine.load_state("chess")["turn"], "b")

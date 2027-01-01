@@ -5,100 +5,12 @@ from urllib.parse import quote
 from . import INFO, svg
 from .rules import GAMES
 
-CHESS_GLYPH = {
-    "K": "♔", "Q": "♕", "R": "♖", "B": "♗", "N": "♘", "P": "♙",
-    "k": "♚", "q": "♛", "r": "♜", "b": "♝", "n": "♞", "p": "♟",
-}
-XIANGQI_GLYPH = {
-    "K": "帥", "A": "仕", "B": "相", "N": "馬", "R": "車", "C": "炮", "P": "兵",
-    "k": "將", "a": "士", "b": "象", "n": "馬", "r": "車", "c": "砲", "p": "卒",
-}
-GO_COLS = "ABCDEFGHJKLMNOPQRST"
 FP_COLORS = {"r": "Red", "b": "Blue", "y": "Yellow", "g": "Green"}
-
-
-def _table(header, rows):
-    out = ["| | " + " | ".join(header) + " |", "| --- | " + " | ".join(["---"] * len(header)) + " |"]
-    for label, cells in rows:
-        out.append(f"| **{label}** | " + " | ".join(cells) + " |")
-    return "\n".join(out)
-
-
-def _chess_board(state):
-    b = state["board"]
-    rows = []
-    for y in range(8):
-        rows.append((str(8 - y), [CHESS_GLYPH.get(b[y][x], "·") for x in range(8)]))
-    return _table(list("abcdefgh"), rows)
-
-
-def _xiangqi_board(state):
-    b = state["board"]
-    rows = []
-    for rank in range(9, -1, -1):
-        rows.append((str(rank), [XIANGQI_GLYPH.get(b[rank][x], "·") for x in range(9)]))
-    return _table(list("abcdefghi"), rows)
-
-
-def _shogi_board(state):
-    b = state["board"]
-
-    def cell(p):
-        if p == ".":
-            return "·"
-        if p.startswith("+"):
-            return "†" + p[1]
-        return p
-
-    rows = []
-    for y in range(9):
-        rows.append(("abcdefghi"[y], [cell(b[y][x]) for x in range(9)]))
-    return _table([str(9 - x) for x in range(9)], rows)
-
-
-def _checkers_board(state):
-    b = state["board"]
-    glyph = {"w": "○", "W": "◎", "b": "●", "B": "◉"}
-    rows = []
-    for y in range(8):
-        rows.append((str(8 - y), [glyph.get(b[y][x], "·") for x in range(8)]))
-    return _table(list("abcdefgh"), rows)
-
-
-def _go_board(state):
-    b = state["board"]
-    glyph = {"B": "●", "W": "○"}
-    rows = []
-    for y in range(18, -1, -1):
-        rows.append((str(y + 1), [glyph.get(b[y][x], "·") for x in range(19)]))
-    return _table(list(GO_COLS), rows)
-
-
-def _fourplayer_board(state):
-    b = state["board"]
-    rows = []
-    for y in range(14):
-        cells = []
-        for x in range(14):
-            code = b[y][x]
-            cells.append("·" if code == "." else code)
-        rows.append((str(14 - y), cells))
-    return _table(list("abcdefghijklmn"), rows)
 
 
 def _mahjong_body(state, author_line):
     seats = ["East", "South", "West", "North"]
     lines = []
-    w = "E" if state["turn"] == 0 else ""
-    lines.append("| Seat | Hand | Melds | Discards |")
-    lines.append("| --- | --- | --- | --- |")
-    for i, name in enumerate(seats):
-        mark = " ▶" if i == state["turn"] else ""
-        hand = " ".join(f"`{t}`" for t in state["hands"][i]) or "—"
-        melds = " ".join("[" + " ".join(m) + "]" for m in state["melds"][i]) or "—"
-        disc = " ".join(f"`{t}`" for t in state["discards"][i]) or "—"
-        lines.append(f"| **{name}{mark}** | {hand} | {melds} | {disc} |")
-    lines.append("")
     lines.append(f"- Wall tiles left: **{len(state['wall'])}**")
     lines.append(f"- Round **{state['round']}** · players in this round: " + (", ".join("@" + u for u in state["round_users"]) or "nobody yet"))
     if state["last_discard"]:
@@ -219,30 +131,18 @@ def render(game, state, repo=None):
 
     if game == "mahjong":
         lines.append(_mahjong_body(state, None))
-    elif game == "chess":
-        lines.append(_chess_board(state))
-    elif game == "xiangqi":
-        lines.append(_xiangqi_board(state))
-    elif game == "shogi":
-        lines.append(_shogi_board(state))
-        hand = state["hands"]
         lines.append("")
+    elif game == "shogi":
+        hand = state["hands"]
         lines.append("Hands — Black (sente): " + (" ".join(f"{k}×{v}" for k, v in hand["b"].items()) or "empty")
                      + " · White (gote): " + (" ".join(f"{k}×{v}" for k, v in hand["w"].items()) or "empty"))
-    elif game == "checkers":
-        lines.append(_checkers_board(state))
         lines.append("")
-        lines.append("White: ○ (king ◎) · Black: ● (king ◉)")
     elif game == "go":
-        lines.append(_go_board(state))
-        lines.append("")
         lines.append(f"Captures — Black: {state['captures']['B']} · White: {state['captures']['W']} · Komi: 7.5")
-    elif game == "four-player-chess":
-        lines.append(_fourplayer_board(state))
         lines.append("")
-        lines.append("Cells are two letters: colour (r/b/y/g) + piece (K Q R B N P). "
-                     "Alive: " + ", ".join(FP_COLORS[c] for c in state["alive"]) + ".")
-    lines.append("")
+    elif game == "four-player-chess":
+        lines.append("Alive: " + ", ".join(FP_COLORS[c] for c in state["alive"]) + ".")
+        lines.append("")
 
     if state["status"] != "active":
         result = f"**Winner: {state['winner']}**" if state.get("winner") else "**Draw**"

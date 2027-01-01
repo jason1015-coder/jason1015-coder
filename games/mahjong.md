@@ -1,21 +1,14 @@
 # 🀄 Hong Kong Mahjong — game table
 
 <!-- game-table
-{"status":"active","turn":0,"round":1,"round_users":[],"turn_user":null,"phase":"discard","hands":[["3m","4m","9m","2p","3p","6p","7p","2s","3s","4s","8s","8s","9s","W"],["7m","8m","1p","1p","6p","8p","8p","2s","5s","6s","7s","8s","R"],["3m","4m","5m","8m","4p","5p","8p","9p","3s","R","F","F","B"],["4m","5m","6m","6m","2p","6p","7p","7p","9p","3s","6s","W","B"]],"melds":[[],[],[],[]],"discards":[[],[],[],[]],"wall":["5p","1m","1s","4s","6s","9m","B","1s","2m","2s","5p","S","7p","R","8p","6s","2m","7m","N","S","5m","7s","9m","8m","R","W","W","E","1m","4p","9p","3p","2m","7s","8m","B","N","5s","E","3m","9s","5p","2p","7m","4s","7s","5m","4m","9s","9m","2s","1p","8s","4s","6m","1s","9s","E","5s","1m","F","1m","3p","4p","S","1s","3m","9p","N","E","6p","4p","7m","3p","3s","1p","2m","5s","S","F","2p","6m","N"],"last_discard":null,"winner":null,"last_activity":"2027-01-01T19:01:27+00:00","history":[]}
+{"status":"active","turn":0,"round":1,"round_users":[],"turn_user":null,"phase":"discard","hands":[["3m","4m","9m","2p","3p","6p","7p","2s","3s","4s","8s","8s","9s","W"],["7m","8m","1p","1p","6p","8p","8p","2s","5s","6s","7s","8s","R"],["3m","4m","5m","8m","4p","5p","8p","9p","3s","R","F","F","B"],["4m","5m","6m","6m","2p","6p","7p","7p","9p","3s","6s","W","B"]],"melds":[[],[],[],[]],"discards":[[],[],[],[]],"wall":["5p","1m","1s","4s","6s","9m","B","1s","2m","2s","5p","S","7p","R","8p","6s","2m","7m","N","S","5m","7s","9m","8m","R","W","W","E","1m","4p","9p","3p","2m","7s","8m","B","N","5s","E","3m","9s","5p","2p","7m","4s","7s","5m","4m","9s","9m","2s","1p","8s","4s","6m","1s","9s","E","5s","1m","F","1m","3p","4p","S","1s","3m","9p","N","E","6p","4p","7m","3p","3s","1p","2m","5s","S","F","2p","6m","N"],"last_discard":null,"winner":null,"last_activity":"2027-01-01T19:08:53+00:00","history":[]}
 -->
 
-🟢 **active** · Turn: **East (round 1)** · Last activity: 2027-01-01 19:01:27 UTC
+🟢 **active** · Turn: **East (round 1)** · Last activity: 2027-01-01 19:08:53 UTC
 
 <p align="center">
   <img src="boards/mahjong.svg" alt="Hong Kong Mahjong table graphic" width="840">
 </p>
-
-| Seat | Hand | Melds | Discards |
-| --- | --- | --- | --- |
-| **East ▶** | `3m` `4m` `9m` `2p` `3p` `6p` `7p` `2s` `3s` `4s` `8s` `8s` `9s` `W` | — | — |
-| **South** | `7m` `8m` `1p` `1p` `6p` `8p` `8p` `2s` `5s` `6s` `7s` `8s` `R` | — | — |
-| **West** | `3m` `4m` `5m` `8m` `4p` `5p` `8p` `9p` `3s` `R` `F` `F` `B` | — | — |
-| **North** | `4m` `5m` `6m` `6m` `2p` `6p` `7p` `7p` `9p` `3s` `6s` `W` `B` | — | — |
 
 - Wall tiles left: **83**
 - Round **1** · players in this round: nobody yet
