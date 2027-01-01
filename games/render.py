@@ -106,7 +106,11 @@ HOW = {
         "and `F5`-`F8` (flowers 梅蘭菊竹) are in the wall: when you draw one it is set aside "
         "in your flowers area and you draw a replacement tile. Turn order: East, South, West, North. "
         "**One turn per player per round:** a GitHub user who already played in the current round "
-        "(one full cycle of the four seats) cannot play again until the next round."
+        "(one full cycle of the four seats) cannot play again until the next round. "
+        "**Fan rule:** a win needs at least 3 fan. Fan comes from self-draw (1), each flower (1), "
+        "all chows (1), all simples (1), each dragon pung (1), seat wind pung (1), prevailing wind "
+        "pung East (1), each terminal pung (1), half flush (3), all pungs (3), seven pairs (4), "
+        "full flush (7), all honors (10), thirteen orphans (13)."
     ),
 }
 

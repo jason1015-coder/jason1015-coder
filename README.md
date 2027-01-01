@@ -34,6 +34,7 @@ Seven tables are live, one markdown file each, and only one table per game. Ever
 - **One turn at a time.** Colours or seats alternate. The table shows whose turn it is.
 - **Mahjong round rule.** Hong Kong Mahjong allows one turn per player per round. A GitHub user who has already played in the current round (one full cycle of East, South, West, North) cannot play again until the next round.
 - **Mahjong flowers.** The 8 flower tiles (4 seasons and 4 flowers) are in the wall. A drawn flower is set aside and you draw a replacement tile.
+- **Mahjong fan rule.** A win needs at least 3 fan. Fan comes from self-draw, flowers, pungs, chows, flushes and special hands.
 - **Four-player chess.** Turn order is Red, Blue, Yellow, Green. A player with no legal move is out. The last player left wins.
 
 **How it works**

@@ -403,7 +403,7 @@ class MahjongTest(unittest.TestCase):
         self.assertEqual(s["winner"], "East")
         s = GAMES["mahjong"].new(seed=1)
         s["hands"][0] = ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "F"]
-        s["hands"][1] = ["1p", "2p", "3p", "4p", "5p", "6p", "7s", "8s", "9s", "W", "W", "W", "F"]
+        s["hands"][1] = ["1p", "2p", "3p", "4p", "5p", "6p", "7s", "8s", "9s", "R", "R", "R", "F"]
         s["turn"] = 0
         s["phase"] = "discard"
         ok, msg, s = play("mahjong", s, "discard|F", author="alice")
@@ -411,6 +411,30 @@ class MahjongTest(unittest.TestCase):
         ok, msg, s = play("mahjong", s, "ron", author="bob")
         self.assertTrue(ok, msg)
         self.assertEqual(s["winner"], "South")
+        self.assertGreaterEqual(s["fan"], 3)
+        # min 3 fan: a valid hand with too few fan is rejected
+        s = GAMES["mahjong"].new(seed=1)
+        s["flowers"] = [[], [], [], []]
+        # low fan hand: 4 chows + pair of 5m = 1 fan on discard, 2 fan on self-draw
+        s["hands"][0] = ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "2s", "3s", "4s", "5m", "5m"]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        fan, items = GAMES["mahjong"].fan_breakdown(s["hands"][0], [], [], 0, self_draw=False)
+        self.assertLess(fan, 3)
+        ok, msg, s = play("mahjong", s, "win", author="alice")
+        self.assertFalse(ok)
+        self.assertIn("at least 3 fan", msg)
+        # same hand with self-draw adds 1 fan but stays under 3 without flowers
+        fan, items = GAMES["mahjong"].fan_breakdown(s["hands"][0], [], [], 0, self_draw=True)
+        self.assertEqual(fan, 2)
+        # a flush hand scores 7 fan
+        flush_hand = ["1m", "2m", "3m", "4m", "5m", "6m", "7m", "8m", "9m", "1m", "2m", "3m", "5m", "5m"]
+        fan, items = GAMES["mahjong"].fan_breakdown(flush_hand, [], [], 0, self_draw=False)
+        self.assertEqual(fan, 8)  # full flush 7 + all chows 1
+        self.assertIn("Full flush", [name for name, _ in items])
+        # flower tiles give 1 fan each
+        fan, items = GAMES["mahjong"].fan_breakdown(flush_hand, [], ["F1", "F2"], 0, self_draw=False)
+        self.assertEqual(fan, 10)
 
 
 class EngineTest(unittest.TestCase):

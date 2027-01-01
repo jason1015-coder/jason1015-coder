@@ -14,10 +14,11 @@ Actions (issue title `mahjong|move|<action>`):
   chow|<t>|<d>   claim the last discard `<t>` with a run from hand, then discard `<d>`
   ron            win on the last discard (before drawing)
 
-Simplified rules: no kongs, no fan minimum. The 8 flower tiles are in the
-wall (4 seasons, 4 flowers). A drawn flower is set aside and the player draws
-a replacement tile. Winning hands are 4 sets + 1 pair, seven pairs, or
-thirteen orphans. Only the next player in turn order can claim a discard.
+Simplified rules: no kongs. The 8 flower tiles are in the wall (4 seasons,
+4 flowers). A drawn flower is set aside and the player draws a replacement
+tile. Winning hands are 4 sets + 1 pair, seven pairs, or thirteen orphans.
+A win needs at least 3 fan (see `fan_breakdown`). Only the next player in
+turn order can claim a discard.
 """
 
 import random
@@ -161,6 +162,145 @@ def is_winning(hand, meld_count):
     return _can_form(_counts(hand), 4 - meld_count, False)
 
 
+MIN_FAN = 3
+
+
+def _fan_text(items):
+    return ", ".join(f"{name} {fan}" for name, fan in items) or "no fan"
+
+
+def _seat_flowers(state, seat):
+    return (state.get("flowers") or [[], [], [], []])[seat]
+
+
+def _is_honor(t):
+    return t in WINDS or t in DRAGONS
+
+
+def _is_terminal(t):
+    return len(t) == 2 and t[1] in SUITS and t[0] in "19"
+
+
+def _sets_only(counts, need):
+    """Yield all ways to form `need` sets (pung or chow) from the counts."""
+    keys = [t for t, v in counts.items() if v > 0]
+    if not keys:
+        if need == 0:
+            yield []
+        return
+    first = min(keys, key=_tile_order)
+    v = counts[first]
+    if v >= 3 and need > 0:
+        counts[first] -= 3
+        for rest in _sets_only(counts, need - 1):
+            yield [("pung", [first, first, first])] + rest
+        counts[first] += 3
+    if need > 0 and len(first) == 2 and first[1] in SUITS:
+        suit = first[1]
+        n = int(first[0])
+        if n <= 7:
+            t2, t3 = f"{n + 1}{suit}", f"{n + 2}{suit}"
+            if counts.get(t2, 0) > 0 and counts.get(t3, 0) > 0:
+                counts[first] -= 1
+                counts[t2] -= 1
+                counts[t3] -= 1
+                for rest in _sets_only(counts, need - 1):
+                    yield [("chow", [first, t2, t3])] + rest
+                counts[first] += 1
+                counts[t2] += 1
+                counts[t3] += 1
+
+
+def _decompositions(hand, need):
+    """Yield (sets, pair) covering the concealed hand plus `need` sets."""
+    counts = _counts(hand)
+    for pair in [t for t, v in counts.items() if v >= 2]:
+        counts[pair] -= 2
+        for sets in _sets_only(counts, need):
+            yield sets, pair
+        counts[pair] += 2
+
+
+def _set_entries(melds):
+    entries = []
+    for meld in melds:
+        if len(set(meld)) == 1:
+            entries.append(("pung", list(meld)))
+        else:
+            entries.append(("chow", sorted(meld, key=_tile_order)))
+    return entries
+
+
+def _score_sets(sets, pair, seat, self_draw, flowers):
+    """Return list of (fan name, fan) for one winning decomposition."""
+    items = []
+    if self_draw:
+        items.append(("Self-draw", 1))
+    if flowers:
+        items.append((f"Flowers ×{len(flowers)}", len(flowers)))
+    tiles = [t for _, ts in sets for t in ts] + [pair]
+    suited = [t for t in tiles if not _is_honor(t)]
+    honors = [t for t in tiles if _is_honor(t)]
+    suits = {t[1] for t in suited}
+    if not honors and len(suits) == 1:
+        items.append(("Full flush", 7))
+    elif len(suits) <= 1 and honors and suited:
+        items.append(("Half flush", 3))
+    elif not suited:
+        items.append(("All honors", 10))
+    if all(kind == "pung" for kind, _ in sets):
+        items.append(("All pungs", 3))
+    if all(kind == "chow" for kind, _ in sets) and not _is_honor(pair) and not _is_terminal(pair):
+        items.append(("All chows", 1))
+    if all(not _is_honor(t) and not _is_terminal(t) for t in tiles):
+        items.append(("All simples", 1))
+    seat_wind = WINDS[seat]
+    for kind, ts in sets:
+        if kind != "pung":
+            continue
+        t = ts[0]
+        if t in DRAGONS:
+            items.append((f"Dragon pung {t}", 1))
+        elif t == "E":
+            items.append(("Prevailing wind pung", 1))
+        if t in WINDS and t == seat_wind:
+            items.append((f"Seat wind pung {t}", 1))
+        if _is_terminal(t):
+            items.append((f"Terminal pung {t}", 1))
+    return items
+
+
+def fan_breakdown(hand, melds, flowers, seat, self_draw=False):
+    """Score a winning hand. Return (total_fan, items). Core fan only."""
+    meld_entries = _set_entries(melds)
+    meld_count = len(meld_entries)
+    flowers = list(flowers or [])
+    if meld_count == 0 and len(hand) == 14:
+        c = _counts(hand)
+        if len(c) == 7 and all(v == 2 for v in c.values()):
+            items = [("Seven pairs", 4)]
+            if self_draw:
+                items.append(("Self-draw", 1))
+            if flowers:
+                items.append((f"Flowers ×{len(flowers)}", len(flowers)))
+            return sum(f for _, f in items), items
+        orphans = {"1m", "9m", "1p", "9p", "1s", "9s", "E", "S", "W", "N", "R", "F", "B"}
+        if set(c) == orphans and max(c.values()) == 2:
+            items = [("Thirteen orphans", 13)]
+            if self_draw:
+                items.append(("Self-draw", 1))
+            if flowers:
+                items.append((f"Flowers ×{len(flowers)}", len(flowers)))
+            return sum(f for _, f in items), items
+    best = (0, [])
+    for sets, pair in _decompositions(hand, 4 - meld_count):
+        items = _score_sets(sets + meld_entries, pair, seat, self_draw, flowers)
+        total = sum(f for _, f in items)
+        if total > best[0]:
+            best = (total, items)
+    return best
+
+
 def _draw(state):
     """Draw one non-flower tile. Drawn flowers are set aside and replaced."""
     seat = state["turn"]
@@ -225,10 +365,16 @@ def apply(state, move, author=None):
             return False, err
         if not is_winning(hand, meld_count):
             return False, f"Illegal win: {seat_name}'s hand is not a winning hand."
+        fan, items = fan_breakdown(hand, state["melds"][seat], _seat_flowers(state, seat), seat, self_draw=True)
+        if fan < MIN_FAN:
+            return False, (f"Illegal win: {seat_name}'s hand has {fan} fan ({_fan_text(items)}). "
+                           f"Hong Kong Mahjong needs at least {MIN_FAN} fan.")
         state["status"] = "finished"
         state["winner"] = seat_name
+        state["fan"] = fan
         state["last_move"] = f"win by {author or 'anonymous'}"
-        return True, f"{seat_name} wins by self-draw! Start a new table with `mahjong|new`."
+        return True, (f"{seat_name} wins by self-draw with {fan} fan ({_fan_text(items)}). "
+                      f"Start a new table with `mahjong|new`.")
 
     if phase == "claim":
         last = state["last_discard"]["tile"] if state["last_discard"] else None
@@ -296,10 +442,16 @@ def apply(state, move, author=None):
                 return False, js[1]
             if not is_winning(hand + [last], meld_count):
                 return False, f"Illegal ron: {seat_name}'s hand plus `{last}` is not a winning hand."
+            fan, items = fan_breakdown(hand + [last], state["melds"][seat], _seat_flowers(state, seat), seat, self_draw=False)
+            if fan < MIN_FAN:
+                return False, (f"Illegal ron on `{last}`: {seat_name}'s hand has {fan} fan ({_fan_text(items)}). "
+                               f"Hong Kong Mahjong needs at least {MIN_FAN} fan.")
             state["status"] = "finished"
             state["winner"] = seat_name
+            state["fan"] = fan
             state["last_move"] = f"ron on {last} by {author or 'anonymous'}"
-            return True, f"{seat_name} wins on `{last}`! Start a new table with `mahjong|new`."
+            return True, (f"{seat_name} wins on `{last}` with {fan} fan ({_fan_text(items)}). "
+                          f"Start a new table with `mahjong|new`.")
 
         if action == "draw":
             js = _begin_turn(state, author)
@@ -347,17 +499,22 @@ def legal_moves(state):
     hand = state["hands"][seat]
     meld_count = len(state["melds"][seat])
     moves = []
+    flowers = _seat_flowers(state, seat)
     if state["phase"] == "discard":
         for tile in _sort(set(hand)):
             moves.append(f"discard|{tile}")
         if is_winning(hand, meld_count):
-            moves.append("win")
+            fan, _ = fan_breakdown(hand, state["melds"][seat], flowers, seat, self_draw=True)
+            if fan >= MIN_FAN:
+                moves.append("win")
         return moves
     last = state["last_discard"]["tile"] if state.get("last_discard") else None
     moves.append("draw")
     if last:
         if is_winning(hand + [last], meld_count):
-            moves.append("ron")
+            fan, _ = fan_breakdown(hand + [last], state["melds"][seat], flowers, seat, self_draw=False)
+            if fan >= MIN_FAN:
+                moves.append("ron")
         if hand.count(last) >= 2:
             rest = list(hand)
             rest.remove(last)
