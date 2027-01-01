@@ -1,10 +1,10 @@
 # 🎌 Shogi — game table
 
 <!-- game-table
-{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:44:50+00:00","history":[]}
+{"status":"active","turn":"w","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".","P",".",".",".",".",".","."],["P","P",".","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T20:01:59+00:00","history":[{"move":"7g7f","by":"jason1015-coder","at":"2027-01-01T20:01:59+00:00"}],"last_move":"7g7f","last_move_by":"jason1015-coder"}
 -->
 
-🟢 **active** · Turn: **Sente** · Last activity: 2027-01-01 19:44:50 UTC
+🟢 **active** · Turn: **Gote** · Last move: `7g7f` by @jason1015-coder · Last activity: 2027-01-01 20:01:59 UTC
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/jason1015-coder/jason1015-coder/main/games/boards/shogi.svg" alt="Shogi table graphic" width="660">
@@ -24,13 +24,13 @@ Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`
 <details>
 <summary>Show all 30 legal moves — click a move to open an issue</summary>
 
-[`9g9f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C9g9f) · [`8g8f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8g8f) · [`7g7f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7g7f) · [`6g6f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6g6f) · [`5g5f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5g5f) · [`4g4f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4g4f) · [`3g3f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C3g3f) · [`2g2f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2g2f)
+[`9a9b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C9a9b) · [`7a7b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7a7b) · [`7a6b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7a6b) · [`6a6b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6a6b) · [`6a5b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6a5b) · [`6a7b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6a7b) · [`5a5b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5a5b) · [`5a4b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5a4b)
 
-[`1g1f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C1g1f) · [`2h1h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2h1h) · [`2h3h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2h3h) · [`2h4h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2h4h) · [`2h5h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2h5h) · [`2h6h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2h6h) · [`2h7h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2h7h) · [`9i9h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C9i9h)
+[`5a6b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5a6b) · [`4a4b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4a4b) · [`4a3b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4a3b) · [`4a5b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4a5b) · [`3a3b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C3a3b) · [`3a4b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C3a4b) · [`1a1b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C1a1b) · [`8b7b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8b7b)
 
-[`7i7h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7i7h) · [`7i6h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7i6h) · [`6i6h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6i6h) · [`6i5h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6i5h) · [`6i7h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6i7h) · [`5i5h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5i5h) · [`5i4h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5i4h) · [`5i6h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5i6h)
+[`8b6b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8b6b) · [`8b5b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8b5b) · [`8b4b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8b4b) · [`8b3b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8b3b) · [`8b9b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8b9b) · [`9c9d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C9c9d) · [`8c8d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C8c8d) · [`7c7d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7c7d)
 
-[`4i4h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4i4h) · [`4i3h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4i3h) · [`4i5h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4i5h) · [`3i3h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C3i3h) · [`3i4h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C3i4h) · [`1i1h`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C1i1h)
+[`6c6d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C6c6d) · [`5c5d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C5c5d) · [`4c4d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C4c4d) · [`3c3d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C3c3d) · [`2c2d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C2c2d) · [`1c1d`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C1c1d)
 
 </details>
 
@@ -39,5 +39,11 @@ Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`
 - **One table per game:** each game has one table file. A finished table resets to a fresh game after 5 days with no move.
 - **5-day rule:** a table with no move for 5 days is reset to a fresh game.
 - **One move per turn:** the table shows whose turn it is. Colours or seats alternate.
+
+## Recent moves
+
+| Move | By | When |
+| --- | --- | --- |
+| `7g7f` | @jason1015-coder | 2027-01-01 20:01:59 UTC |
 
 [Back to the game menu](https://github.com/jason1015-coder/jason1015-coder/blob/main/README.md#-game-menu)
