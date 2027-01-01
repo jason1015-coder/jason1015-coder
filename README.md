@@ -52,7 +52,7 @@ I'm a **hobby developer** who codes because I genuinely enjoy it. Day job is one
 ---
 ## 🚀 Projects
 
-**Status key:** 🟢 daily driver · 🔵 frequently used · 🟡 sometimes used · 🟠 rarely used · 🔴 not ready · 🎮 only for fun · 🩶 not a tool . / retired
+**Status key:** 🟢 daily driver · 🔵 frequently used · 🟡 sometimes used · 🟠 rarely used · 🔴 not ready · 🎮 only for fun · 🐕 dogfooding · 🩶 not a tool . / retired
 
 | Project | Status | Replaces / aims to replace |
 | :--- | :---: | :--- |
@@ -60,6 +60,7 @@ I'm a **hobby developer** who codes because I genuinely enjoy it. Day job is one
 | [**audio-pitch-converter**](https://github.com/jason1015-coder-web-tools/audio-pitch-converter) | / (browser changed) | Audacity pitch-shifting, 432Hz converter sites, paid retune plugins |
 | [**quick-note-ext**](https://github.com/jason1015-coder-web-tools/quick-note-ext) | / (browser changed) | Google Keep / Notion quick-capture, sticky-note extensions |
 | [**manager-ext**](https://github.com/jason1015-coder-web-tools/manager-ext) | / (browser changed) | Digging through `chrome://extensions`, "extension manager" store extensions |
+| [**press**](https://github.com/press-lang/press) | 🔵 🐕 (frequently used + dogfooding) | writing glue code between programming languages |
 | [**scriptura**](https://github.com/jason1015-coder/scriptura) | 🔴 | VS Code / Cursor / JetBrains IDEs |
 | [**scriptura lite**](https://github.com/jason1015-coder-dev-tool/scipturalite) | 🟢 | lightweight editors like notepad |
 | [**gitpusher**](https://github.com/jason1015-coder-dev-tool/gitpusher) | 🔵 | typing `git add`, `git commit` and `git push` by hand |
