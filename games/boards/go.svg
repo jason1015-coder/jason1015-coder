@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="672" height="672" viewBox="0 0 672 672" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Go board, Black to move</title>
-  <desc id="dsc">Go board with Black to move. Captures: Black 0, White 0. Komi 7.5.</desc>
+  <title id="ttl">Go board, White to move</title>
+  <desc id="dsc">Go board with White to move. Captures: Black 0, White 0. Komi 7.5.</desc>
   <rect width="672" height="672" fill="#0d1117"/>
   <rect x="28" y="28" width="616" height="616" rx="6" fill="#dcb35c" stroke="#6b4a22" stroke-width="3"/>
   <line x1="48" y1="48" x2="48" y2="624" stroke="#3f2d16" stroke-width="1.4"/>
@@ -126,4 +126,8 @@
   <text x="654" y="596" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#c9d1d9" text-anchor="middle">2</text>
   <text x="18" y="628" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#c9d1d9" text-anchor="middle">1</text>
   <text x="654" y="628" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#c9d1d9" text-anchor="middle">1</text>
+  <ellipse cx="144" cy="531" rx="14" ry="12" fill="#000000" opacity="0.22"/>
+  <circle cx="144" cy="528" r="14" fill="#151515" stroke="#000000" stroke-width="1"/>
+  <circle cx="140" cy="524" r="3.5" fill="#6b6b6b" opacity="0.65"/>
+  <circle cx="144" cy="528" r="17" fill="none" stroke="#e6b422" stroke-width="2.6"/>
 </svg>
