@@ -14,9 +14,10 @@ Actions (issue title `mahjong|move|<action>`):
   chow|<t>|<d>   claim the last discard `<t>` with a run from hand, then discard `<d>`
   ron            win on the last discard (before drawing)
 
-Simplified rules: no kongs, no fan minimum, no flowers. Winning hands are
-4 sets + 1 pair, seven pairs, or thirteen orphans. Only the next player in
-turn order can claim a discard.
+Simplified rules: no kongs, no fan minimum. The 8 flower tiles are in the
+wall (4 seasons, 4 flowers). A drawn flower is set aside and the player draws
+a replacement tile. Winning hands are 4 sets + 1 pair, seven pairs, or
+thirteen orphans. Only the next player in turn order can claim a discard.
 """
 
 import random
@@ -24,7 +25,12 @@ import random
 SEATS = ["East", "South", "West", "North"]
 WINDS = ["E", "S", "W", "N"]
 DRAGONS = ["R", "F", "B"]
+FLOWERS = ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8"]
 SUITS = "mps"
+
+
+def _is_flower(t):
+    return t in FLOWERS
 
 
 def _tile_order(t):
@@ -32,7 +38,9 @@ def _tile_order(t):
         return SUITS.index(t[1]) * 9 + int(t[0])
     if t in WINDS:
         return 27 + WINDS.index(t)
-    return 31 + DRAGONS.index(t)
+    if t in DRAGONS:
+        return 31 + DRAGONS.index(t)
+    return 34 + FLOWERS.index(t)
 
 
 def _sort(tiles):
@@ -45,7 +53,7 @@ def _wall(seed=None):
         for n in range(1, 10):
             base.append(f"{n}{s}")
     base += WINDS + DRAGONS
-    tiles = base * 4
+    tiles = base * 4 + FLOWERS
     rnd = random.Random(seed if seed is not None else 0)
     rnd.shuffle(tiles)
     return tiles
@@ -57,13 +65,27 @@ def _valid_tile(t):
     return t in WINDS or t in DRAGONS
 
 
+def _take_hand(wall, count, flowers):
+    """Take `count` non-flower tiles from the wall. Flowers go aside, then replace."""
+    hand = []
+    while len(hand) < count and wall:
+        t = wall.pop()
+        if _is_flower(t):
+            flowers.append(t)
+        else:
+            hand.append(t)
+    return _sort(hand)
+
+
 def new(seed=None):
     wall = _wall(seed)
-    hands = [[], [], [], []]
+    hands = []
+    flowers = []
     for seat in range(4):
         count = 14 if seat == 0 else 13
-        hands[seat] = _sort(wall[:count])
-        wall = wall[count:]
+        seat_flowers = []
+        hands.append(_take_hand(wall, count, seat_flowers))
+        flowers.append(_sort(seat_flowers))
     return {
         "status": "active",
         "turn": 0,
@@ -74,6 +96,7 @@ def new(seed=None):
         "hands": hands,
         "melds": [[], [], [], []],
         "discards": [[], [], [], []],
+        "flowers": flowers,
         "wall": wall,
         "last_discard": None,
         "winner": None,
@@ -139,12 +162,19 @@ def is_winning(hand, meld_count):
 
 
 def _draw(state):
-    if not state["wall"]:
-        return None
-    t = state["wall"].pop()
-    state["hands"][state["turn"]].append(t)
-    state["hands"][state["turn"]] = _sort(state["hands"][state["turn"]])
-    return t
+    """Draw one non-flower tile. Drawn flowers are set aside and replaced."""
+    seat = state["turn"]
+    flowers = state.setdefault("flowers", [[], [], [], []])
+    while state["wall"]:
+        t = state["wall"].pop()
+        if _is_flower(t):
+            flowers[seat].append(t)
+            flowers[seat] = _sort(flowers[seat])
+            continue
+        state["hands"][seat].append(t)
+        state["hands"][seat] = _sort(state["hands"][seat])
+        return t
+    return None
 
 
 def _end_turn(state, discarded_tile):
@@ -275,7 +305,9 @@ def apply(state, move, author=None):
             js = _begin_turn(state, author)
             if js[1]:
                 return False, js[1]
+            before = len(state.get("flowers", [[], [], [], []])[seat])
             t = _draw(state)
+            got_flowers = len(state.get("flowers", [[], [], [], []])[seat]) - before
             if t is None:
                 state["status"] = "finished"
                 state["winner"] = None
@@ -283,7 +315,8 @@ def apply(state, move, author=None):
                 return True, "The wall is empty. The hand is a draw. Start a new table with `mahjong|new`."
             state["phase"] = "discard"
             state["last_move"] = "draw"
-            return True, f"{seat_name} draws a tile. Now `discard|<tile>` or `win`."
+            note = f" {seat_name} also takes {got_flowers} flower tile(s) and draws a replacement." if got_flowers else ""
+            return True, f"{seat_name} draws a tile.{note} Now `discard|<tile>` or `win`."
 
         return False, f"Unknown action `{action}`. In the claim phase you can `draw`, `pung|<t>|<d>`, `chow|<t>|<d>`, or `ron`."
 

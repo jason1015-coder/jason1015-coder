@@ -83,7 +83,7 @@ def init_tables(now=None, seed=None):
 
 
 def _rel(game):
-    return "games/" + INFO[game][1] + ".md"
+    return render_mod.blob_url("games/" + INFO[game][1] + ".md")
 
 
 def _title_help(game=None):

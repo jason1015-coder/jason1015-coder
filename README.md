@@ -18,13 +18,13 @@ Seven tables are live, one markdown file each, and only one table per game. Ever
 
 | Game | Table | Start a new table | Move example |
 | :--- | :--- | :--- | :--- |
-| ⚫ **Go** | [games/go.md](games/go.md) | [`go\|new`](issues/new?title=go%7Cnew) | `go\|move\|D4` or `go\|move\|pass` |
-| 🀄 **Xiangqi** | [games/xiangqi.md](games/xiangqi.md) | [`xiangqi\|new`](issues/new?title=xiangqi%7Cnew) | `xiangqi\|move\|h2e2` |
-| ♟️ **Chess** | [games/chess.md](games/chess.md) | [`chess\|new`](issues/new?title=chess%7Cnew) | `chess\|move\|e2e4` |
-| 🎌 **Shogi** | [games/shogi.md](games/shogi.md) | [`shogi\|new`](issues/new?title=shogi%7Cnew) | `shogi\|move\|7g7f`, drop `shogi\|move\|P*5e` |
-| ⚪ **Checkers** | [games/checkers.md](games/checkers.md) | [`checkers\|new`](issues/new?title=checkers%7Cnew) | `checkers\|move\|c3d4` |
-| 🔴 **Four-player chess** | [games/four-player-chess.md](games/four-player-chess.md) | [`four-player-chess\|new`](issues/new?title=four-player-chess%7Cnew) | `four-player-chess\|move\|d2d4` |
-| 🀄 **Hong Kong Mahjong** | [games/mahjong.md](games/mahjong.md) | [`mahjong\|new`](issues/new?title=mahjong%7Cnew) | `mahjong\|move\|discard\|5m` |
+| ⚫ **Go** | [games/go.md](games/go.md) | [`go\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=go%7Cnew) | `go\|move\|D4` or `go\|move\|pass` |
+| 🀄 **Xiangqi** | [games/xiangqi.md](games/xiangqi.md) | [`xiangqi\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=xiangqi%7Cnew) | `xiangqi\|move\|h2e2` |
+| ♟️ **Chess** | [games/chess.md](games/chess.md) | [`chess\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=chess%7Cnew) | `chess\|move\|e2e4` |
+| 🎌 **Shogi** | [games/shogi.md](games/shogi.md) | [`shogi\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cnew) | `shogi\|move\|7g7f`, drop `shogi\|move\|P*5e` |
+| ⚪ **Checkers** | [games/checkers.md](games/checkers.md) | [`checkers\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=checkers%7Cnew) | `checkers\|move\|c3d4` |
+| 🔴 **Four-player chess** | [games/four-player-chess.md](games/four-player-chess.md) | [`four-player-chess\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=four-player-chess%7Cnew) | `four-player-chess\|move\|d2d4` |
+| 🀄 **Hong Kong Mahjong** | [games/mahjong.md](games/mahjong.md) | [`mahjong\|new`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=mahjong%7Cnew) | `mahjong\|move\|discard\|5m` |
 
 **Rules of the tables**
 
@@ -33,6 +33,7 @@ Seven tables are live, one markdown file each, and only one table per game. Ever
 - **5-day rule.** A table with no move for 5 days is reset to a fresh game.
 - **One turn at a time.** Colours or seats alternate. The table shows whose turn it is.
 - **Mahjong round rule.** Hong Kong Mahjong allows one turn per player per round. A GitHub user who has already played in the current round (one full cycle of East, South, West, North) cannot play again until the next round.
+- **Mahjong flowers.** The 8 flower tiles (4 seasons and 4 flowers) are in the wall. A drawn flower is set aside and you draw a replacement tile.
 - **Four-player chess.** Turn order is Red, Blue, Yellow, Green. A player with no legal move is out. The last player left wins.
 
 **How it works**

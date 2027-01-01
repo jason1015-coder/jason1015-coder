@@ -299,7 +299,9 @@ class MahjongTest(unittest.TestCase):
         self.assertEqual(len(s["hands"][1]), 13)
         self.assertEqual(len(s["hands"][2]), 13)
         self.assertEqual(len(s["hands"][3]), 13)
-        self.assertEqual(len(s["wall"]), 136 - 53)
+        flowers = sum(len(f) for f in s["flowers"])
+        self.assertEqual(len(s["wall"]) + flowers, 144 - 53)
+        self.assertEqual(len(s["hands"][0]) + len(s["hands"][1]) + len(s["hands"][2]) + len(s["hands"][3]), 53)
         t = s["hands"][0][0]
         ok, msg, s = play("mahjong", s, f"discard|{t}", author="alice")
         self.assertTrue(ok, msg)
@@ -370,6 +372,25 @@ class MahjongTest(unittest.TestCase):
         self.assertFalse(m.is_winning(["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "F"], 0))
         self.assertTrue(m.is_winning(["1m", "2m", "3m", "4p", "5p", "6p", "E", "E"], 2))
 
+    def test_flowers_are_set_aside_and_replaced(self):
+        s = GAMES["mahjong"].new(seed=1)
+        self.assertNotIn("F1", s["hands"][0] + s["hands"][1] + s["hands"][2] + s["hands"][3])
+        self.assertEqual([t for f in s["flowers"] for t in f if t not in [f"F{i}" for i in range(1, 9)]], [])
+        s["hands"][0] = ["1p"] * 13
+        s["flowers"] = [[], [], [], []]
+        s["turn"] = 0
+        s["phase"] = "claim"
+        s["turn_user"] = None
+        s["round_users"] = []
+        s["wall"] = ["3p", "F1"]  # pop order: F1 (flower), then 3p (replacement)
+        ok, msg, s = play("mahjong", s, "draw", author="alice")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["flowers"][0], ["F1"])
+        self.assertIn("3p", s["hands"][0])
+        self.assertEqual(len(s["hands"][0]), 14)
+        self.assertEqual(s["wall"], [])
+        self.assertEqual(s["phase"], "discard")
+
     def test_ron_and_self_draw(self):
         s = GAMES["mahjong"].new(seed=1)
         s["hands"][0] = ["1m", "2m", "3m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "R"]
@@ -434,7 +455,8 @@ class EngineTest(unittest.TestCase):
             self.assertIsNotNone(engine.load_state(game), game)
             # every table has an SVG graphic and a link to it
             stem = engine.INFO[game][1]
-            self.assertIn(f'src="boards/{stem}.svg"', text, game)
+            self.assertIn(f'src="https://raw.githubusercontent.com/jason1015-coder/jason1015-coder/main/games/boards/{stem}.svg"', text, game)
+            self.assertIn("https://github.com/jason1015-coder/jason1015-coder/issues/new?title=", text, game)
             svg_path = os.path.join(self.tmp, "boards", stem + ".svg")
             self.assertTrue(os.path.exists(svg_path), game)
             ET.parse(svg_path)

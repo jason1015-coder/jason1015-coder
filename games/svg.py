@@ -35,7 +35,7 @@ DISPLAY_WIDTH = {
     "shogi": 660,
     "checkers": 640,
     "four-player-chess": 640,
-    "mahjong": 840,
+    "mahjong": 980,
 }
 
 FONT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
@@ -551,6 +551,10 @@ def four_player(state):
 TILE_SUIT = {"m": "萬", "p": "筒", "s": "索"}
 TILE_WIND = {"E": "東", "S": "南", "W": "西", "N": "北"}
 TILE_DRAGON = {"R": "中", "F": "發", "B": "白"}
+TILE_FLOWER = {
+    "F1": "春", "F2": "夏", "F3": "秋", "F4": "冬",
+    "F5": "梅", "F6": "蘭", "F7": "菊", "F8": "竹",
+}
 TILE_COLOR = {
     "m": "#b3261e", "p": "#1f5fa8", "s": "#1e7a3c",
     "wind": "#2b2b2b", "dragon": "#b3261e",
@@ -558,6 +562,9 @@ TILE_COLOR = {
 
 
 def _tile_parts(tile):
+    if tile in TILE_FLOWER:
+        color = "#b3261e" if tile in ("F1", "F2", "F3", "F4") else "#1e7a3c"
+        return None, TILE_FLOWER[tile], color
     if len(tile) == 2 and tile[1] in TILE_SUIT:
         return tile[0], TILE_SUIT[tile[1]], TILE_COLOR[tile[1]]
     if tile in TILE_WIND:
@@ -608,13 +615,14 @@ def _mahjong_row(x, y, tiles, w, h, gap=2, max_tiles=None, small=False):
 
 
 def mahjong(state):
-    w, h = 840, 590
+    w, h = 980, 590
     seats = ["East", "South", "West", "North"]
     wall = len(state.get("wall", []))
     turn = state.get("turn", 0)
     round_no = state.get("round", 1)
     phase = state.get("phase", "discard")
     last = state.get("last_discard")
+    flower_sets = state.get("flowers") or [[], [], [], []]
     body = [
         f'<rect width="{w}" height="{h}" fill="#0d1117"/>',
         f'<rect x="12" y="12" width="{w - 24}" height="{h - 24}" rx="18" fill="#17624a" stroke="#2f8a6c" stroke-width="2"/>',
@@ -626,18 +634,17 @@ def mahjong(state):
         info += f"  ·  LAST DISCARD: {last['tile']} ({seats[last['by']]})"
     if state.get("status") != "active":
         info += "  ·  FINISHED"
-    body.append(f'<text x="808" y="37" font-family="{FONT}" font-size="12" fill="#bfe8d8" '
+    body.append(f'<text x="948" y="37" font-family="{FONT}" font-size="12" fill="#bfe8d8" '
                 f'text-anchor="end">{_t(info)}</text>')
 
     for i, name in enumerate(seats):
         py = 74 + i * 120
         is_turn = i == turn
         body.append(
-            f'<rect x="26" y="{py}" width="788" height="108" rx="10" '
+            f'<rect x="26" y="{py}" width="928" height="108" rx="10" '
             f'fill="{"#1f7357" if is_turn else "#14523e"}" '
             f'stroke="{"#f2c14e" if is_turn else "#1e6b52"}" stroke-width="{2.5 if is_turn else 1.5}"/>'
         )
-        marker = "▶" if is_turn else ""
         body.append(f'<text x="42" y="{py + 34}" font-family="{FONT}" font-size="17" font-weight="700" '
                     f'fill="#f0f6fc">{name.upper()}</text>')
         if name == "East":
@@ -647,31 +654,39 @@ def mahjong(state):
         # Hand.
         body.append(f'<text x="116" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">HAND</text>')
-        body.extend(_mahjong_row(116, py + 24, state["hands"][i], 25, 36, gap=2, max_tiles=14))
+        body.extend(_mahjong_row(116, py + 24, state["hands"][i], 22, 36, gap=2, max_tiles=14))
+        # Flowers.
+        body.append(f'<text x="464" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+                    f'letter-spacing="1">FLOWERS</text>')
+        flowers = flower_sets[i]
+        if flowers:
+            body.extend(_mahjong_row(464, py + 24, flowers, 18, 28, gap=1, max_tiles=8, small=True))
+        else:
+            body.append(f'<text x="464" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
         # Melds.
-        body.append(f'<text x="526" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+        body.append(f'<text x="628" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">MELDS</text>')
         meld_tiles = []
         for meld in state["melds"][i]:
             meld_tiles.extend(meld)
         if meld_tiles:
-            body.extend(_mahjong_row(526, py + 24, meld_tiles, 18, 28, gap=1, max_tiles=9, small=True))
+            body.extend(_mahjong_row(628, py + 24, meld_tiles, 20, 32, gap=1, max_tiles=9, small=True))
         else:
-            body.append(f'<text x="526" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+            body.append(f'<text x="628" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
         # Discards.
-        body.append(f'<text x="688" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
+        body.append(f'<text x="830" y="{py + 17}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">DISCARDS</text>')
         discards = state["discards"][i]
         if discards:
-            body.extend(_mahjong_row(688, py + 24, discards, 18, 28, gap=1, max_tiles=5, small=True))
+            body.extend(_mahjong_row(830, py + 24, discards, 18, 28, gap=1, max_tiles=5, small=True))
         else:
-            body.append(f'<text x="688" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
+            body.append(f'<text x="830" y="{py + 43}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
 
-    footer = "One action per turn · one turn per player per round"
+    footer = "One action per turn · one turn per player per round · 8 flower tiles in the wall"
     if state.get("status") != "active":
         winner = state.get("winner") or "Draw"
         footer = f"Game over · Winner: {winner}"
-    body.append(f'<text x="420" y="{h - 25}" font-family="{FONT}" font-size="11" fill="#9ed4c0" '
+    body.append(f'<text x="490" y="{h - 25}" font-family="{FONT}" font-size="11" fill="#9ed4c0" '
                 f'text-anchor="middle">{_t(footer)}</text>')
     desc = (f"Mahjong table, round {round_no}, wall {wall} tiles, {seats[turn]} to move, "
             f"phase {phase}.")

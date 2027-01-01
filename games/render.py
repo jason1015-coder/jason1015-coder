@@ -1,11 +1,35 @@
 """Markdown rendering for the seven game tables."""
 
+import os
 from urllib.parse import quote
 
 from . import INFO, svg
 from .rules import GAMES
 
 FP_COLORS = {"r": "Red", "b": "Blue", "y": "Yellow", "g": "Green"}
+DEFAULT_REPO = "jason1015-coder/jason1015-coder"
+DEFAULT_BRANCH = "main"
+
+
+def repo():
+    return os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPO
+
+
+def branch():
+    return os.environ.get("GAME_TABLE_BRANCH") or DEFAULT_BRANCH
+
+
+def new_issue_url(title):
+    """Absolute GitHub URL that opens a new issue with the title filled in."""
+    return f"https://github.com/{repo()}/issues/new?title={quote(title)}"
+
+
+def blob_url(path):
+    return f"https://github.com/{repo()}/blob/{branch()}/{path}"
+
+
+def boards_url(stem):
+    return f"https://raw.githubusercontent.com/{repo()}/{branch()}/games/boards/{stem}.svg"
 
 
 def _mahjong_body(state, author_line):
@@ -16,6 +40,12 @@ def _mahjong_body(state, author_line):
     if state["last_discard"]:
         lines.append(f"- Last discard: `{state['last_discard']['tile']}` by {seats[state['last_discard']['by']]}")
     lines.append(f"- Phase: **{state['phase']}** (turn: {seats[state['turn']]})")
+    flowers = state.get("flowers") or [[], [], [], []]
+    if any(flowers):
+        lines.append("- Flowers taken — " + " · ".join(
+            f"{seats[i]}: " + (" ".join(f"`{t}`" for t in flowers[i]) or "—")
+            for i in range(4)
+        ))
     return "\n".join(lines)
 
 
@@ -72,7 +102,9 @@ HOW = {
     "mahjong": (
         "Play with the issue title `mahjong|move|<action>`. Actions: `draw`, `discard|<tile>`, `win`, "
         "`ron`, `pung|<tile>|<discard>`, `chow|<tile>|<discard>`. Tiles: `1m`-`9m` (萬), `1p`-`9p` (筒), "
-        "`1s`-`9s` (索), winds `E S W N`, dragons `R F B`. Turn order: East, South, West, North. "
+        "`1s`-`9s` (索), winds `E S W N`, dragons `R F B`. Flower tiles `F1`-`F4` (seasons 春夏秋冬) "
+        "and `F5`-`F8` (flowers 梅蘭菊竹) are in the wall: when you draw one it is set aside "
+        "in your flowers area and you draw a replacement tile. Turn order: East, South, West, North. "
         "**One turn per player per round:** a GitHub user who already played in the current round "
         "(one full cycle of the four seats) cannot play again until the next round."
     ),
@@ -80,8 +112,7 @@ HOW = {
 
 
 def _move_link(game, move):
-    title = quote(f"{game}|move|{move}")
-    return f"[`{move}`](../../issues/new?title={title})"
+    return f"[`{move}`]({new_issue_url(f'{game}|move|{move}')})"
 
 
 def _example(game):
@@ -108,25 +139,26 @@ def render(game, state, repo=None):
     lines.append("-->")
     lines.append("")
 
-    new_title = quote(f"{game}|new")
-    ex_title = quote(_example(game))
+    new_url = new_issue_url(f"{game}|new")
+    ex_url = new_issue_url(_example(game))
+    menu_url = blob_url("README.md#-game-menu")
 
     if state is None:
         lines.append("## 🪑 No active table")
         lines.append("")
         lines.append("This table is empty. No game has started yet.")
         lines.append("")
-        lines.append(f"<p align=\"center\">\n  <img src=\"{svg.rel_path(game)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
+        lines.append(f"<p align=\"center\">\n  <img src=\"{boards_url(stem)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
         lines.append("")
-        lines.append(f"- Start a new table: [`{game}|new`](../../issues/new?title={new_title})")
+        lines.append(f"- Start a new table: [`{game}|new`]({new_url})")
         lines.append("")
-        lines.append(f"See also: [all tables](../../README.md#-game-menu)")
+        lines.append(f"See also: [all tables]({menu_url})")
         lines.append("")
         return "\n".join(lines)
 
     lines.append(_status_line(game, state))
     lines.append("")
-    lines.append(f"<p align=\"center\">\n  <img src=\"{svg.rel_path(game)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
+    lines.append(f"<p align=\"center\">\n  <img src=\"{boards_url(stem)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
     lines.append("")
 
     if game == "mahjong":
@@ -148,17 +180,17 @@ def render(game, state, repo=None):
         result = f"**Winner: {state['winner']}**" if state.get("winner") else "**Draw**"
         lines.append(f"## 🏁 Game over — {result}")
         lines.append("")
-        lines.append(f"Start a new table: [`{game}|new`](../../issues/new?title={new_title})")
+        lines.append(f"Start a new table: [`{game}|new`]({new_url})")
         lines.append("")
 
     lines.append("## How to play")
     lines.append("")
     lines.append(HOW[game])
     lines.append("")
-    lines.append(f"- Play a move (opens a pre-filled issue): [`{_example(game)}`](../../issues/new?title={ex_title})")
+    lines.append(f"- Play a move (opens a pre-filled issue): [`{_example(game)}`]({ex_url})")
     lines.append("- Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.")
     if state["status"] != "active":
-        lines.append(f"- Start a new table: [`{game}|new`](../../issues/new?title={new_title})")
+        lines.append(f"- Start a new table: [`{game}|new`]({new_url})")
     lines.append("")
     legal = GAMES[game].legal_moves(state) if state["status"] == "active" else []
     if legal:
@@ -192,6 +224,6 @@ def render(game, state, repo=None):
         for h in reversed(history[-10:]):
             lines.append(f"| `{h['move']}` | @{h['by']} | {h['at'].replace('T', ' ').replace('+00:00', ' UTC')} |")
         lines.append("")
-    lines.append("[Back to the game menu](../../README.md#-game-menu)")
+    lines.append(f"[Back to the game menu]({menu_url})")
     lines.append("")
     return "\n".join(lines)
