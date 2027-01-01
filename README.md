@@ -1,5 +1,5 @@
 
-# 👋 Hey, I'm Jason
+# 👋 Hey, I'm Jason <img src="https://komarev.com/ghpvc/?username=jason1015-coder&color=58A6FF&style=flat-square&label=Profile+Views" alt="Profile Views" align="right"/>
 <div align="center">
 
   ![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=22&duration=3000&pause=1000&color=58A6FF&center=true&vCenter=true&width=600&lines=Hobby+Developer+%7C+Builder;Turning+ideas+into+working+code;Always+shipping+something+new)
@@ -48,7 +48,7 @@ I'm a **hobby developer** who codes because I genuinely enjoy it. Day job is one
 ---
 ## 🚀 Projects
 
-**Status key:** 🟢 daily driver · 🔵 frequently used · 🟡 sometimes used · 🟠 rarely used · 🔴 not ready · 🩶 not a tool . / retired
+**Status key:** 🟢 daily driver · 🔵 frequently used · 🟡 sometimes used · 🟠 rarely used · 🔴 not ready · 🎮 only for fun · 🩶 not a tool . / retired
 
 | Project | Status | Replaces / aims to replace |
 | :--- | :---: | :--- |
@@ -58,26 +58,14 @@ I'm a **hobby developer** who codes because I genuinely enjoy it. Day job is one
 | [**manager-ext**](https://github.com/jason1015-coder-web-tools/manager-ext) | / (browser changed) | Digging through `chrome://extensions`, "extension manager" store extensions |
 | [**scriptura**](https://github.com/jason1015-coder/scriptura) | 🔴 | VS Code / Cursor / JetBrains IDEs |
 | [**scriptura lite**](https://github.com/jason1015-coder-dev-tool/scipturalite) | 🟢 | lightweight editors like notepad |
+| [**gitpusher**](https://github.com/jason1015-coder-dev-tool/gitpusher) | 🔵 | typing `git add`, `git commit` and `git push` by hand |
+| [**website**](https://github.com/jason1015-coder/website) | 🩶 | Linktree, template portfolio sites |
+| [**particle-game**](https://github.com/jason1015-coder/particle-game) | 🎮 | other turn-based browser board games |
 | [**Project-metropolis** ](https://github.com/jason1015-coder/project-metropolis) | 🩶 | other boring display pages |
 | [the tamagotchi at **my profile** ](https://github.com/jason1015-coder/jason1015-coder) | 🩶 | other boring display pages |
 
 
-> 🍴 Org and forked work not listed above because it's not built from scratch here.
-
-## 📫 Let's Connect
-
-<div align="center">
-
-[![GitHub](https://img.shields.io/badge/-GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/jason1015-coder)
-
-</div>
-
-
-<div align="center">
-
-  <img src="https://komarev.com/ghpvc/?username=jason1015-coder&color=58A6FF&style=flat-square&label=Profile+Views" alt="Profile Views"/>
-
-</div>
+> 🍴 Forked work is not listed above because it is not built from scratch here.
 
 ---
 
