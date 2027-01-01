@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="668" viewBox="0 0 620 668" role="img" aria-labelledby="ttl dsc">
+  <title id="ttl">Xiangqi board, Red to move</title>
+  <desc id="dsc">Xiangqi board with Red to move.</desc>
+  <rect width="620" height="668" fill="#0d1117"/>
+  <rect x="40" y="34" width="540" height="600" rx="10" fill="#e9c98a" stroke="#5a3d1f" stroke-width="4"/>
+  <line x1="70" y1="64" x2="550" y2="64" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="124" x2="550" y2="124" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="184" x2="550" y2="184" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="244" x2="550" y2="244" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="304" x2="550" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="364" x2="550" y2="364" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="424" x2="550" y2="424" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="484" x2="550" y2="484" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="544" x2="550" y2="544" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="604" x2="550" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="70" y1="64" x2="70" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="130" y1="64" x2="130" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="130" y1="364" x2="130" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="190" y1="64" x2="190" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="190" y1="364" x2="190" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="250" y1="64" x2="250" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="250" y1="364" x2="250" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="310" y1="64" x2="310" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="310" y1="364" x2="310" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="370" y1="64" x2="370" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="370" y1="364" x2="370" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="430" y1="64" x2="430" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="430" y1="364" x2="430" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="490" y1="64" x2="490" y2="304" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="490" y1="364" x2="490" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <line x1="550" y1="64" x2="550" y2="604" stroke="#4a3218" stroke-width="1.8"/>
+  <rect x="65" y="59" width="490" height="550" fill="none" stroke="#4a3218" stroke-width="3"/>
+  <line x1="250" y1="64" x2="370" y2="184" stroke="#4a3218" stroke-width="1.6"/>
+  <line x1="370" y1="64" x2="250" y2="184" stroke="#4a3218" stroke-width="1.6"/>
+  <line x1="250" y1="484" x2="370" y2="604" stroke="#4a3218" stroke-width="1.6"/>
+  <line x1="370" y1="484" x2="250" y2="604" stroke="#4a3218" stroke-width="1.6"/>
+  <text x="190" y="341.0" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="26" fill="#6b4a24" text-anchor="middle" opacity="0.75">楚 河</text>
+  <text x="430" y="341.0" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="26" fill="#6b4a24" text-anchor="middle" opacity="0.75">漢 界</text>
+  <text x="70" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">a</text>
+  <text x="130" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">b</text>
+  <text x="190" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">c</text>
+  <text x="250" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">d</text>
+  <text x="310" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">e</text>
+  <text x="370" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">f</text>
+  <text x="430" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">g</text>
+  <text x="490" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">h</text>
+  <text x="550" y="646" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">i</text>
+  <text x="26" y="69" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">9</text>
+  <text x="26" y="129" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">8</text>
+  <text x="26" y="189" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">7</text>
+  <text x="26" y="249" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">6</text>
+  <text x="26" y="309" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">5</text>
+  <text x="26" y="369" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">4</text>
+  <text x="26" y="429" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">3</text>
+  <text x="26" y="489" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">2</text>
+  <text x="26" y="549" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">1</text>
+  <text x="26" y="609" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13" fill="#c9d1d9" text-anchor="middle">0</text>
+  <circle cx="70" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="70" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="70" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">車</text>
+  <circle cx="130" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="130" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="130" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">馬</text>
+  <circle cx="190" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="190" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="190" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">相</text>
+  <circle cx="250" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="250" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="250" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">仕</text>
+  <circle cx="310" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="310" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="310" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">帥</text>
+  <circle cx="370" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="370" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="370" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">仕</text>
+  <circle cx="430" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="430" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="430" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">相</text>
+  <circle cx="490" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="490" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="490" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">馬</text>
+  <circle cx="550" cy="604" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="550" cy="604" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="550" y="605" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">車</text>
+  <circle cx="130" cy="484" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="130" cy="484" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="130" y="485" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">炮</text>
+  <circle cx="490" cy="484" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="490" cy="484" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="490" y="485" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">炮</text>
+  <circle cx="70" cy="424" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="70" cy="424" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="70" y="425" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">兵</text>
+  <circle cx="190" cy="424" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="190" cy="424" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="190" y="425" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">兵</text>
+  <circle cx="310" cy="424" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="310" cy="424" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="310" y="425" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">兵</text>
+  <circle cx="430" cy="424" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="430" cy="424" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="430" y="425" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">兵</text>
+  <circle cx="550" cy="424" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="550" cy="424" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="550" y="425" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">兵</text>
+  <circle cx="70" cy="244" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="70" cy="244" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="70" y="245" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">卒</text>
+  <circle cx="190" cy="244" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="190" cy="244" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="190" y="245" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">卒</text>
+  <circle cx="310" cy="244" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="310" cy="244" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="310" y="245" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">卒</text>
+  <circle cx="430" cy="244" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="430" cy="244" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="430" y="245" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">卒</text>
+  <circle cx="550" cy="244" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="550" cy="244" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="550" y="245" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">卒</text>
+  <circle cx="130" cy="184" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="130" cy="184" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="130" y="185" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">砲</text>
+  <circle cx="490" cy="184" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="490" cy="184" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="490" y="185" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">砲</text>
+  <circle cx="70" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="70" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="70" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">車</text>
+  <circle cx="130" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="130" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="130" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">馬</text>
+  <circle cx="190" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="190" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="190" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">象</text>
+  <circle cx="250" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="250" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="250" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">士</text>
+  <circle cx="310" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="310" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="310" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">將</text>
+  <circle cx="370" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="370" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="370" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">士</text>
+  <circle cx="430" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="430" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="430" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">象</text>
+  <circle cx="490" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="490" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="490" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">馬</text>
+  <circle cx="550" cy="64" r="26" fill="#fbf0d9" stroke="#1b1b1b" stroke-width="2.6"/>
+  <circle cx="550" cy="64" r="21" fill="none" stroke="#1b1b1b" stroke-width="1.2"/>
+  <text x="550" y="65" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#1b1b1b" text-anchor="middle" dominant-baseline="central">車</text>
+</svg>

@@ -14,6 +14,7 @@ GAMES_DIR = os.path.join(ROOT, "games")
 
 from games import INFO  # noqa: E402
 from games import render as render_mod  # noqa: E402
+from games import svg as svg_mod  # noqa: E402
 from games.rules import GAMES, apply, new_state  # noqa: E402
 
 STALE_DAYS = 5
@@ -61,6 +62,7 @@ def load_state(game):
 
 def write_table(game, state):
     path = table_path(game)
+    svg_mod.write_svg(game, state, os.path.join(GAMES_DIR, "boards"))
     text = render_mod.render(game, state)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text if text.endswith("\n") else text + "\n")
@@ -120,8 +122,8 @@ def handle_issue(title, author, now=None, seed=None):
         if state is not None and state.get("status") == "active":
             return False, (
                 f"❌ @{author} — A {meta[0]} table is already in progress. "
-                f"Play on it instead: [{_rel(game)}]({_rel(game)}).\n\n"
-                f"A new table can start after the current one ends or is removed."
+                f"There is only one table per game. Play on it instead: [{_rel(game)}]({_rel(game)}).\n\n"
+                f"A new table can start after the current one ends or is reset."
             ), False
         s = seed if game == "mahjong" else None
         write_table(game, fresh_state(game, now, seed=s))
@@ -147,7 +149,7 @@ def handle_issue(title, author, now=None, seed=None):
 
     if state is None:
         return False, (
-            f"❌ @{author} — This {meta[0]} table is empty. It was removed after 5 days with no move.\n\n"
+            f"❌ @{author} — This {meta[0]} table is empty.\n\n"
             f"Start a new table with an issue titled `{game}|new`."
         ), False
 
@@ -170,10 +172,10 @@ def handle_issue(title, author, now=None, seed=None):
 
 
 def sweep(now=None):
-    """Remove tables with no activity for 5 days. Return list of removed game names."""
+    """Reset tables with no activity for 5 days. Return list of reset (game, last_activity)."""
     now_dt = parse_time(now) if now else datetime.now(timezone.utc)
     now_text = now or now_iso()
-    removed = []
+    reset = []
     for game in GAMES:
         state = load_state(game)
         if state is None:
@@ -182,18 +184,19 @@ def sweep(now=None):
         if last is None:
             continue
         if now_dt - last > timedelta(days=STALE_DAYS):
-            write_table(game, None)
-            removed.append((game, state.get("last_activity")))
-    return removed
+            old = state.get("last_activity")
+            write_table(game, fresh_state(game, now_text))
+            reset.append((game, old))
+    return reset
 
 
-def sweep_reply(removed):
-    if not removed:
-        return "No inactive tables. Nothing was removed.\n"
-    lines = ["## 🧹 Tables removed after 5 days with no move", ""]
-    for game, last in removed:
-        lines.append(f"- **{INFO[game][0]}** ([{_rel(game)}]({_rel(game)})): last move at {last}. "
-                     f"Start a new table with `{game}|new`.")
+def sweep_reply(reset):
+    if not reset:
+        return "No inactive tables. Nothing was reset.\n"
+    lines = ["## 🧹 Tables reset after 5 days with no move", ""]
+    for game, last in reset:
+        lines.append(f"- **{INFO[game][0]}** ([{_rel(game)}]({_rel(game)})): no move since {last}. "
+                     f"The table is reset to a fresh game.")
     lines.append("")
     return "\n".join(lines)
 

@@ -14,7 +14,7 @@
   <img src="./game-menu.svg" alt="A game menu that slides between three screens: continuing games, leaderboards, and the seven open tables" width="720">
 </p>
 
-Seven tables are live, one markdown file each. Play a move by opening a GitHub issue with a title like `chess|move|e2e4`. A bot checks the move, updates the table file, and closes the issue. Any GitHub user can play.
+Seven tables are live, one markdown file each, and only one table per game. Every table has an SVG board graphic. Play a move by opening a GitHub issue with a title like `chess|move|e2e4`, or click a legal-move link on the table page. A bot checks the move, updates the board graphic and table file, and closes the issue. Any GitHub user can play.
 
 | Game | Table | Start a new table | Move example |
 | :--- | :--- | :--- | :--- |
@@ -28,8 +28,9 @@ Seven tables are live, one markdown file each. Play a move by opening a GitHub i
 
 **Rules of the tables**
 
-- **Play via issues.** Click the example on a table page, or open an issue with the title `<game>|move|<move>`. The bot replies on the issue and closes it.
-- **5-day rule.** A table with no move for 5 days is removed. Start a new table with `<game>|new`.
+- **Play via issues.** Click any legal-move link on a table page, or open an issue with the title `<game>|move|<move>`. The bot replies on the issue and closes it.
+- **One table per game.** Each game has one table file. `<game>|new` works only when the table is finished.
+- **5-day rule.** A table with no move for 5 days is reset to a fresh game.
 - **One turn at a time.** Colours or seats alternate. The table shows whose turn it is.
 - **Mahjong round rule.** Hong Kong Mahjong allows one turn per player per round. A GitHub user who has already played in the current round (one full cycle of East, South, West, North) cannot play again until the next round.
 - **Four-player chess.** Turn order is Red, Blue, Yellow, Green. A player with no legal move is out. The last player left wins.
@@ -38,7 +39,7 @@ Seven tables are live, one markdown file each. Play a move by opening a GitHub i
 
 - `games/engine.py` reads the issue title, checks the move with the rules in `games/rules/`, and rewrites the table markdown.
 - `.github/workflows/game-tables.yml` runs on new issues and once a day. It replies on the issue, commits the changed tables, and runs `python3 -m unittest games.test_games`.
-- Each table stores its state in an HTML comment at the top of its markdown file.
+- Each table stores its state in an HTML comment at the top of its markdown file, and its SVG graphic in `games/boards/`.
 
 ---
 

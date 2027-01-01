@@ -306,5 +306,54 @@ def apply(state, move, author=None):
     return False, f"Unknown action `{action}`. Now you can `discard|<tile>` or `win`."
 
 
+def legal_moves(state):
+    """Return legal action strings for the current turn (for move links)."""
+    if state["status"] != "active":
+        return []
+    seat = state["turn"]
+    hand = state["hands"][seat]
+    meld_count = len(state["melds"][seat])
+    moves = []
+    if state["phase"] == "discard":
+        for tile in _sort(set(hand)):
+            moves.append(f"discard|{tile}")
+        if is_winning(hand, meld_count):
+            moves.append("win")
+        return moves
+    last = state["last_discard"]["tile"] if state.get("last_discard") else None
+    moves.append("draw")
+    if last:
+        if is_winning(hand + [last], meld_count):
+            moves.append("ron")
+        if hand.count(last) >= 2:
+            rest = list(hand)
+            rest.remove(last)
+            rest.remove(last)
+            for out in _sort(set(rest)):
+                moves.append(f"pung|{last}|{out}")
+        if len(last) == 2 and last[1] in SUITS:
+            suit = last[1]
+            n = int(last[0])
+            pairs = []
+            if n >= 3 and f"{n - 2}{suit}" in hand and f"{n - 1}{suit}" in hand:
+                pairs.append((f"{n - 2}{suit}", f"{n - 1}{suit}"))
+            if n >= 2 and n <= 8 and f"{n - 1}{suit}" in hand and f"{n + 1}{suit}" in hand:
+                pairs.append((f"{n - 1}{suit}", f"{n + 1}{suit}"))
+            if n <= 7 and f"{n + 1}{suit}" in hand and f"{n + 2}{suit}" in hand:
+                pairs.append((f"{n + 1}{suit}", f"{n + 2}{suit}"))
+            seen = set()
+            for a, b in pairs:
+                rest = list(hand)
+                rest.remove(a)
+                rest.remove(b)
+                for out in _sort(set(rest)):
+                    key = (a, b, out)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    moves.append(f"chow|{last}|{out}")
+    return moves
+
+
 def turn_name(state):
     return f"{SEATS[state['turn']]} (round {state['round']})"

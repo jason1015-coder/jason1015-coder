@@ -29,7 +29,7 @@ jobs:
           ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
         run: python3 games/engine.py issue --title "$ISSUE_TITLE" --author "$ISSUE_AUTHOR" --result result.md
 
-      - name: Remove tables with no move for 5 days
+      - name: Reset tables with no move for 5 days
         if: github.event_name != 'issues'
         run: python3 games/engine.py sweep
 
@@ -48,7 +48,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add games/*.md
+          git add games/*.md games/boards/*.svg
           if git diff --cached --quiet; then
             echo "No table changes."
           else

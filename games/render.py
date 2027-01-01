@@ -2,7 +2,7 @@
 
 from urllib.parse import quote
 
-from . import INFO
+from . import INFO, svg
 from .rules import GAMES
 
 CHESS_GLYPH = {
@@ -167,6 +167,11 @@ HOW = {
 }
 
 
+def _move_link(game, move):
+    title = quote(f"{game}|move|{move}")
+    return f"[`{move}`](../../issues/new?title={title})"
+
+
 def _example(game):
     return {
         "go": "go|move|D4",
@@ -197,7 +202,9 @@ def render(game, state, repo=None):
     if state is None:
         lines.append("## 🪑 No active table")
         lines.append("")
-        lines.append("This table is empty. It was removed because it had no activity for 5 days, or no game has started yet.")
+        lines.append("This table is empty. No game has started yet.")
+        lines.append("")
+        lines.append(f"<p align=\"center\">\n  <img src=\"{svg.rel_path(game)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
         lines.append("")
         lines.append(f"- Start a new table: [`{game}|new`](../../issues/new?title={new_title})")
         lines.append("")
@@ -206,6 +213,8 @@ def render(game, state, repo=None):
         return "\n".join(lines)
 
     lines.append(_status_line(game, state))
+    lines.append("")
+    lines.append(f"<p align=\"center\">\n  <img src=\"{svg.rel_path(game)}\" alt=\"{name} table graphic\" width=\"{svg.DISPLAY_WIDTH[game]}\">\n</p>")
     lines.append("")
 
     if game == "mahjong":
@@ -251,9 +260,24 @@ def render(game, state, repo=None):
     if state["status"] != "active":
         lines.append(f"- Start a new table: [`{game}|new`](../../issues/new?title={new_title})")
     lines.append("")
+    legal = GAMES[game].legal_moves(state) if state["status"] == "active" else []
+    if legal:
+        lines.append(f"## Legal moves ({len(legal)})")
+        lines.append("")
+        lines.append("<details>")
+        lines.append(f"<summary>Show all {len(legal)} legal moves — click a move to open an issue</summary>")
+        lines.append("")
+        links = [_move_link(game, mv) for mv in legal]
+        for i in range(0, len(links), 8):
+            lines.append(" · ".join(links[i:i + 8]))
+            lines.append("")
+        lines.append("</details>")
+        lines.append("")
+
     lines.append("## Table rules")
     lines.append("")
-    lines.append("- **5-day rule:** a table with no move for 5 days is removed. The next move must start a new table.")
+    lines.append("- **One table per game:** each game has one table file. A new table can start only after the current one ends or is reset.")
+    lines.append("- **5-day rule:** a table with no move for 5 days is reset to a fresh game.")
     lines.append("- **One move per turn:** the table shows whose turn it is. Colours or seats alternate.")
     if game == "mahjong":
         lines.append("- **One turn per player per round:** the same GitHub user cannot play twice in the same round.")

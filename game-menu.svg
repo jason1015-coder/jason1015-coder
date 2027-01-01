@@ -158,6 +158,6 @@
   <circle class="d1" cx="346" cy="384" r="5" fill="#58a6ff"/>
   <circle class="d2" cx="364" cy="384" r="5" fill="#30363d"/>
   <circle class="d3" cx="382" cy="384" r="5" fill="#30363d"/>
-  <text x="48" y="388" fill="#8b949e" font-size="13">▸ Play via issues · removed after 5 days idle</text>
+  <text x="48" y="388" fill="#8b949e" font-size="13">▸ Play via issues · resets after 5 days idle</text>
   <text x="672" y="388" fill="#6e7681" font-size="12" text-anchor="end">7 GAMES</text>
 </svg>

@@ -4,6 +4,7 @@ import os
 import shutil
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 from games import engine
 from games.rules import GAMES, apply
@@ -428,6 +429,13 @@ class EngineTest(unittest.TestCase):
             self.assertIn("<!-- game-table", text, game)
             self.assertIn("games/" + engine.INFO[game][1], engine._rel(game))
             self.assertIsNotNone(engine.load_state(game), game)
+            # every table has an SVG graphic and a link to it
+            stem = engine.INFO[game][1]
+            self.assertIn(f'src="boards/{stem}.svg"', text, game)
+            svg_path = os.path.join(self.tmp, "boards", stem + ".svg")
+            self.assertTrue(os.path.exists(svg_path), game)
+            ET.parse(svg_path)
+            self.assertIn("Legal moves", text, game)
 
     def test_bad_titles(self):
         ok, reply, changed = engine.handle_issue("hello world", "bob", now=NOW)
@@ -452,31 +460,37 @@ class EngineTest(unittest.TestCase):
         ok, reply, changed = engine.handle_issue("mahjong|move|draw", "bob", now=NOW)
         self.assertTrue(ok, reply)
 
-    def test_sweep_removes_after_five_days(self):
+    def test_sweep_resets_after_five_days(self):
         ok, _, _ = engine.handle_issue("go|move|D4", "alice", now=NOW)
         self.assertTrue(ok)
-        removed = engine.sweep("2027-01-05T12:00:00+00:00")  # 4 days later
-        self.assertEqual(removed, [])
-        self.assertIsNotNone(engine.load_state("go"))
-        removed = engine.sweep(LATER)  # more than 5 days later
-        games = [g for g, _ in removed]
+        self.assertEqual(engine.load_state("go")["board"][3][3], "B")
+        reset = engine.sweep("2027-01-05T12:00:00+00:00")  # 4 days later
+        self.assertEqual(reset, [])
+        self.assertEqual(engine.load_state("go")["board"][3][3], "B")
+        reset = engine.sweep(LATER)  # more than 5 days later
+        games = [g for g, _ in reset]
         self.assertIn("go", games)
-        self.assertIsNone(engine.load_state("go"))
-        with open(os.path.join(self.tmp, "go.md"), encoding="utf-8") as f:
-            md = f.read()
-        self.assertIn("No active table", md)
-        # a move on an empty table is refused, a new table can start
-        ok, reply, changed = engine.handle_issue("go|move|Q16", "bob", now=LATER)
-        self.assertFalse(ok)
-        self.assertIn("empty", reply)
-        ok, reply, changed = engine.handle_issue("go|new", "bob", now=LATER)
-        self.assertTrue(ok, reply)
-        self.assertIsNotNone(engine.load_state("go"))
+        state = engine.load_state("go")
+        self.assertIsNotNone(state)
+        self.assertEqual(state["status"], "active")
+        self.assertEqual(state["turn"], "B")
+        self.assertEqual(state["board"][3][3], ".")
+        self.assertEqual(state["last_activity"], LATER)
+        # the reset table takes a move again
         ok, reply, changed = engine.handle_issue("go|move|Q16", "bob", now=LATER)
         self.assertTrue(ok, reply)
         # sweep does not touch fresh tables
-        removed = engine.sweep(LATER)
-        self.assertEqual(removed, [])
+        reset = engine.sweep(LATER)
+        self.assertEqual(reset, [])
+
+    def test_legal_move_links_for_every_game(self):
+        for game in GAMES:
+            state = engine.load_state(game)
+            moves = GAMES[game].legal_moves(state)
+            self.assertTrue(moves, game)
+            with open(os.path.join(self.tmp, engine.INFO[game][1] + ".md"), encoding="utf-8") as f:
+                md = f.read()
+            self.assertIn("title=" + game + "%7Cmove%7C", md, game)
 
     def test_new_table_after_finish(self):
         state = engine.load_state("chess")
