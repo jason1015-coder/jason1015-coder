@@ -1,14 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="590" viewBox="0 0 980 590" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Hong Kong Mahjong table, East to move</title>
-  <desc id="dsc">Mahjong table, round 1, wall 88 tiles, East to move, phase discard.</desc>
+  <title id="ttl">Hong Kong Mahjong table, South to move</title>
+  <desc id="dsc">Mahjong table, round 1, wall 88 tiles, South to move, phase claim.</desc>
   <rect width="980" height="590" fill="#0d1117"/>
   <rect x="12" y="12" width="956" height="566" rx="18" fill="#17624a" stroke="#2f8a6c" stroke-width="2"/>
   <text x="32" y="38" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="700" fill="#f0f6fc" letter-spacing="1.2">HONG KONG MAHJONG</text>
-  <text x="948" y="37" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#bfe8d8" text-anchor="end">ROUND 1  ·  WALL 88  ·  TURN: EAST  ·  PHASE: DISCARD</text>
-  <rect x="26" y="74" width="928" height="108" rx="10" fill="#1f7357" stroke="#f2c14e" stroke-width="2.5"/>
+  <text x="948" y="37" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" fill="#bfe8d8" text-anchor="end">ROUND 1  ·  WALL 88  ·  TURN: SOUTH  ·  PHASE: CLAIM  ·  LAST DISCARD: 2m (East)</text>
+  <rect x="26" y="74" width="928" height="108" rx="10" fill="#14523e" stroke="#1e6b52" stroke-width="1.5"/>
   <text x="42" y="108" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0f6fc">EAST</text>
   <text x="42" y="126" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#9ed4c0">DEALER</text>
-  <text x="42" y="152" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#f2c14e">▶ turn</text>
   <text x="116" y="91" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#9ed4c0" letter-spacing="1">HAND</text>
   <rect x="116" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="118" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
@@ -16,60 +15,60 @@
   <text x="127.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">萬</text>
   <rect x="140" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="142" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="151.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">2</text>
+  <text x="151.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">5</text>
   <text x="151.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">萬</text>
   <rect x="164" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="166" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="175.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">5</text>
+  <text x="175.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">6</text>
   <text x="175.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">萬</text>
   <rect x="188" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="190" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="199.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">6</text>
-  <text x="199.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">萬</text>
+  <text x="199.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">1</text>
+  <text x="199.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">筒</text>
   <rect x="212" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="214" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="223.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">1</text>
+  <text x="223.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">2</text>
   <text x="223.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">筒</text>
   <rect x="236" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="238" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="247.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">2</text>
-  <text x="247.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1f5fa8" text-anchor="middle" dominant-baseline="central">筒</text>
+  <text x="247.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">3</text>
+  <text x="247.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">索</text>
   <rect x="260" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="262" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="271.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">3</text>
+  <text x="271.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">4</text>
   <text x="271.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">索</text>
   <rect x="284" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="286" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="295.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">4</text>
+  <text x="295.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">5</text>
   <text x="295.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">索</text>
   <rect x="308" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="310" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="319.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">5</text>
+  <text x="319.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">6</text>
   <text x="319.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">索</text>
   <rect x="332" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="334" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="343.0" y="110.24" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="13.3" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">6</text>
-  <text x="343.0" y="123.2" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="10.4" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">索</text>
+  <text x="343.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#2b2b2b" text-anchor="middle" dominant-baseline="central">東</text>
   <rect x="356" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="358" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="367.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#2b2b2b" text-anchor="middle" dominant-baseline="central">東</text>
+  <text x="367.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#2b2b2b" text-anchor="middle" dominant-baseline="central">南</text>
   <rect x="380" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="382" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="391.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#2b2b2b" text-anchor="middle" dominant-baseline="central">南</text>
+  <text x="391.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#2b2b2b" text-anchor="middle" dominant-baseline="central">北</text>
   <rect x="404" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="406" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="415.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#2b2b2b" text-anchor="middle" dominant-baseline="central">北</text>
-  <rect x="428" y="98" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
-  <rect x="430" y="100" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
-  <text x="439.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">發</text>
+  <text x="415.0" y="116.72" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="18.0" font-weight="700" fill="#1e7a3c" text-anchor="middle" dominant-baseline="central">發</text>
   <text x="464" y="91" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#9ed4c0" letter-spacing="1">FLOWERS</text>
   <text x="464" y="117" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7fb9a6">—</text>
   <text x="628" y="91" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#9ed4c0" letter-spacing="1">MELDS</text>
   <text x="628" y="117" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7fb9a6">—</text>
   <text x="830" y="91" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#9ed4c0" letter-spacing="1">DISCARDS</text>
-  <text x="830" y="117" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" fill="#7fb9a6">—</text>
-  <rect x="26" y="194" width="928" height="108" rx="10" fill="#14523e" stroke="#1e6b52" stroke-width="1.5"/>
+  <rect x="830" y="98" width="18" height="28" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
+  <rect x="832" y="100" width="14" height="24" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
+  <text x="839.0" y="107.52" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10.1" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">2</text>
+  <text x="839.0" y="117.6" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="7.8" font-weight="700" fill="#b3261e" text-anchor="middle" dominant-baseline="central">萬</text>
+  <rect x="26" y="194" width="928" height="108" rx="10" fill="#1f7357" stroke="#f2c14e" stroke-width="2.5"/>
   <text x="42" y="228" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="17" font-weight="700" fill="#f0f6fc">SOUTH</text>
+  <text x="42" y="272" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="16" fill="#f2c14e">▶ turn</text>
   <text x="116" y="211" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#9ed4c0" letter-spacing="1">HAND</text>
   <rect x="116" y="218" width="22" height="36" rx="3" fill="#fbf6e8" stroke="#b9ad94" stroke-width="1"/>
   <rect x="118" y="220" width="18" height="32" rx="2" fill="none" stroke="#e2d7bf" stroke-width="0.8"/>
