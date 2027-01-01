@@ -1,10 +1,10 @@
 # 🎌 Shogi — game table
 
 <!-- game-table
-{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:39:28+00:00","history":[]}
+{"status":"active","turn":"b","board":[["l","n","s","g","k","g","s","n","l"],[".","r",".",".",".",".",".","b","."],["p","p","p","p","p","p","p","p","p"],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],[".",".",".",".",".",".",".",".","."],["P","P","P","P","P","P","P","P","P"],[".","B",".",".",".",".",".","R","."],["L","N","S","G","K","G","S","N","L"]],"hands":{"b":{},"w":{}},"winner":null,"last_activity":"2027-01-01T19:41:10+00:00","history":[]}
 -->
 
-🟢 **active** · Turn: **Black (sente)** · Last activity: 2027-01-01 19:39:28 UTC
+🟢 **active** · Turn: **Black (sente)** · Last activity: 2027-01-01 19:41:10 UTC
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/jason1015-coder/jason1015-coder/main/games/boards/shogi.svg" alt="Shogi table graphic" width="660">
