@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="620" height="668" viewBox="0 0 620 668" role="img" aria-labelledby="ttl dsc">
-  <title id="ttl">Xiangqi board, Red to move</title>
-  <desc id="dsc">Xiangqi board with Red to move.</desc>
+  <title id="ttl">Xiangqi board, Black to move</title>
+  <desc id="dsc">Xiangqi board with Black to move, last move h2e2.</desc>
   <rect width="620" height="668" fill="#0d1117"/>
   <rect x="40" y="34" width="540" height="600" rx="10" fill="#e9c98a" stroke="#5a3d1f" stroke-width="4"/>
   <line x1="70" y1="64" x2="550" y2="64" stroke="#4a3218" stroke-width="1.8"/>
@@ -85,9 +85,10 @@
   <circle cx="130" cy="484" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
   <circle cx="130" cy="484" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
   <text x="130" y="485" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">炮</text>
-  <circle cx="490" cy="484" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
-  <circle cx="490" cy="484" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
-  <text x="490" y="485" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">炮</text>
+  <circle cx="310" cy="484" r="29" fill="none" stroke="#f2c14e" stroke-width="4"/>
+  <circle cx="310" cy="484" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
+  <circle cx="310" cy="484" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
+  <text x="310" y="485" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">炮</text>
   <circle cx="70" cy="424" r="26" fill="#fbf0d9" stroke="#b22222" stroke-width="2.6"/>
   <circle cx="70" cy="424" r="21" fill="none" stroke="#b22222" stroke-width="1.2"/>
   <text x="70" y="425" font-family="'Noto Serif CJK SC', 'Songti SC', 'SimSun', 'Yu Mincho', serif" font-size="30" font-weight="700" fill="#b22222" text-anchor="middle" dominant-baseline="central">兵</text>
