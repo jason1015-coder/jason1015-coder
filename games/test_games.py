@@ -305,13 +305,16 @@ class MahjongTest(unittest.TestCase):
         t = s["hands"][0][0]
         ok, msg, s = play("mahjong", s, f"discard|{t}", author="alice")
         self.assertTrue(ok, msg)
-        self.assertEqual(s["phase"], "claim")
+        self.assertEqual(s["turn"], 1)
         ok, msg, s = play("mahjong", s, "draw", author="alice")
         self.assertFalse(ok, "alice is bound to East")
         self.assertIn("only play East", msg)
-        ok, msg, s = play("mahjong", s, "draw", author="bob")
-        self.assertTrue(ok, msg)
-        self.assertEqual(s["phase"], "discard")
+        if s["phase"] == "claim":
+            ok, msg, s = play("mahjong", s, "draw", author="bob")
+            self.assertTrue(ok, msg)
+        else:
+            self.assertEqual(s["phase"], "discard")
+            self.assertEqual(len(s["hands"][1]), 14, "South auto draws when it has no claim")
         t2 = s["hands"][1][0]
         ok, msg, s = play("mahjong", s, f"discard|{t2}", author="bob")
         self.assertTrue(ok, msg)
@@ -320,21 +323,57 @@ class MahjongTest(unittest.TestCase):
         ok, msg, s = play("mahjong", s, "draw", author="alice")
         self.assertFalse(ok)
         self.assertIn("only play East", msg)
-        ok, msg, s = play("mahjong", s, "draw", author="carol")
-        self.assertTrue(ok, msg)
+        if s["phase"] == "claim":
+            ok, msg, s = play("mahjong", s, "draw", author="carol")
+            self.assertTrue(ok, msg)
         t3 = s["hands"][2][0]
         ok, msg, s = play("mahjong", s, f"discard|{t3}", author="carol")
         self.assertTrue(ok, msg)
-        ok, msg, s = play("mahjong", s, "draw", author="dave")
-        self.assertTrue(ok, msg)
+        if s["phase"] == "claim":
+            ok, msg, s = play("mahjong", s, "draw", author="dave")
+            self.assertTrue(ok, msg)
         t4 = s["hands"][3][0]
         ok, msg, s = play("mahjong", s, f"discard|{t4}", author="dave")
         self.assertTrue(ok, msg)
         self.assertEqual(s["turn"], 0)
         self.assertEqual(s["round"], 2)
         # new round: alice can play again
-        ok, msg, s = play("mahjong", s, "draw", author="alice")
+        if s["phase"] == "claim":
+            ok, msg, s = play("mahjong", s, "draw", author="alice")
+            self.assertTrue(ok, msg)
+        t5 = s["hands"][0][0]
+        ok, msg, s = play("mahjong", s, f"discard|{t5}", author="alice")
         self.assertTrue(ok, msg)
+
+    def test_auto_draw_when_no_claim(self):
+        s = GAMES["mahjong"].new(seed=1)
+        # East discards 1m; South holds no pair or run that can claim it.
+        s["hands"][0] = ["1m", "4p", "5p", "6p", "7s", "8s", "9s", "2m", "3m", "4m", "E", "E", "R", "R"]
+        s["hands"][1] = ["1p", "2p", "3p", "4p", "5p", "6p", "7s", "8s", "9s", "W", "W", "N", "B"]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        wall_before = len(s["wall"])
+        ok, msg, s = play("mahjong", s, "discard|1m", author="alice")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["turn"], 1)
+        self.assertEqual(s["phase"], "discard", "no claim means an auto draw")
+        self.assertEqual(len(s["hands"][1]), 14)
+        self.assertLess(len(s["wall"]), wall_before)
+        self.assertIn("auto draw", s["last_move"])
+        self.assertIn("auto draws", msg)
+        self.assertNotIn("draw", GAMES["mahjong"].legal_moves(s))
+
+    def test_claim_phase_kept_when_claim_exists(self):
+        s = GAMES["mahjong"].new(seed=1)
+        s["hands"][0] = ["3m", "1m", "2m", "4p", "5p", "6p", "7s", "8s", "9s", "E", "E", "E", "R", "R"]
+        s["hands"][1] = ["3m", "3m", "1s", "2s", "4s", "5s", "6s", "7p", "8p", "9p", "W", "W", "N"]
+        s["turn"] = 0
+        s["phase"] = "discard"
+        ok, msg, s = play("mahjong", s, "discard|3m", author="alice")
+        self.assertTrue(ok, msg)
+        self.assertEqual(s["phase"], "claim")
+        self.assertEqual(len(s["hands"][1]), 13)
+        self.assertIn("draw", GAMES["mahjong"].legal_moves(s))
 
     def test_pung_chow_and_win(self):
         s = GAMES["mahjong"].new(seed=1)
@@ -392,7 +431,7 @@ class MahjongTest(unittest.TestCase):
         self.assertEqual(s["wall"], [])
         self.assertEqual(s["phase"], "discard")
 
-    def test_board_shows_only_current_hand_wall_and_discards(self):
+    def test_board_hides_all_hands_and_shows_wall_and_discards(self):
         from games import svg
         s = GAMES["mahjong"].new(seed=3)
         s["discards"][0] = ["1m", "2m", "3m", "4m", "5m", "6m"]
@@ -400,14 +439,13 @@ class MahjongTest(unittest.TestCase):
         s["melds"][1] = [["1p", "1p", "1p"]]
         s["turn"] = 1
         out = svg.board_svg("mahjong", s)
-        self.assertIn("YOUR TILES", out)
-        self.assertEqual(out.count("YOUR TILES"), 1)
-        self.assertEqual(out.count("— HIDDEN"), 3)
-        # face-up tiles = current hand + melds + flowers + discards
-        faces = len(s["hands"][1]) + 3 + sum(len(f) for f in s["flowers"]) + 8
+        self.assertNotIn("YOUR TILES", out)
+        self.assertEqual(out.count("— HIDDEN"), 4)
+        # face-up tiles = melds + flowers + discards
+        faces = 3 + sum(len(f) for f in s["flowers"]) + 8
         self.assertEqual(out.count('fill="#fbf6e8"'), faces)
-        # face-down tiles = wall + the three hidden hands
-        backs = len(s["wall"]) + sum(len(h) for i, h in enumerate(s["hands"]) if i != 1)
+        # face-down tiles = wall + all four hands
+        backs = len(s["wall"]) + sum(len(h) for h in s["hands"])
         self.assertEqual(out.count('fill="#2e7d5b"'), backs)
         self.assertIn(f"WALL", out)
         self.assertIn(f">{len(s['wall'])}<", out)
@@ -436,7 +474,8 @@ class MahjongTest(unittest.TestCase):
         self.assertIn("playing as East", msg)
         self.assertIn("only play East", msg)
         # a new account first looking at South binds South
-        ok, msg = m.apply(s, "draw", "carol")
+        move = "draw" if s["phase"] == "claim" else f"discard|{s['hands'][1][0]}"
+        ok, msg = m.apply(s, move, "carol")
         self.assertTrue(ok, msg)
         self.assertEqual(s["seat_users"][1], ["carol"])
 
@@ -555,7 +594,12 @@ class EngineTest(unittest.TestCase):
         ok, reply, changed = engine.handle_issue("mahjong|move|draw", "alice", now=NOW)
         self.assertFalse(ok)
         self.assertIn("only play East", reply)
-        ok, reply, changed = engine.handle_issue("mahjong|move|draw", "bob", now=NOW)
+        state = engine.load_state("mahjong")
+        if state["phase"] == "claim":
+            ok, reply, changed = engine.handle_issue("mahjong|move|draw", "bob", now=NOW)
+        else:
+            tile = state["hands"][1][0]
+            ok, reply, changed = engine.handle_issue(f"mahjong|move|discard|{tile}", "bob", now=NOW)
         self.assertTrue(ok, reply)
 
     def test_sweep_resets_after_five_days(self):
@@ -601,7 +645,12 @@ class EngineTest(unittest.TestCase):
         self.assertFalse(ok)
         self.assertIn("playing as East", reply)
         # carol first looks at South, binds South, and plays it
-        ok, reply, changed = engine.handle_issue("mahjong|move|draw", "carol", now=NOW)
+        state = engine.load_state("mahjong")
+        if state["phase"] == "claim":
+            ok, reply, changed = engine.handle_issue("mahjong|move|draw", "carol", now=NOW)
+        else:
+            tile = state["hands"][1][0]
+            ok, reply, changed = engine.handle_issue(f"mahjong|move|discard|{tile}", "carol", now=NOW)
         self.assertTrue(ok, reply)
         self.assertEqual(engine.load_state("mahjong")["seat_users"][1], ["carol"])
 

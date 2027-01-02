@@ -692,16 +692,13 @@ def mahjong(state):
             who = "open seat"
         tag = ("DEALER · " if name == "East" else "") + who
         body.append(f'<text x="42" y="{py + 42}" font-family="{FONT}" font-size="9" fill="#bfe8d8">{_t(tag)}</text>')
-        # Hand: face up for the current seat, face down for the other seats.
-        hand_label = "HAND (" + str(len(state["hands"][i])) + ")" + (" — YOUR TILES" if is_turn else " — HIDDEN")
+        # Hand: every seat's hand stays face down.
+        hand = state["hands"][i]
+        hand_label = "HAND (" + str(len(hand)) + ") — HIDDEN"
         body.append(f'<text x="140" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">{hand_label}</text>')
-        hand = state["hands"][i]
-        if is_turn:
-            body.extend(_mahjong_wrap(140, py + 22, hand, 26, 38, 2, 14, 4))
-        else:
-            for j in range(len(hand)):
-                body.extend(_tile_back(140 + j * 28, py + 22, 26, 38))
+        for j in range(len(hand)):
+            body.extend(_tile_back(140 + j * 28, py + 22, 26, 38))
         # Melds (public).
         body.append(f'<text x="545" y="{py + 15}" font-family="{FONT}" font-size="9" fill="#9ed4c0" '
                     f'letter-spacing="1">MELDS</text>')
@@ -729,14 +726,14 @@ def mahjong(state):
         else:
             body.append(f'<text x="140" y="{py + 96}" font-family="{FONT}" font-size="11" fill="#7fb9a6">—</text>')
 
-    footer = "Only the seat to move shows its hand · wall and discards are public"
+    footer = "All hands are hidden · wall and discards are public"
     if state.get("status") != "active":
         winner = state.get("winner") or "Draw"
         footer = f"Game over · Winner: {winner}"
     body.append(f'<text x="490" y="{h - 24}" font-family="{FONT}" font-size="11" fill="#9ed4c0" '
                 f'text-anchor="middle">{_t(footer)}</text>')
     desc = (f"Mahjong table, round {round_no}, wall {len(wall)} tiles, {seats[turn]} to move, "
-            f"phase {phase}. Only the current seat's hand is shown face up.")
+            f"phase {phase}. All hands are face down; wall and discards are public.")
     return _doc(w, h, f"Hong Kong Mahjong table, {seats[turn]} to move", desc, body)
 
 
@@ -756,6 +753,125 @@ def board_svg(game, state):
     if state is None:
         return _empty(game)
     return RENDERERS[game](state)
+
+
+# ------------------------------------------------------------------------- menu
+
+SLIDE_SECONDS = 2.0
+
+
+def _board_lines(game, state):
+    """Inner SVG lines of one board, without the outer <svg>, title and desc."""
+    out = []
+    for raw in board_svg(game, state).splitlines():
+        s = raw.strip()
+        if s.startswith("<svg") or s.startswith("</svg>") or s.startswith("<title") or s.startswith("<desc"):
+            continue
+        if s:
+            out.append(s)
+    return out
+
+
+def _keyframes(name, frames):
+    parts = []
+    for pct, val in frames:
+        parts.append(f"{pct:g}% {{ {val} }}")
+    return f"    @keyframes {name} {{\n      " + "\n      ".join(parts) + "\n    }\n"
+
+
+def menu(states):
+    """Slideshow SVG that slides through the board SVG of every table."""
+    w, h = 720, 420
+    games = list(INFO)
+    n = len(games)
+    total = n * SLIDE_SECONDS
+    tpct = 0.35 / total * 100
+    area_x, area_y, area_w, area_h = 36, 76, 648, 268
+
+    css = [
+        "  <style>",
+        "    .lbl { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }",
+    ]
+    for i in range(n):
+        start = i * 100 / n
+        end = (i + 1) * 100 / n
+        if i == 0:
+            frames = [(0, "transform: translateX(0);"),
+                      (end - tpct, "transform: translateX(0);"),
+                      (end, "transform: translateX(-720px);"),
+                      (end + 0.01, "transform: translateX(720px);"),
+                      (100, "transform: translateX(720px);")]
+        else:
+            frames = [(0, "transform: translateX(720px);"),
+                      (start - tpct, "transform: translateX(720px);"),
+                      (start, "transform: translateX(0);"),
+                      (end - tpct, "transform: translateX(0);"),
+                      (end, "transform: translateX(-720px);"),
+                      (min(end + 0.01, 100), "transform: translateX(720px);"),
+                      (100, "transform: translateX(720px);")]
+        if end >= 100:
+            frames = [f for f in frames if f[0] < 100] + [(100, "transform: translateX(-720px);")]
+        css.append(f"    .s{i} {{ animation: {total:g}s ease-in-out infinite; animation-name: screen{i}; }}")
+        css.append(_keyframes(f"screen{i}", frames))
+        dot = []
+        if i == 0:
+            dot = [(0, "fill: #58a6ff;"), (end - 0.01, "fill: #58a6ff;"),
+                   (end, "fill: #30363d;"), (100, "fill: #30363d;")]
+        elif end >= 100:
+            dot = [(0, "fill: #30363d;"), (start, "fill: #30363d;"),
+                   (start + 0.01, "fill: #58a6ff;"), (100, "fill: #58a6ff;")]
+        else:
+            dot = [(0, "fill: #30363d;"), (start - 0.01, "fill: #30363d;"),
+                   (start, "fill: #58a6ff;"), (end - 0.01, "fill: #58a6ff;"),
+                   (end, "fill: #30363d;"), (100, "fill: #30363d;")]
+        css.append(f"    .d{i} {{ animation: {total:g}s steps(1) infinite; animation-name: dot{i}; }}")
+        css.append(_keyframes(f"dot{i}", dot))
+    css.append("  </style>")
+
+    body = [
+        f'<rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="24" fill="#0d1117" stroke="#30363d" stroke-width="2"/>',
+        '  <defs>',
+        '    <clipPath id="view">',
+        '      <rect x="2" y="66" width="716" height="290" rx="0"/>',
+        '    </clipPath>',
+        '  </defs>',
+        f'<text class="lbl" x="48" y="48" fill="#8b949e" font-size="14" letter-spacing="3">GAME MENU</text>',
+        f'<text class="lbl" x="672" y="48" fill="#3fb950" font-size="12" text-anchor="end">{n} TABLES LIVE</text>',
+        f'<line x1="48" y1="64" x2="672" y2="64" stroke="#21262d" stroke-width="1"/>',
+        '  <g clip-path="url(#view)">',
+    ]
+    for i, game in enumerate(games):
+        text = board_svg(game, states.get(game))
+        m = re.match(r'<svg[^>]*\bwidth="(\d+)"\s+height="(\d+)"', text)
+        bw, bh = (int(m.group(1)), int(m.group(2))) if m else (640, 640)
+        scale = min(area_w / bw, area_h / bh)
+        tx = area_x + (area_w - bw * scale) / 2
+        ty = area_y + (area_h - bh * scale) / 2
+        body.append(f'  <g class="s{i}">')
+        body.append(f'    <g transform="translate({tx:.1f} {ty:.1f}) scale({scale:.4f})">')
+        body.extend("      " + line for line in _board_lines(game, states.get(game)))
+        body.append('    </g>')
+        body.append('  </g>')
+    body.append('  </g>')
+
+    body.append(f'<line x1="48" y1="360" x2="672" y2="360" stroke="#21262d" stroke-width="1"/>')
+    dots_total = n * 16
+    dot_start = (w - dots_total) / 2 + 8
+    for i in range(n):
+        body.append(f'<circle class="d{i}" cx="{dot_start + i * 16:g}" cy="384" r="5" fill="#30363d"/>')
+    body.append('<text class="lbl" x="48" y="388" fill="#8b949e" font-size="13">▸ Play via issues · resets after 5 days idle</text>')
+    body.append(f'<text class="lbl" x="672" y="388" fill="#6e7681" font-size="12" text-anchor="end">{n} GAMES</text>')
+
+    names = ", ".join(INFO[g][0] for g in games)
+    return (
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+        f'role="img" aria-labelledby="ttl dsc">\n'
+        f'  <title id="ttl">Game Menu: {n} live tables</title>\n'
+        f'  <desc id="dsc">A slideshow of the {n} live table boards: {names}. '
+        f'It moves to the next table every {SLIDE_SECONDS:g} seconds.</desc>\n'
+        + "\n".join(css) + "\n" + "\n".join("  " + line if not line.startswith("  ") else line for line in body) +
+        "\n</svg>\n"
+    )
 
 
 def rel_path(game):

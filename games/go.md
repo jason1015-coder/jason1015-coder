@@ -16,7 +16,7 @@ Captures — Black: 0 · White: 0 · Komi: 7.5
 
 Play with the issue title `go|move|<point>`, for example `go|move|D4` (columns A-T, no I; rows 1-19). Pass with `go|move|pass`. Two passes end the game and score it (Chinese area score, komi 7.5). Black moves first and colours alternate.
 
-- Play a move (opens a pre-filled issue): [`go|move|D4`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=go%7Cmove%7CD4)
+- Play a move (opens a pre-filled issue): [`go|move|pass`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=go%7Cmove%7Cpass)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.
 
 ## Legal moves (360)

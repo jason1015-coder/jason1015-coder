@@ -51,7 +51,7 @@ def _mahjong_body(state, author_line):
         f"{seats[i]}: " + (" ".join(f"`{t}`" for t in discards[i]) or "—")
         for i in range(4)
     ))
-    lines.append("- Only the seat to move shows its hand. The board shows the wall and all discards.")
+    lines.append("- All hands are hidden. The board shows the wall and all discards.")
     owners = state.get("seat_users") or [[], [], [], []]
     lines.append("- Seats — " + " · ".join(
         f"{seats[i]}: " + (", ".join("@" + u for u in owners[i]) or "open")
@@ -156,7 +156,9 @@ def render(game, state, repo=None):
     lines.append("-->")
     lines.append("")
 
-    ex_url = new_issue_url(_example(game))
+    legal = GAMES[game].legal_moves(state) if state["status"] == "active" else []
+    example = legal[0] if legal else _example(game).split("|move|", 1)[1]
+    ex_url = new_issue_url(f"{game}|move|{example}")
     menu_url = blob_url("README.md#-game-menu")
 
     if state is None:
@@ -201,10 +203,9 @@ def render(game, state, repo=None):
     lines.append("")
     lines.append(HOW[game])
     lines.append("")
-    lines.append(f"- Play a move (opens a pre-filled issue): [`{_example(game)}`]({ex_url})")
+    lines.append(f"- Play a move (opens a pre-filled issue): [`{game}|move|{example}`]({ex_url})")
     lines.append("- Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.")
     lines.append("")
-    legal = GAMES[game].legal_moves(state) if state["status"] == "active" else []
     if legal:
         lines.append(f"## Legal moves ({len(legal)})")
         lines.append("")

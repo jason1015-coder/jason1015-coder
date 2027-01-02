@@ -16,7 +16,7 @@ Hands — Sente: empty · Gote: empty
 
 Play with the issue title `shogi|move|<from><to>`, for example `shogi|move|7g7f`. Add `+` to promote: `shogi|move|7g7f+`. Drops: `shogi|move|P*5e`. Sente moves first. Same-file pawns (nifu) are blocked.
 
-- Play a move (opens a pre-filled issue): [`shogi|move|7g7f`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C7g7f)
+- Play a move (opens a pre-filled issue): [`shogi|move|9a9b`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=shogi%7Cmove%7C9a9b)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.
 
 ## Legal moves (30)

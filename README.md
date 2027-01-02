@@ -11,7 +11,7 @@
 ## 🎮 Game Menu
 
 <p align="center">
-  <img src="./game-menu.svg" alt="A game menu that slides between three screens: continuing games, leaderboards, and the seven open tables" width="720">
+  <img src="./game-menu.svg" alt="A slideshow of the seven live table boards: Go, Xiangqi, Chess, Shogi, Checkers, Four-player chess, and Hong Kong Mahjong" width="720">
 </p>
 
 Seven tables are live, one markdown file each, and only one table per game. Every table has an SVG board graphic. Play a move by opening a GitHub issue with a title like `chess|move|e2e4`, or click a legal-move link on the table page. A bot checks the move, updates the board graphic and table file, and closes the issue. Any GitHub user can play.

@@ -56,9 +56,24 @@ def load_state(game):
     if not body:
         return None
     try:
-        return json.loads(body)
+        state = json.loads(body)
     except json.JSONDecodeError:
         return None
+    if game == "mahjong":
+        mahjong_rules.resolve_claim(state)
+    return state
+
+
+def write_menu():
+    """Rewrite game-menu.svg from the current state of every table."""
+    root = os.path.dirname(os.path.abspath(GAMES_DIR))
+    if not os.path.exists(os.path.join(root, "README.md")):
+        return
+    states = {game: load_state(game) for game in GAMES}
+    text = svg_mod.menu(states)
+    path = os.path.join(root, "game-menu.svg")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text if text.endswith("\n") else text + "\n")
 
 
 def write_table(game, state):
@@ -67,6 +82,7 @@ def write_table(game, state):
     text = render_mod.render(game, state)
     with open(path, "w", encoding="utf-8") as f:
         f.write(text if text.endswith("\n") else text + "\n")
+    write_menu()
 
 
 def fresh_state(game, now, seed=None):

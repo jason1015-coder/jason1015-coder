@@ -14,7 +14,7 @@
 
 Play with the issue title `checkers|move|<from><to>`, for example `checkers|move|c3d4`. Multi-jumps: `checkers|move|c3e5g7`. Captures are forced. White moves first.
 
-- Play a move (opens a pre-filled issue): [`checkers|move|c3d4`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=checkers%7Cmove%7Cc3d4)
+- Play a move (opens a pre-filled issue): [`checkers|move|a3b4`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=checkers%7Cmove%7Ca3b4)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.
 
 ## Legal moves (7)

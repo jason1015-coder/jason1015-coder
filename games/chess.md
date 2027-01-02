@@ -14,7 +14,7 @@
 
 Play with the issue title `chess|move|<from><to>`, for example `chess|move|e2e4`. Promotion: `chess|move|e7e8q`. White moves first. Castling and en passant work.
 
-- Play a move (opens a pre-filled issue): [`chess|move|e2e4`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=chess%7Cmove%7Ce2e4)
+- Play a move (opens a pre-filled issue): [`chess|move|b8c6`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=chess%7Cmove%7Cb8c6)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.
 
 ## Legal moves (20)

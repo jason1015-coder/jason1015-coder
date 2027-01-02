@@ -14,7 +14,7 @@
 
 Play with the issue title `xiangqi|move|<from><to>`, for example `xiangqi|move|h2e2` (files a-i, ranks 0-9, Red starts at rank 0). Red moves first. The flying-general rule applies.
 
-- Play a move (opens a pre-filled issue): [`xiangqi|move|h2e2`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=xiangqi%7Cmove%7Ch2e2)
+- Play a move (opens a pre-filled issue): [`xiangqi|move|a6a5`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=xiangqi%7Cmove%7Ca6a5)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.
 
 ## Legal moves (45)

@@ -318,6 +318,39 @@ def _draw(state):
     return None
 
 
+def resolve_claim(state):
+    """Auto-draw for the seat to move when it has no pong, chow, or win claim.
+
+    Called after a discard. When the next seat can claim the discard, the
+    phase stays `claim`. When it cannot, the seat draws a tile at once and the
+    phase becomes `discard`. Return True when it drew."""
+    if state.get("status") != "active" or state.get("phase") != "claim":
+        return False
+    if [m for m in legal_moves(state) if m != "draw"]:
+        return False
+    prev = state.get("last_move")
+    state["turn_user"] = None
+    t = _draw(state)
+    if t is None:
+        state["status"] = "finished"
+        state["winner"] = None
+        state["phase"] = "discard"
+        state["last_move"] = "draw (wall empty)"
+    else:
+        state["phase"] = "discard"
+        state["last_move"] = (f"{prev} · auto draw" if prev else "auto draw")
+    return True
+
+
+def _after_end(state):
+    """Message tail after a discard, when the next seat may auto-draw."""
+    if state["status"] != "active":
+        return " The wall is empty. The hand is a draw."
+    if state["phase"] == "discard":
+        return f" {SEATS[state['turn']]} has no claim and auto draws (round {state['round']})."
+    return ""
+
+
 def _end_turn(state, discarded_tile):
     seat = state["turn"]
     state["discards"][seat].append(discarded_tile)
@@ -329,7 +362,7 @@ def _end_turn(state, discarded_tile):
         state["round_users"] = []
     state["turn"] = nxt
     state["phase"] = "claim"
-
+    resolve_claim(state)
 
 def _bind_seat(state, name):
     """Bind a GitHub account to the seat to move on its first look. One seat can
@@ -458,7 +491,8 @@ def apply(state, move, author=None):
             state["discards"][state["last_discard"]["by"]].pop()
             state["last_move"] = f"{action} {claim_tile}, discard {out_tile}"
             _end_turn(state, out_tile)
-            return True, f"{seat_name} {action}s `{claim_tile}` and discards `{out_tile}`. Next: {SEATS[state['turn']]} (round {state['round']})."
+            return True, (f"{seat_name} {action}s `{claim_tile}` and discards `{out_tile}`. "
+                          f"Next: {SEATS[state['turn']]} (round {state['round']})." + _after_end(state))
 
         if action == "ron":
             if last is None:
@@ -511,7 +545,8 @@ def apply(state, move, author=None):
         state["hands"][seat] = _sort(h)
         state["last_move"] = f"discard {tile}"
         _end_turn(state, tile)
-        return True, f"{seat_name} discards `{tile}`. Next: {SEATS[state['turn']]} (round {state['round']})."
+        return True, (f"{seat_name} discards `{tile}`. Next: {SEATS[state['turn']]} "
+                      f"(round {state['round']})." + _after_end(state))
 
     return False, f"Unknown action `{action}`. Now you can `discard|<tile>` or `win`."
 

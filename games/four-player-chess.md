@@ -16,7 +16,7 @@ Alive: Red, Blue, Yellow, Green.
 
 Play with the issue title `four-player-chess|move|<from><to>`, for example `four-player-chess|move|d2d4` (files a-n, ranks 1-14). Turn order: Red, Blue, Yellow, Green. Red starts. No castling or en passant. A player with no legal move is out. The last player left wins.
 
-- Play a move (opens a pre-filled issue): [`four-player-chess|move|d2d4`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=four-player-chess%7Cmove%7Cd2d4)
+- Play a move (opens a pre-filled issue): [`four-player-chess|move|d2d3`](https://github.com/jason1015-coder/jason1015-coder/issues/new?title=four-player-chess%7Cmove%7Cd2d3)
 - Any GitHub user can move. The issue title carries the move. A bot checks the move and updates this table.
 
 ## Legal moves (20)
